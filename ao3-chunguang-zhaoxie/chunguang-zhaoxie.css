@@ -8586,3 +8586,733 @@ html body #outer #header #search .button {
     font-size: 0.72em;
   }
 }
+
+/*
+ * =====================================================================
+ * Global UI parity (secondary / reading / search / filters / modals)
+ * Match homepage film-strip language on every AO3 surface that is NOT
+ * splash film cells: shared gutter, forest-green translucent modules,
+ * gold accents, Caveat/Montserrat/sans stacks, readable light-on-dark.
+ * Listbox film-cell pages keep #main side pad at 0 (cells own gutter).
+ * AO3-safe: no calc, no pointer-events, no webp, no #outer bg url.
+ * Shared gutter token: 1.75em desktop / 1.25em mobile (keep in sync).
+ * =====================================================================
+ */
+
+/* Content pages without film-cell listboxes: restore shared #main gutter */
+html body #outer #inner #main:not(.docs.index):not(:has(> ul.index > li.listbox)):not(:has(> ol.index > li.listbox)):not(:has(> li.listbox)):not(:has(> li.letter.listbox)) {
+  padding-left: 1.75em;
+  padding-right: 1.75em;
+  padding-top: 0.75em;
+  padding-bottom: 1.05em;
+  box-sizing: border-box;
+  background-color: rgba(36, 56, 45, 0.22);
+  color: #f0f4f7;
+}
+
+/* Listbox indexes keep rail-flush cells; page title still needs gutter */
+html body #outer #inner #main:not(.docs.index):has(> ul.index > li.listbox) > h2,
+html body #outer #inner #main:not(.docs.index):has(> ol.index > li.listbox) > h2,
+html body #outer #inner #main:not(.docs.index):has(> ul.index > li.listbox) > h2.heading,
+html body #outer #inner #main:not(.docs.index):has(> ol.index > li.listbox) > h2.heading,
+html body #outer #inner #main:not(.docs.index):has(> li.listbox) > h2,
+html body #outer #inner #main:not(.docs.index):has(> li.letter.listbox) > h2 {
+  padding-left: 1.75em;
+  padding-right: 1.75em;
+  box-sizing: border-box;
+}
+
+/* Hierarchy: page titles */
+html body #outer #inner #main:not(.docs.index) > h2,
+html body #outer #inner #main:not(.docs.index) > h2.heading,
+html body #outer #main.works-index > h2,
+html body #outer #main.works-search > h2,
+html body #outer #main.bookmarks-index > h2,
+html body #outer #main.collections-index > h2,
+html body #outer #main.tags-index > h2,
+html body #outer #main.users-index > h2,
+html body #outer #main.fandoms-index > h2,
+html body #outer #main.media-index > h2,
+html body #outer #main.search-index > h2,
+html body #outer #main.works-show > h2.title,
+html body #outer #main.works-show > h2 {
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  color: #f5f0e0;
+  background-color: rgba(30, 50, 40, 0.32);
+  background-image: linear-gradient(to right, rgba(166, 139, 46, 0.5), rgba(30, 50, 40, 0.18));
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  padding-top: 0.45em;
+  padding-bottom: 0.45em;
+  margin-top: 0.35em;
+  margin-bottom: 0.85em;
+  box-sizing: border-box;
+}
+
+/* ---- Reading interface (#workskin / chapters / meta / comments) ---- */
+html body #outer #main #workskin,
+html body #outer #workskin,
+html body #outer #main #chapters,
+html body #outer #chapters,
+html body #outer #main.works-show #chapters,
+html body #outer #main.chapters-show #chapters {
+  background-color: transparent;
+  background-image: none;
+  color: #f2f6f8;
+  border: none;
+  box-shadow: none;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html body #outer #workskin .userstuff,
+html body #outer #chapters .userstuff,
+html body #outer #main #workskin .userstuff,
+html body #outer #main #chapters .userstuff,
+html body #outer #main.works-show .userstuff,
+html body #outer #main.chapters-show .userstuff,
+html body #outer #main #chapters .userstuff p,
+html body #outer #workskin .userstuff p {
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  font-size: 1.08em;
+  line-height: 1.85;
+  color: #f2f6f8;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+html body #outer #main .preface,
+html body #outer #main .preface.group,
+html body #outer #main .chapter .preface,
+html body #outer #main #chapters .preface,
+html body #outer #main dl.work.meta,
+html body #outer #main dl.meta,
+html body #outer #main.works-show dl.meta,
+html body #outer #main .wrapper dl.meta {
+  background-color: rgba(36, 56, 45, 0.36);
+  background-image: none;
+  color: #eef2f6;
+  border: 1px solid rgba(160, 196, 168, 0.32);
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 0.75em 0.9em;
+  margin-bottom: 0.85em;
+  box-sizing: border-box;
+}
+
+html body #outer #main dl.meta dt,
+html body #outer #main.works-show dl.meta dt,
+html body #outer #main .preface .title,
+html body #outer #main .preface h3.heading {
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  color: #ddb85a;
+  font-weight: 500;
+}
+
+html body #outer #main dl.meta dd,
+html body #outer #main.works-show dl.meta dd,
+html body #outer #main .preface .summary,
+html body #outer #main .preface .notes {
+  color: #eef2f6;
+}
+
+html body #outer #main ul.work.navigation.actions,
+html body #outer #main.works-show ul.work.navigation.actions,
+html body #outer #main.works-show ul.navigation.actions,
+html body #outer #main ol.chapter.index,
+html body #outer #main ul.chapter.index,
+html body #outer #main #chapter_index,
+html body #outer #main .chapter.preface ul.actions {
+  background-color: transparent;
+  color: #f0f4f7;
+}
+
+html body #outer #main #feedback,
+html body #outer #feedback,
+html body #outer #main .comments,
+html body #outer #main ol.thread,
+html body #outer #main .thread,
+html body #outer .comment,
+html body #outer .comment .userstuff,
+html body #outer .thread .even,
+html body #outer li.comment,
+html body #outer #main li.comment {
+  background-color: rgba(36, 56, 45, 0.34);
+  background-image: none;
+  color: #eef2f6;
+  border-color: rgba(160, 196, 168, 0.28);
+  box-shadow: none;
+}
+
+html body #outer .comment h4.byline,
+html body #outer .comment .byline,
+html body #outer #main .comment h4.heading {
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  color: #f5f0e0;
+  background-color: transparent;
+  background-image: none;
+}
+
+html body #outer #main .kudos,
+html body #outer #main #kudos,
+html body #outer #kudos {
+  background-color: rgba(36, 56, 45, 0.28);
+  color: #eef2f6;
+  border: 1px solid rgba(160, 196, 168, 0.28);
+  border-radius: 8px;
+  padding: 0.55em 0.75em;
+}
+
+/* ---- Works / bookmarks / tags / users / collections blurbs ---- */
+html body #outer #main li.blurb,
+html body #outer #main.works-index li.blurb,
+html body #outer #main.bookmarks-index li.blurb,
+html body #outer #main.collections-index li.blurb,
+html body #outer #main.tags-show li.blurb,
+html body #outer #main.users-show li.blurb,
+html body #outer #main.search-results li.blurb,
+html body #outer #main ol.work.index > li.blurb,
+html body #outer #main ol.bookmark.index > li.blurb {
+  background-color: rgba(36, 56, 45, 0.26);
+  background-image: none;
+  border: none;
+  border-bottom: 1px solid rgba(160, 196, 168, 0.28);
+  border-radius: 0;
+  box-shadow: none;
+  color: #eef2f6;
+  padding-top: 0.95em;
+  padding-bottom: 1em;
+  padding-left: 0.35em;
+  padding-right: 0.35em;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html body #outer #main li.blurb h4.heading,
+html body #outer #main li.blurb h4.heading a,
+html body #outer #main li.blurb h4 a,
+html body #outer #main.works-search li.blurb h4.heading a,
+html body #outer #main.works-search li.blurb h4 a,
+html body #outer #main.search-results li.blurb h4 a,
+html body #outer #main ol.work.index li.blurb h4 a {
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  color: #f5f0e0;
+  opacity: 1;
+  text-shadow: none;
+}
+
+html body #outer #main li.blurb h5,
+html body #outer #main li.blurb h5.fandoms,
+html body #outer #main li.blurb h5 a,
+html body #outer #main li.blurb .datetime,
+html body #outer #main li.blurb dl.stats,
+html body #outer #main li.blurb .stats {
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  color: #b8c8d4;
+}
+
+html body #outer #main li.blurb .summary,
+html body #outer #main li.blurb .summary .userstuff,
+html body #outer #main li.blurb blockquote.userstuff {
+  color: #e8eef3;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+}
+
+/* ---- Search results + work search form ---- */
+html body #outer #main.works-search,
+html body #outer #main.search-index,
+html body #outer #main.works-search form,
+html body #outer #main form.search,
+html body #outer #main form#work-search,
+html body #outer #main form.work-search {
+  color: #f0f4f7;
+}
+
+html body #outer #main form.search,
+html body #outer #main form#work-search,
+html body #outer #main form.work-search,
+html body #outer #main.works-search form,
+html body #outer #main form.search fieldset,
+html body #outer #main form#work-search fieldset,
+html body #outer #main.works-search fieldset {
+  background-color: rgba(36, 56, 45, 0.38);
+  background-image: none;
+  color: #f0f4f7;
+  border: 1px solid rgba(160, 196, 168, 0.38);
+  border-radius: 8px;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+html body #outer #main form.search legend,
+html body #outer #main form#work-search legend,
+html body #outer #main.works-search legend,
+html body #outer #main form.search dt,
+html body #outer #main form.search label,
+html body #outer #main.works-search label {
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  color: #f5f0e0;
+  background-color: rgba(26, 46, 36, 0.55);
+}
+
+html body #outer #main form.search input,
+html body #outer #main form.search select,
+html body #outer #main form.search textarea,
+html body #outer #main.works-search input,
+html body #outer #main.works-search select,
+html body #outer #main.works-search textarea,
+html body #outer #main form#work-search input,
+html body #outer #main form#work-search select,
+html body #outer #main form.search input[type="text"],
+html body #outer #main.works-search input[type="text"],
+html body #outer #main form#work-search input[type="text"] {
+  background-color: rgba(18, 32, 26, 0.88);
+  background-image: none;
+  color: #ffffff;
+  border: 1px solid rgba(160, 196, 168, 0.55);
+  border-radius: 8px;
+}
+
+html body #outer #main form.search input[type="submit"],
+html body #outer #main form.search button,
+html body #outer #main.works-search input[type="submit"],
+html body #outer #main.works-search button,
+html body #outer #main form#work-search input[type="submit"] {
+  background-color: #5a4a20;
+  background-image: linear-gradient(to bottom, #a68b2e, #5a4a20);
+  color: #ffffff;
+  border: 1px solid #e0c070;
+  border-radius: 8px;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+}
+
+/* Site search hit list */
+html body #outer #main.search-results,
+html body #outer #main .search.results,
+html body #outer #main ol.work.index,
+html body #outer #main ol.bookmark.index,
+html body #outer #main ol.collection.index,
+html body #outer #main ol.user.index,
+html body #outer #main ol.tag.index {
+  background-color: transparent;
+  color: #eef2f6;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+
+/* ---- Filters / dashboard / refine sidebars ---- */
+html body #outer #dashboard,
+html body #outer #dashboard.own,
+html body #outer #dashboard.region {
+  background-color: rgba(36, 56, 45, 0.36);
+  background-image: none;
+  color: #f0f4f7;
+  border: none;
+  border-bottom: 1px solid rgba(160, 196, 168, 0.28);
+  box-shadow: none;
+  padding: 0.75em 1.75em 0.85em 1.75em;
+  box-sizing: border-box;
+}
+
+html body #outer #dashboard a,
+html body #outer #dashboard a:link,
+html body #outer #dashboard a:visited,
+html body #outer #dashboard ul li a {
+  background-color: rgba(36, 56, 45, 0.5);
+  background-image: none;
+  color: #f0f4f7;
+  border: 1px solid rgba(160, 196, 168, 0.45);
+  border-radius: 8px;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+}
+
+html body #outer #dashboard .current,
+html body #outer #dashboard .current a,
+html body #outer #dashboard a.current {
+  background-color: rgba(196, 168, 74, 0.78);
+  background-image: none;
+  color: #ffffff;
+  border-color: #e0c070;
+}
+
+html body #outer #main form.filters,
+html body #outer #main form#work-filters.filters,
+html body #outer #inner #main form.filters,
+html body #outer.filtering #main form.filters,
+html body #outer #main .filters {
+  background-color: rgba(36, 56, 45, 0.4);
+  background-image: none;
+  color: #f0f4f7;
+  border: 1px solid rgba(160, 196, 168, 0.36);
+  border-radius: 8px;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+html body #outer #main form.filters fieldset,
+html body #outer #main form#work-filters.filters fieldset,
+html body #outer #main .filters fieldset {
+  background-color: rgba(30, 50, 40, 0.42);
+  background-image: none;
+  color: #f0f4f7;
+  border: 1px solid rgba(160, 196, 168, 0.4);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+html body #outer #main form.filters legend,
+html body #outer #main form.filters dt,
+html body #outer #main form.filters dt.heading,
+html body #outer #main form.filters label,
+html body #outer #main .filters legend,
+html body #outer #main .filters label {
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  color: #f5f0e0;
+  background-color: rgba(26, 46, 36, 0.55);
+  background-image: none;
+}
+
+html body #outer #main form.filters input,
+html body #outer #main form.filters select,
+html body #outer #main form.filters textarea,
+html body #outer #main .filters input,
+html body #outer #main .filters select {
+  background-color: rgba(26, 46, 36, 0.62);
+  background-image: none;
+  color: #f0f4f7;
+  border: 1px solid rgba(160, 196, 168, 0.5);
+  border-radius: 8px;
+}
+
+html body #outer #main form.filters input[type="submit"],
+html body #outer #main form.filters button,
+html body #outer #main form.filters dd.submit input,
+html body #outer #main .filters input[type="submit"] {
+  background-color: #5a4a20;
+  background-image: linear-gradient(to bottom, #a68b2e, #5a4a20);
+  color: #ffffff;
+  border: 1px solid #e0c070;
+  border-radius: 8px;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+}
+
+/* When #main has shared gutter, cancel old edge-pull so filters stay inside rails */
+html body #outer #inner #main:not(.docs.index):not(:has(> ul.index > li.listbox)) form.filters,
+html body #outer #inner #main:not(.docs.index):not(:has(> ul.index > li.listbox)) form#work-filters.filters,
+html body #outer.filtering #inner #main:not(:has(> ul.index > li.listbox)) form.filters {
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.65em 0.75em;
+}
+
+/* ---- Modals / dropdowns / flash / notices / errors / autocomplete ---- */
+html body #outer .flash,
+html body #outer .notice,
+html body #outer .caution,
+html body #outer .error,
+html body #outer #main .flash,
+html body #outer #main .notice,
+html body #outer #main .caution,
+html body #outer #main .error,
+html body #outer #main p.flash,
+html body #outer #main p.notice,
+html body #outer #main p.error,
+html body #outer #main ul.error,
+html body #outer #main span.error,
+html body #outer #inner > .flash,
+html body #outer #inner > .notice,
+html body #outer #main p.notice.flash,
+html body #outer #main .flash.notice {
+  background-color: rgba(26, 46, 36, 0.92);
+  background-image: none;
+  color: #ffffff;
+  border: 1px solid rgba(224, 192, 112, 0.7);
+  border-radius: 8px;
+  box-shadow: none;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.55;
+  text-shadow: none;
+  opacity: 1;
+  padding: 0.7em 0.95em;
+  box-sizing: border-box;
+}
+
+html body #outer #main .error,
+html body #outer #main p.error,
+html body #outer #main ul.error,
+html body #outer #main span.error,
+html body #outer .error {
+  background-color: rgba(90, 40, 36, 0.88);
+  border-color: rgba(224, 160, 120, 0.75);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+html body #outer .confirmation,
+html body #outer .confirm,
+html body #outer #main .confirmation,
+html body #outer #main p.confirmation,
+html body #outer #main .actions .confirm,
+html body #outer #main .notice.warning {
+  background-color: rgba(26, 46, 36, 0.94);
+  background-image: none;
+  color: #ffffff;
+  border: 1px solid rgba(224, 192, 112, 0.72);
+  border-radius: 8px;
+  box-shadow: none;
+  font-weight: 500;
+  opacity: 1;
+}
+
+html body #outer .secondary,
+html body #outer #main .secondary,
+html body #outer .work.navigation .download,
+html body #outer .work.navigation .download .secondary,
+html body #outer .actions .secondary,
+html body #outer #main .actions .secondary,
+html body #outer .dropdown .secondary,
+html body #outer #ui-datepicker-div,
+html body .ui-dialog,
+html body #outer .ui-dialog,
+html body .ui-widget-content,
+html body #outer .ui-widget-content {
+  background-color: rgba(22, 38, 30, 0.94);
+  background-image: none;
+  color: #f0f4f7;
+  border: 1px solid rgba(160, 196, 168, 0.45);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+html body #outer .secondary a,
+html body #outer .secondary a:link,
+html body #outer .secondary a:visited,
+html body #outer .download a,
+html body #outer .download a:link,
+html body #outer .download a:visited,
+html body #outer .actions .secondary a {
+  background-color: transparent;
+  background-image: none;
+  color: #e8f2e4;
+  border: none;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+}
+
+html body #outer .secondary a:hover,
+html body #outer .download a:hover,
+html body #outer .actions .secondary a:hover {
+  color: #ffffff;
+  background-color: rgba(196, 168, 74, 0.28);
+}
+
+html body #outer #header li.dropdown ul.menu,
+html body #outer #header .dropdown ul.menu,
+html body #outer #greeting li.dropdown ul.menu,
+html body #outer #header ul.dropdown-menu,
+html body #outer #greeting ul.dropdown-menu,
+html body #outer .autocomplete div.dropdown ul,
+html body #outer .autocomplete .dropdown,
+html body #outer .autocomplete .dropdown ul,
+html body #outer .ui-autocomplete,
+html body #outer .ui-menu,
+html body .ui-autocomplete,
+html body .ui-menu {
+  background-color: rgba(22, 38, 30, 0.96);
+  background-image: none;
+  color: #f0f4f7;
+  border: 1px solid rgba(160, 196, 168, 0.48);
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+}
+
+html body #outer #header li.dropdown ul.menu a,
+html body #outer #header .dropdown ul.menu a,
+html body #outer #greeting li.dropdown ul.menu a,
+html body #outer .ui-menu a,
+html body #outer .ui-autocomplete a,
+html body #outer .autocomplete .dropdown a,
+html body #outer #main ul.autocomplete a {
+  background-color: transparent;
+  background-image: none;
+  color: #f0f4f7;
+  border: none;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+}
+
+html body #outer #header li.dropdown ul.menu a:hover,
+html body #outer #greeting li.dropdown ul.menu a:hover,
+html body #outer .ui-menu a:hover,
+html body #outer .ui-autocomplete a:hover,
+html body #outer .autocomplete .dropdown a:hover,
+html body #outer #main ul.autocomplete a:hover,
+html body .ui-menu .ui-state-active,
+html body .ui-menu .ui-state-focus {
+  background-color: rgba(196, 168, 74, 0.32);
+  background-image: none;
+  color: #ffffff;
+}
+
+/* Kill leftover light AO3 default panels under light text */
+html body #outer #main fieldset,
+html body #outer #main fieldset fieldset,
+html body #outer #main form dl,
+html body #outer #main .listbox,
+html body #outer #main .listbox .index,
+html body #outer #main table,
+html body #outer #main th,
+html body #outer #main td,
+html body #outer #main thead td,
+html body #outer #main tr:hover,
+html body #outer .own,
+html body #outer .draft,
+html body #outer .unread,
+html body #outer .child,
+html body #outer .annotation,
+html body #outer dl.index dd {
+  background-color: rgba(36, 56, 45, 0.4);
+  background-image: none;
+  color: #eef2f6;
+  box-shadow: none;
+}
+
+html body #outer #main th {
+  background-color: rgba(26, 46, 36, 0.62);
+  color: #f5f0e0;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+}
+
+/* ---- Forms, pagination, secondary nav under header ---- */
+html body #outer #header .secondary,
+html body #outer #header ul.secondary,
+html body #outer #header .secondary.navigation,
+html body #outer #header ul.navigation.actions.secondary,
+html body #outer #main ul.navigation.actions.secondary,
+html body #outer #main .navigation.actions.secondary {
+  background-color: transparent;
+  background-image: none;
+  color: #e8eef3;
+  border: none;
+  box-shadow: none;
+}
+
+html body #outer #header .secondary a,
+html body #outer #header ul.secondary a,
+html body #outer #main ul.navigation.actions.secondary a,
+html body #outer #main .navigation.actions.secondary a {
+  background-color: rgba(36, 56, 45, 0.48);
+  background-image: none;
+  color: #f0f4f7;
+  border: 1px solid rgba(160, 196, 168, 0.4);
+  border-radius: 8px;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+}
+
+html body #outer #main .pagination,
+html body #outer #main ol.pagination,
+html body #outer #main ul.pagination,
+html body #outer #main ol.navigation.pagination,
+html body #outer .pagination {
+  background-color: transparent;
+  color: #eef2f6;
+  margin: 0.85em 0;
+  padding: 0;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+}
+
+html body #outer #main .pagination a,
+html body #outer #main ol.pagination a,
+html body #outer #main ul.pagination a,
+html body #outer .pagination a,
+html body #outer .pagination li a {
+  background-color: rgba(36, 56, 45, 0.5);
+  background-image: none;
+  color: #f0f4f7;
+  border: 1px solid rgba(160, 196, 168, 0.45);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+html body #outer #main .pagination .current,
+html body #outer #main ol.pagination .current,
+html body #outer .pagination .current,
+html body #outer .pagination a.current {
+  background-color: rgba(196, 168, 74, 0.85);
+  background-image: none;
+  color: #ffffff;
+  border-color: #e0c070;
+}
+
+html body #outer #main form,
+html body #outer #main fieldset,
+html body #outer #main input,
+html body #outer #main textarea,
+html body #outer #main select,
+html body #outer #main label,
+html body #outer #main dt,
+html body #outer #main dd {
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+}
+
+html body #outer #main input[type="text"],
+html body #outer #main input[type="password"],
+html body #outer #main input[type="number"],
+html body #outer #main textarea,
+html body #outer #main select {
+  background-color: rgba(26, 46, 36, 0.62);
+  background-image: none;
+  color: #f0f4f7;
+  border: 1px solid rgba(160, 196, 168, 0.5);
+  border-radius: 8px;
+}
+
+html body #outer #main input[type="submit"],
+html body #outer #main button,
+html body #outer #main input[type="button"],
+html body #outer #main .actions a,
+html body #outer #main ul.actions a {
+  background-color: rgba(36, 56, 45, 0.55);
+  background-image: none;
+  color: #f0f4f7;
+  border: 1px solid rgba(160, 196, 168, 0.48);
+  border-radius: 8px;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+}
+
+html body #outer #main input[type="submit"]:hover,
+html body #outer #main button:hover,
+html body #outer #main .actions a:hover {
+  background-color: #5a4a20;
+  background-image: linear-gradient(to bottom, #a68b2e, #5a4a20);
+  color: #ffffff;
+  border-color: #e0c070;
+}
+
+@media screen and (max-width: 42em) {
+  html body #outer #inner #main:not(.docs.index):not(:has(> ul.index > li.listbox)):not(:has(> ol.index > li.listbox)):not(:has(> li.listbox)):not(:has(> li.letter.listbox)) {
+    padding-left: 1.25em;
+    padding-right: 1.25em;
+  }
+
+  html body #outer #inner #main:not(.docs.index):has(> ul.index > li.listbox) > h2,
+  html body #outer #inner #main:not(.docs.index):has(> ol.index > li.listbox) > h2,
+  html body #outer #inner #main:not(.docs.index):has(> ul.index > li.listbox) > h2.heading,
+  html body #outer #inner #main:not(.docs.index):has(> ol.index > li.listbox) > h2.heading {
+    padding-left: 1.25em;
+    padding-right: 1.25em;
+  }
+
+  html body #outer #dashboard,
+  html body #outer #dashboard.own,
+  html body #outer #dashboard.region {
+    padding-left: 1.25em;
+    padding-right: 1.25em;
+  }
+}
