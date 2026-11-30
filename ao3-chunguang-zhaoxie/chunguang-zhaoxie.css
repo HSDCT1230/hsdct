@@ -199,6 +199,11 @@ a:focus {
   position: relative;
   z-index: 60;
   overflow: visible;
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
 }
 
 #header .heading a,
@@ -210,10 +215,12 @@ a:focus {
 }
 
 #header .primary {
-  background-color: rgba(26, 46, 36, 0.72);
+  background: none;
+  background-color: transparent;
   background-image: none;
-  border: 1px solid rgba(160, 196, 168, 0.22);
-  border-radius: 10px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   margin: 0.45em 0 0.35em 0;
   padding: 0.4em 0.45em 0.45em 0.45em;
   text-align: center;
@@ -2321,8 +2328,8 @@ body.skins-edit #outer #main li.error,
 #outer #header ul.primary.navigation.actions > li.dropdown > ul.menu,
 #outer #header ul.primary.navigation.actions > li.dropdown > ul.menu.dropdown-menu,
 #outer #header ul.primary.navigation.actions > li.dropdown > ul.dropdown-menu {
-  left: -1px;
-  right: -1px;
+  left: 0;
+  right: 0;
   width: auto;
 }
 
@@ -3244,12 +3251,14 @@ body.skins-edit #outer #main li.error,
   text-align: center;
   overflow: visible;
   box-sizing: border-box;
-  background-color: rgba(30, 50, 40, 0.42);
+  background: none;
+  background-color: transparent;
   background-image: none;
+  border: none;
   border-width: 0;
   border-style: solid;
   border-color: transparent;
-  border-radius: 10px;
+  border-radius: 0;
   box-shadow: none;
   z-index: 60;
 }
@@ -3348,12 +3357,14 @@ body.skins-edit #outer #main li.error,
   text-align: center;
   overflow: visible;
   box-sizing: border-box;
-  background-color: rgba(26, 46, 36, 0.42);
+  background: none;
+  background-color: transparent;
   background-image: none;
-  border-width: 1px;
+  border: none;
+  border-width: 0;
   border-style: solid;
-  border-color: rgba(160, 196, 168, 0.22);
-  border-radius: 10px;
+  border-color: transparent;
+  border-radius: 0;
   box-shadow: none;
   z-index: 40;
 }
@@ -6522,7 +6533,11 @@ body.dashboard #outer #main {
 }
 
 #outer #header .primary {
-  border-color: rgba(201, 168, 76, 0.35);
+  background: none;
+  background-color: transparent;
+  border: none;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 #outer #main h2.heading,
@@ -7000,8 +7015,12 @@ body.javascript #outer.wrapper {
 
 #outer #header .primary,
 #outer #header ul.primary.navigation.actions {
-  background-color: rgba(26, 48, 38, 0.32);
-  border-color: rgba(160, 196, 168, 0.16);
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 #outer #header .primary > li > a,
@@ -7357,15 +7376,27 @@ html body.home #outer #header {
   box-sizing: border-box;
 }
 
-/* Nav trays (#greeting, ul.primary) stay transparent; buttons/inputs keep fills */
+/*
+ * No tray / bar behind greeting or primary rows.
+ * Beat #outer header#header.region > nav#greeting / > nav > ul.primary
+ * (3 IDs + class) with html body + same path. Buttons/inputs keep fills.
+ */
+html body #outer #greeting,
 html body #outer #header #greeting,
 html body #outer #header nav#greeting,
+html body #outer header#header.region > nav#greeting,
 html body #outer #header ul.primary,
 html body #outer #header .primary,
-html body #outer #header ul.primary.navigation.actions {
+html body #outer #header ul.primary.navigation.actions,
+html body #outer header#header.region > ul.primary.navigation.actions,
+html body #outer header#header.region > nav > ul.primary.navigation.actions,
+html body #outer #header ul.user.navigation.actions,
+html body #outer #greeting ul.user.navigation.actions {
+  background: none;
   background-color: transparent;
   background-image: none;
-  border-color: transparent;
+  border: none;
+  border-radius: 0;
   box-shadow: none;
 }
 
@@ -7938,5 +7969,236 @@ html body #outer #footer .module h3.heading.landmark {
   html body #outer #footer .module h3.heading.landmark {
     letter-spacing: 0.2em;
     font-size: 1.1em;
+  }
+}
+
+/*
+ * =====================================================================
+ * Nav tray kill (keep last among header chrome)
+ * HI/POST/LOG OUT + FANDOMS/BROWSE/Search/ABOUT rows: no bar/tray fill.
+ * Individual link pills, search field, Search submit keep their fills.
+ * AO3-safe: no calc / pointer-events / #outer bg url.
+ * =====================================================================
+ */
+html body #outer header#header.region > nav#greeting,
+html body #outer header#header.region > nav#greeting.actions,
+html body #outer header#header.region > ul.primary.navigation.actions,
+html body #outer header#header.region > nav > ul.primary.navigation.actions,
+html body #outer header#header.region .primary {
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/*
+ * =====================================================================
+ * Film-cell alignment (final override — keep last)
+ * Unify L/R edges under continuous vertical rails: zero nested side
+ * insets on splash lists/headings; restore #footer as strip continuation
+ * (same max-width / rail width / content gutter as #header + #inner).
+ * No side borders on cells (rails already on shells). AO3-safe.
+ * =====================================================================
+ */
+
+/* Nested splash chrome must not add a second horizontal gutter */
+html body #outer #main.splash > .module h2,
+html body #outer #main.splash > .module h3,
+html body #outer #main.splash > .module h3.heading,
+html body #outer #main.splash > .news h3,
+html body #outer #main.splash > .favorite h3,
+html body #outer #main.splash > .browse h3,
+html body #outer #main.docs.index .splash > .module h3.heading,
+html body #outer #main.docs.index .splash > .browse.module h3.heading,
+html body #outer #main.docs.index .splash > .latest.news.module h3.heading,
+html body #outer #main.docs.index .splash > .favorite.module h3.heading,
+html body #outer #main .splash > .module h3.heading {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+  background-color: transparent;
+  background-image: none;
+}
+
+html body #outer #main.splash > .module .index,
+html body #outer #main.splash > .module ul,
+html body #outer #main.splash > .module ol,
+html body #outer #main.splash > .news ul,
+html body #outer #main.splash > .favorite ul,
+html body #outer #main.splash > .browse ul,
+html body #outer #main.docs.index .splash > .module .index,
+html body #outer #main.docs.index .splash > .module ul,
+html body #outer #main.docs.index .splash > .browse.module ul,
+html body #outer #main.docs.index .splash > .browse.module .index,
+html body #outer #main.docs.index .splash > .latest.news.module ul,
+html body #outer #main.docs.index .splash > .latest.news.module .index,
+html body #outer #main.docs.index .splash > .favorite.module ul,
+html body #outer #main .splash > .module ul,
+html body #outer #main .splash > .module .index {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html body #outer #main.docs.index .splash > .latest.news.module li.post,
+html body #outer #main.docs.index .splash > .latest.news.module li.group,
+html body #outer #main.splash > .news li,
+html body #outer #main .splash > .latest.news.module li.post {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Non-splash #main: no side pad — listbox cells own the shared gutter */
+html body #outer #inner #main:not(.docs.index) {
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+html body #outer #inner #main:not(.docs.index) > h2,
+html body #outer #inner #main:not(.docs.index) > h2.heading {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0.55em;
+  padding-right: 0.55em;
+  box-sizing: border-box;
+}
+
+/* Footer rejoins vertical strip so cells share rails with header/inner */
+html body #outer #footer,
+html body #outer #footer.region,
+html body #outer footer#footer,
+html body #outer.wrapper #footer {
+  clear: both;
+  float: none;
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 42em;
+  min-width: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  color: #f0f4f7;
+  background-color: rgba(36, 56, 45, 0.34);
+  background-image: repeating-linear-gradient(
+      180deg,
+      #0a0a0a 0,
+      #0a0a0a 8px,
+      rgba(58, 78, 64, 0.42) 8px,
+      rgba(58, 78, 64, 0.42) 14px,
+      #0a0a0a 14px,
+      #0a0a0a 24px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      #0a0a0a 0,
+      #0a0a0a 8px,
+      rgba(58, 78, 64, 0.42) 8px,
+      rgba(58, 78, 64, 0.42) 14px,
+      #0a0a0a 14px,
+      #0a0a0a 24px
+    );
+  background-size: 12px auto, 12px auto;
+  background-position: left top, right top;
+  background-repeat: repeat-y, repeat-y;
+  border-top: none;
+  border-bottom: 10px solid #0a0a0a;
+  border-left: 12px solid #0a0a0a;
+  border-right: 12px solid #0a0a0a;
+  border-radius: 0 0 1px 1px;
+  box-shadow: none;
+}
+
+html body #outer #footer > .module,
+html body #outer #footer > .module.group {
+  position: relative;
+  border: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 0;
+  padding-top: 0.85em;
+  padding-bottom: 1em;
+  padding-left: 0.55em;
+  padding-right: 0.55em;
+  margin: 0;
+  background-color: rgba(36, 56, 45, 0.32);
+  background-image: none;
+  box-shadow: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  width: 100%;
+  float: none;
+}
+
+html body #outer #footer > .module h3.heading,
+html body #outer #footer > .module h3.heading.landmark,
+html body #outer #footer > .module h4.heading {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+}
+
+html body #outer #footer > .module ul.actions,
+html body #outer #footer > .module ul.menu,
+html body #outer #footer > .module .actions {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media screen and (max-width: 42em) {
+  html body #outer #footer,
+  html body #outer #footer.region,
+  html body #outer footer#footer {
+    border-left-width: 8px;
+    border-right-width: 8px;
+    border-bottom-width: 8px;
+    border-top-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    background-size: 8px auto, 8px auto;
+    border-radius: 0 0 1px 1px;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  html body #outer #footer > .module,
+  html body #outer #footer > .module.group {
+    border: none;
+    border-bottom: none;
+    border-radius: 0;
+    padding-top: 0.65em;
+    padding-bottom: 0.8em;
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+  }
+
+  html body #outer #inner #main:not(.docs.index) > h2,
+  html body #outer #inner #main:not(.docs.index) > h2.heading {
+    padding-left: 0.4em;
+    padding-right: 0.4em;
   }
 }
