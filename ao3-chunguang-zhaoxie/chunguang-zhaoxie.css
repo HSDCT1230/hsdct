@@ -6970,44 +6970,25 @@ body.javascript #outer.wrapper {
 }
 
 /*
- * 35mm / contact-sheet film frames (CSS-only sprockets; see assets/components/film-frame-reference.png)
- * Thick black outer rail, cream inner matte, perforated top/bottom rhythm.
+ * Contact-sheet film frames (see assets/components/film-frame-reference.png)
+ * Thin black matte + subtle gold hairline — reading-friendly; sprocket bands dialed back.
+ * AO3-safe: no #outer bg url, no webp urls, no pointer-events, no calc, no texture ::before urls.
  */
 #outer #inner,
 #outer #inner.wrapper {
   position: relative;
   z-index: 2;
-  background-color: rgba(42, 62, 50, 0.92);
-  background-image: repeating-linear-gradient(
-      90deg,
-      #0a0a0a 0,
-      #0a0a0a 11px,
-      rgba(58, 78, 64, 0.98) 11px,
-      rgba(58, 78, 64, 0.98) 17px,
-      #0a0a0a 17px,
-      #0a0a0a 30px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #0a0a0a 0,
-      #0a0a0a 11px,
-      rgba(58, 78, 64, 0.98) 11px,
-      rgba(58, 78, 64, 0.98) 17px,
-      #0a0a0a 17px,
-      #0a0a0a 30px
-    );
-  background-size: auto 11px, auto 11px;
-  background-position: left top, left bottom;
-  background-repeat: repeat-x, repeat-x;
-  border: 7px solid #0a0a0a;
-  border-radius: 2px;
-  padding-top: 15px;
-  padding-bottom: 15px;
-  box-shadow: inset 0 0 0 2px rgba(228, 212, 178, 0.28), inset 0 0 3em rgba(201, 168, 76, 0.05);
+  background-color: rgba(42, 62, 50, 0.94);
+  background-image: none;
+  border: 3px solid #0a0a0a;
+  border-radius: 1px;
+  padding-top: 0.55em;
+  padding-bottom: 0.55em;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.38);
   box-sizing: border-box;
 }
 
-/* Homepage splash: translucent inner column — hero shows through; non-home keeps 0.92 above */
+/* Homepage splash: translucent inner column — hero shows through; list/read pages keep opaque above */
 body.home #outer #inner,
 body.home #outer #inner.wrapper,
 #outer #inner:has(#main.docs.index),
@@ -7015,27 +6996,11 @@ body.home #outer #inner.wrapper,
 #outer #inner:has(#main.splash),
 #outer #inner:has(#main.home) {
   background-color: rgba(42, 62, 50, 0.24);
-  background-image: repeating-linear-gradient(
-      90deg,
-      #0a0a0a 0,
-      #0a0a0a 11px,
-      rgba(58, 78, 64, 0.4) 11px,
-      rgba(58, 78, 64, 0.4) 17px,
-      #0a0a0a 17px,
-      #0a0a0a 30px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #0a0a0a 0,
-      #0a0a0a 11px,
-      rgba(58, 78, 64, 0.4) 11px,
-      rgba(58, 78, 64, 0.4) 17px,
-      #0a0a0a 17px,
-      #0a0a0a 30px
-    );
-  box-shadow: inset 0 0 0 2px rgba(228, 212, 178, 0.3), inset 0 0 2em rgba(201, 168, 76, 0.04);
+  background-image: none;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.32);
 }
 
+/* Modules / listboxes / footer: thin matte + gold hairline (no sprocket chrome) */
 #outer #main.splash .module,
 #outer #main.splash .news,
 #outer #main.splash .favorite,
@@ -7047,39 +7012,25 @@ body.home #outer #inner.wrapper,
 #outer #footer .module,
 #outer #footer .module.group {
   position: relative;
-  border: 5px solid #0a0a0a;
+  border: 2px solid #0a0a0a;
   border-radius: 1px;
-  padding: 0.35em 0.3em 0.4em;
-  padding-top: 14px;
-  padding-bottom: 14px;
-  background-color: rgba(36, 56, 45, 0.9);
-  background-image: repeating-linear-gradient(
-      90deg,
-      #0a0a0a 0,
-      #0a0a0a 9px,
-      rgba(48, 68, 54, 0.97) 9px,
-      rgba(48, 68, 54, 0.97) 14px,
-      #0a0a0a 14px,
-      #0a0a0a 24px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #0a0a0a 0,
-      #0a0a0a 9px,
-      rgba(48, 68, 54, 0.97) 9px,
-      rgba(48, 68, 54, 0.97) 14px,
-      #0a0a0a 14px,
-      #0a0a0a 24px
-    );
-  background-size: auto 9px, auto 9px;
-  background-position: left top, left bottom;
-  background-repeat: repeat-x, repeat-x;
-  box-shadow: inset 0 0 0 2px rgba(228, 212, 178, 0.22);
+  padding: 0.45em 0.55em 0.55em;
+  background-color: rgba(36, 56, 45, 0.94);
+  background-image: none;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.28);
   box-sizing: border-box;
   max-width: 100%;
 }
 
-/* Light-leak corner glow — splash modules only */
+/* List / reading surfaces: opaque fill, quiet frame — text contrast over film chrome */
+#outer #main .listbox,
+#outer #footer .module,
+#outer #footer .module.group {
+  background-color: rgba(36, 56, 45, 0.96);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.22);
+}
+
+/* Light-leak corner glow — splash modules only, very subtle */
 #outer #main.splash .module,
 #outer #main.splash .news,
 #outer #main.splash .favorite,
@@ -7087,14 +7038,13 @@ body.home #outer #inner.wrapper,
 #outer #main.docs.index .splash .module,
 #outer #main.docs.index .splash .browse.module,
 #outer #main.docs.index .splash .latest.news.module {
-  box-shadow: inset 0 0 0 2px rgba(228, 212, 178, 0.22), inset 28px 22px 56px -32px rgba(255, 145, 45, 0.26),
-    inset -20px -18px 48px -36px rgba(255, 118, 28, 0.14), 0 0 0 1px rgba(212, 168, 75, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.3), inset 18px 14px 36px -28px rgba(255, 150, 55, 0.12),
+    inset -12px -10px 28px -24px rgba(255, 130, 40, 0.06);
   border-color: #0a0a0a;
-  border-top-color: rgba(255, 170, 70, 0.35);
-  border-left-color: rgba(255, 150, 55, 0.28);
+  border-top-color: rgba(255, 170, 70, 0.16);
+  border-left-color: rgba(255, 150, 55, 0.12);
 }
 
-/* Frame-number typography on module rails */
 /* Homepage splash modules: light film fill so chunguang hero reads through (borders unchanged) */
 #outer #main.splash .module,
 #outer #main.splash .news,
@@ -7115,24 +7065,7 @@ body.home #outer #main .latest.news.module,
 body.home #outer #main .favorite.module,
 body.home #outer #main .news.module {
   background-color: rgba(36, 56, 45, 0.22);
-  background-image: repeating-linear-gradient(
-      90deg,
-      #0a0a0a 0,
-      #0a0a0a 9px,
-      rgba(48, 68, 54, 0.36) 9px,
-      rgba(48, 68, 54, 0.36) 14px,
-      #0a0a0a 14px,
-      #0a0a0a 24px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #0a0a0a 0,
-      #0a0a0a 9px,
-      rgba(48, 68, 54, 0.36) 9px,
-      rgba(48, 68, 54, 0.36) 14px,
-      #0a0a0a 14px,
-      #0a0a0a 24px
-    );
+  background-image: none;
 }
 
 body.home #outer #main.docs.index,
@@ -7174,9 +7107,8 @@ body.home #outer #main.docs.index .splash .latest.news.module,
 #outer #main.splash .news h3,
 #outer #main.splash .favorite h3,
 #outer #main.docs.index .splash .module h3.heading {
-  border-bottom: 2px solid #0a0a0a;
-  border-bottom-color: rgba(10, 10, 10, 0.95);
-  box-shadow: inset 0 -1px 0 rgba(228, 212, 178, 0.2);
+  border-bottom: 1px solid rgba(10, 10, 10, 0.85);
+  box-shadow: inset 0 -1px 0 rgba(212, 175, 95, 0.18);
   padding-bottom: 0.2em;
 }
 
@@ -7226,10 +7158,10 @@ body.home #outer #main.docs.index .splash .latest.news.module,
 
   #outer #inner,
   #outer #inner.wrapper {
-    border-width: 5px;
-    padding-top: 13px;
-    padding-bottom: 13px;
-    box-shadow: inset 0 0 0 2px rgba(228, 212, 178, 0.24), inset 0 0 2em rgba(201, 168, 76, 0.04);
+    border-width: 2px;
+    padding-top: 0.45em;
+    padding-bottom: 0.45em;
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.3);
   }
 
   #outer #main.splash .module,
@@ -7240,9 +7172,8 @@ body.home #outer #main.docs.index .splash .latest.news.module,
   #outer #main .listbox,
   #outer #footer .module,
   #outer #footer .module.group {
-    border-width: 4px;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    border-width: 2px;
+    padding: 0.4em 0.45em 0.5em;
     margin-left: 0;
     margin-right: 0;
   }
