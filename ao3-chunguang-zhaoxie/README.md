@@ -24,7 +24,7 @@ Archive of Our Own 站点皮肤。深绿底、电影《春光乍泄》剧照底�
 
 ## 小组件 / 素材
 
-若你有本机 `皮肤` 文件夹里的小图标或装饰图，可放到本仓库 `ao3-chunguang-zhaoxie/assets/components/` 并说明用途，再在 CSS 里引用 `raw` 地址。当前 1.0 未嵌入外部小组件，避免 AO3 消毒器与外站防盗链问题。
+`assets/components/` 已含页脚装饰图（拥抱 / 云 / 水瓶 / 拖鞋 WebP），CSS 内以 GitHub raw 钉版本。新增素材时改 raw 提交 SHA，并注意 AO3 消毒器可能剥掉部分 `background-image` 外链。
 
 ## 目录
 
@@ -32,6 +32,7 @@ Archive of Our Own 站点皮肤。深绿底、电影《春光乍泄》剧照底�
 ao3-chunguang-zhaoxie/
 ├── chunguang-zhaoxie.css    # 贴进 AO3
 ├── assets/chunguang-bg.webp
+├── assets/components/*.webp  # 页脚等小图标
 ├── preview/index.html      # 预览导航
 ├── preview/home.html       # 首页 splash
 ├── preview/fandoms.html    # Fandoms 列表
