@@ -28,7 +28,7 @@ body {
 body.javascript #outer,
 body.javascript #outer.wrapper {
   background-color: #1a2e24;
-  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0) 0%, rgba(26, 48, 38, 0) 46%, rgba(26, 48, 38, 0.28) 68%, rgba(26, 48, 38, 0.72) 84%, rgba(26, 48, 38, 1) 100%), url("https://raw.githubusercontent.com/HSDCT1230/hsdct/34a63e6749467a6d57bd0aa614965257b8197351/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
+  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0) 0%, rgba(26, 48, 38, 0) 46%, rgba(26, 48, 38, 0.28) 68%, rgba(26, 48, 38, 0.72) 84%, rgba(26, 48, 38, 1) 100%), url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c60ff922446463e9737d09bee3ea7431a7cd4961/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
   background-repeat: no-repeat, no-repeat;
   background-position: center top, center top;
   background-size: 100% 52em, cover;
@@ -171,7 +171,7 @@ a:focus {
 }
 
 #header .primary {
-  background-color: rgba(8, 14, 24, 0.72);
+  background-color: rgba(26, 46, 36, 0.72);
   background-image: none;
   border: 1px solid rgba(160, 196, 168, 0.22);
   border-radius: 10px;
@@ -228,7 +228,7 @@ a:focus {
 #greeting li.dropdown.open ul.menu,
 #header #small_login ul.menu,
 #header li.user ul.menu {
-  background-color: rgba(8, 14, 24, 0.96);
+  background-color: rgba(26, 46, 36, 0.96);
   background-image: none;
   border: 1px solid rgba(160, 196, 168, 0.42);
   box-shadow: none;
@@ -650,7 +650,7 @@ input,
 textarea,
 select,
 select option {
-  background-color: rgba(8, 14, 24, 0.82);
+  background-color: rgba(26, 46, 36, 0.82);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.55);
   border-radius: 8px;
@@ -662,7 +662,7 @@ select option {
 
 #header #search input,
 #search input {
-  background-color: rgba(8, 14, 24, 0.82);
+  background-color: rgba(26, 46, 36, 0.82);
   color: #f0f4f7;
 }
 
@@ -677,7 +677,7 @@ select option {
 .flash,
 .notice,
 .caution {
-  background-color: rgba(8, 14, 24, 0.82);
+  background-color: rgba(26, 46, 36, 0.82);
   color: #f0f4f7;
   border: none;
   border-bottom: 1px solid rgba(196, 168, 74, 0.38);
@@ -774,7 +774,7 @@ select option {
 
 legend {
   color: #f0f4f7;
-  background-color: rgba(8, 14, 24, 0.9);
+  background-color: rgba(26, 46, 36, 0.9);
   border: 1px solid rgba(160, 196, 168, 0.48);
   padding: 0.12em 0.55em;
   border-radius: 6px;
@@ -868,7 +868,7 @@ td {
 }
 
 th {
-  background-color: rgba(8, 14, 24, 0.55);
+  background-color: rgba(26, 46, 36, 0.55);
 }
 
 td {
@@ -1055,7 +1055,7 @@ body.skins-edit #outer #main fieldset legend,
 body.skins-new #outer #main fieldset legend,
 body.skins-show #outer #main fieldset legend {
   color: #f0f4f7;
-  background-color: rgba(8, 14, 24, 0.92);
+  background-color: rgba(26, 46, 36, 0.92);
   border: 1px solid rgba(160, 196, 168, 0.5);
 }
 
@@ -1068,7 +1068,7 @@ body.skins-new #outer #main fieldset select,
 body.skins-show #outer #main fieldset input,
 body.skins-show #outer #main fieldset textarea,
 body.skins-show #outer #main fieldset select {
-  background-color: rgba(8, 14, 24, 0.9);
+  background-color: rgba(26, 46, 36, 0.9);
   color: #f0f4f7;
   border: 1px solid #6b8f72;
 }
@@ -1183,7 +1183,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main p.jump input[type="text"],
 #outer #main form.pagination input[type="text"],
 #outer .pagination input[type="text"] {
-  background-color: rgba(8, 14, 24, 0.9);
+  background-color: rgba(26, 46, 36, 0.9);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.55);
 }
@@ -1207,7 +1207,7 @@ body.skins-show #outer #main fieldset select {
 #outer #greeting .dropdown ul.menu,
 #outer #header #small_login ul.menu,
 #outer #header li.user ul.menu {
-  background-color: rgba(8, 14, 24, 0.96);
+  background-color: rgba(26, 46, 36, 0.96);
   background-image: none;
   border: 1px solid rgba(160, 196, 168, 0.42);
   overflow: visible;
@@ -1500,7 +1500,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main h4.landmark,
 #outer #main .landmark.heading,
 #outer #main .listbox .landmark {
-  background-color: rgba(8, 14, 24, 0.5);
+  background-color: rgba(26, 46, 36, 0.5);
   color: #f0f4f7;
   border: none;
   border-bottom: 1px solid rgba(160, 196, 168, 0.32);
@@ -1540,7 +1540,7 @@ body.skins-show #outer #main fieldset select {
   border: 1px solid rgba(160, 196, 168, 0.28);
   border-radius: 10px;
   overflow: hidden;
-  background-color: rgba(8, 14, 24, 0.38);
+  background-color: rgba(26, 46, 36, 0.38);
   margin: 0.75em 0;
   box-sizing: border-box;
 }
@@ -1550,7 +1550,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main.splash .news h3,
 #outer #main.splash .favorite h3,
 #outer #main.splash h3.landmark {
-  background-color: rgba(8, 14, 24, 0.65);
+  background-color: rgba(26, 46, 36, 0.65);
   border: none;
   border-bottom: 2px solid rgba(196, 168, 74, 0.55);
   border-radius: 0;
@@ -1577,7 +1577,7 @@ body.skins-show #outer #main fieldset select {
 
 #outer #main .listbox a.tag,
 #outer #main ol.index li a.tag {
-  background-color: rgba(8, 14, 24, 0.72);
+  background-color: rgba(26, 46, 36, 0.72);
   color: #e8eef3;
 }
 
@@ -1637,7 +1637,7 @@ body.skins-show #outer #main fieldset select {
 
 #outer #main li.blurb dl.stats a,
 #outer #main li.blurb .stats a {
-  background-color: rgba(8, 14, 24, 0.55);
+  background-color: rgba(26, 46, 36, 0.55);
   color: #d8e2ea;
   border: 1px solid rgba(160, 196, 168, 0.35);
   border-radius: 6px;
@@ -1669,7 +1669,7 @@ body.skins-show #outer #main fieldset select {
 
 #outer #main fieldset legend {
   color: #f0f4f7;
-  background-color: rgba(8, 14, 24, 0.92);
+  background-color: rgba(26, 46, 36, 0.92);
   border: 1px solid rgba(160, 196, 168, 0.48);
 }
 
@@ -1692,7 +1692,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main form.edit fieldset ol li,
 #outer #main .work.list li,
 #outer #main fieldset .work.index li {
-  background-color: rgba(8, 14, 24, 0.42);
+  background-color: rgba(26, 46, 36, 0.42);
   border-color: rgba(160, 196, 168, 0.22);
   color: #eef2f6;
 }
@@ -1709,7 +1709,7 @@ body.skins-show #outer #main fieldset select {
 
 #outer #main input[type="checkbox"],
 #outer #main input[type="radio"] {
-  background-color: rgba(8, 14, 24, 0.9);
+  background-color: rgba(26, 46, 36, 0.9);
   border: 1px solid rgba(160, 196, 168, 0.55);
 }
 
@@ -1892,7 +1892,7 @@ body.skins-show #outer #main fieldset select {
 
 #outer #main textarea,
 #outer #main textarea:focus {
-  background-color: rgba(8, 14, 24, 0.98);
+  background-color: rgba(26, 46, 36, 0.98);
   color: #e0efe4;
 }
 
@@ -2042,7 +2042,7 @@ body.skins-show #outer #main textarea,
 #outer #main fieldset textarea,
 #outer #main textarea#content,
 #outer #main textarea.large {
-  background-color: rgba(8, 14, 24, 0.96);
+  background-color: rgba(26, 46, 36, 0.96);
   color: #e0efe4;
   border: 1px solid rgba(160, 196, 168, 0.58);
   padding: 0.75em 0.85em;
@@ -2072,7 +2072,7 @@ body.skins-edit #outer #main fieldset input,
 body.skins-new #outer #main fieldset input,
 #outer #main form fieldset input[type="text"],
 #outer #main fieldset input[type="text"] {
-  background-color: rgba(8, 14, 24, 0.96);
+  background-color: rgba(26, 46, 36, 0.96);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.58);
   padding: 0.45em 0.65em;
@@ -2083,7 +2083,7 @@ body.skins-new #outer #main fieldset legend,
 body.skins-show #outer #main fieldset legend,
 #outer #main form fieldset legend {
   color: #f0f4f7;
-  background-color: rgba(8, 14, 24, 0.94);
+  background-color: rgba(26, 46, 36, 0.94);
   border: 1px solid rgba(160, 196, 168, 0.5);
   padding: 0.15em 0.6em;
 }
@@ -3304,11 +3304,11 @@ body.skins-edit #outer #main li.error,
   text-align: center;
   overflow: visible;
   box-sizing: border-box;
-  background-color: #080e18;
+  background-color: rgba(26, 46, 36, 0.85);
   background-image: none;
-  border-width: 0;
+  border-width: 1px;
   border-style: solid;
-  border-color: transparent;
+  border-color: rgba(160, 196, 168, 0.22);
   border-radius: 10px;
   box-shadow: none;
   z-index: 40;
@@ -4480,7 +4480,7 @@ body.javascript #outer #inner #main form.filters,
 }
 
 #outer #main table th {
-  background-color: rgba(8, 14, 24, 0.55);
+  background-color: rgba(26, 46, 36, 0.55);
 }
 
 #outer #footer a,
@@ -5389,7 +5389,7 @@ body.home #outer #inner.wrapper {
 #outer:has(#main.splash),
 body.home #outer,
 body.home #outer.wrapper {
-  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0) 0%, rgba(26, 48, 38, 0) 48%, rgba(26, 48, 38, 0.22) 64%, rgba(26, 48, 38, 0.72) 82%, rgba(26, 48, 38, 1) 100%), url("https://raw.githubusercontent.com/HSDCT1230/hsdct/34a63e6749467a6d57bd0aa614965257b8197351/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
+  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0) 0%, rgba(26, 48, 38, 0) 48%, rgba(26, 48, 38, 0.22) 64%, rgba(26, 48, 38, 0.72) 82%, rgba(26, 48, 38, 1) 100%), url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c60ff922446463e9737d09bee3ea7431a7cd4961/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
   background-repeat: no-repeat, no-repeat;
   background-position: center top, center top;
   background-size: 100% 58em, cover;
@@ -5517,7 +5517,7 @@ body.home #outer #main .browse p.note,
   line-height: 1.45;
   margin: 0 0 0.85em 0;
   padding: 0;
-  text-shadow: 0 1px 2px rgba(8, 14, 24, 0.55);
+  text-shadow: 0 1px 2px rgba(26, 46, 36, 0.55);
 }
 
 #outer #main.docs.index .splash .favorite.module ul,
@@ -5593,7 +5593,7 @@ body.home #outer #main .browse li a {
   color: #f0f4f7;
   font-family: "lucida grande", "lucida sans unicode", "dejavu sans", "helvetica", "arial", sans-serif;
   text-decoration: none;
-  text-shadow: 0 1px 2px rgba(8, 14, 24, 0.45);
+  text-shadow: 0 1px 2px rgba(26, 46, 36, 0.45);
 }
 
 #outer #main.docs.index .splash .favorite.module li a:hover,
@@ -6327,7 +6327,7 @@ body.dashboard #outer #main {
   max-width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 0.55em 0.75em;
+  padding: 0.55em 2.85em 0.55em 0.75em;
   box-sizing: border-box;
   overflow: visible;
   white-space: normal;
@@ -6336,18 +6336,30 @@ body.dashboard #outer #main {
   word-break: break-word;
   line-height: 1.4;
   text-align: left;
-  background-image: none;
-  background-color: #1d4f91;
-  color: #ffffff;
-  border: none;
+  background-repeat: no-repeat;
+  background-position: right 0.65em center;
+  background-size: 1.75em 1.75em;
+  background-color: #24382d;
+  color: #f0f4f7;
+  border: 1px solid rgba(201, 168, 76, 0.42);
   border-radius: 8px;
   box-shadow: none;
 }
 
+#outer #footer a.bluesky,
+#outer #footer .module a.bluesky {
+  background-color: #24382d;
+  color: #e0c070;
+  border-color: rgba(224, 192, 112, 0.45);
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c60ff922446463e9737d09bee3ea7431a7cd4961/ao3-chunguang-zhaoxie/assets/components/icon-cloud.webp");
+}
+
 #outer #footer a.tumblr,
 #outer #footer .module a.tumblr {
-  background-color: #2a3548;
-  color: #ffffff;
+  background-color: rgba(26, 46, 36, 0.95);
+  color: #e8eef3;
+  border-color: rgba(201, 168, 76, 0.38);
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c60ff922446463e9737d09bee3ea7431a7cd4961/ao3-chunguang-zhaoxie/assets/components/icon-flip-flops.webp");
 }
 
 #outer #footer .module ul.actions a:hover,
@@ -6356,7 +6368,24 @@ body.dashboard #outer #main {
 #outer #footer a.tumblr:hover {
   background-color: #5a4a20;
   color: #ffffff;
-  border: none;
+  border-color: #e0c070;
+}
+
+#outer #footer .module.group {
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c60ff922446463e9737d09bee3ea7431a7cd4961/ao3-chunguang-zhaoxie/assets/components/icon-water-bottle.webp");
+  background-repeat: no-repeat;
+  background-position: right 0.55em top 0.55em;
+  background-size: 2.1em 2.1em;
+}
+
+#outer #footer .module h3.landmark,
+#outer #footer .module h3.heading.landmark {
+  padding-left: 2.35em;
+  min-height: 2em;
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c60ff922446463e9737d09bee3ea7431a7cd4961/ao3-chunguang-zhaoxie/assets/components/chunguang-embrace.webp");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 2em 2em;
 }
 
 #outer #footer ul.navigation.actions > li > a,
@@ -6714,7 +6743,7 @@ html body .ui-datepicker .ui-icon {
 html body #modal-bg,
 html body .ui-widget-overlay,
 html body .ui-dialog-overlay {
-  background-color: rgba(8, 14, 24, 0.72);
+  background-color: rgba(26, 46, 36, 0.72);
   background-image: none;
   opacity: 1;
 }

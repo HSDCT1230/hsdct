@@ -9,4 +9,9 @@
 
 `https://raw.githubusercontent.com/HSDCT1230/hsdct/<commit>/ao3-chunguang-zhaoxie/assets/components/<文件名>`
 
-当前 1.0 仅用剧照底图，无外链小组件，避免 AO3 消毒器拒绝或防盗链失效。
+当前 1.0 组件（WebP，CSS 内 raw 固定 commit）：
+
+- `chunguang-embrace.webp` — 页脚「Follow us」标题左侧
+- `icon-cloud.webp` — Bluesky 按钮右侧
+- `icon-flip-flops.webp` — Tumblr 按钮右侧
+- `icon-water-bottle.webp` — 页脚模块右上角装饰
