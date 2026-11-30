@@ -3,8 +3,8 @@
 
 /* 春光乍泄 · AO3 site skin
  * Spring greens + golden accents. Hero: chunguang-bg.jpg on html (AO3: no webp, no bg url on #outer).
+ * Soft bottom fade: #outer gradient-only (no url) into forest green over full-bleed cover hero.
  * Typography: Caveat on #header .heading + splash h3 only; Montserrat everywhere else (AO3 lowercase stacks).
- * Based on 红灯雾海 layout fixes; palette only differs.
  * AO3 sanitizer audit: only html may use background-image url(); no calc/pointer-events/caret-color/text-fill.
  */
 
@@ -24,12 +24,14 @@ html.javascript {
 }
 
 /*
- * If html background-image url is stripped after Update, you still get #1a2e24 + #outer inset vignette.
+ * If html background-image url is stripped after Update, you still get #1a2e24 + #outer soft green fade.
  * Optional manual hero (never #outer): put the same jpg url on #outer #header or body.home #outer #main.docs.index only.
+ * Never comma-stack linear-gradient + url() on #outer — AO3 rejects that.
  */
 
 body {
   background-color: transparent;
+  background-image: none;
   color: #e8eef3;
   font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 16px;
@@ -45,9 +47,21 @@ body {
 #outer.wrapper,
 body.javascript #outer,
 body.javascript #outer.wrapper {
+  /* Transparent so html jpg shows through; gradient-only fade (no url) into forest green */
   background-color: transparent;
-  background-image: none;
-  box-shadow: inset 0 14em 16em rgba(26, 48, 38, 0.12), inset 0 36em 22em rgba(26, 48, 38, 0.42);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 30%,
+    rgba(26, 46, 36, 0.4) 52%,
+    rgba(26, 46, 36, 0.82) 78%,
+    #1a2e24 100%
+  );
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 48em;
+  background-attachment: scroll;
+  box-shadow: none;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
@@ -5426,14 +5440,26 @@ body.home {
   background-image: none;
 }
 
-/* :has() home vignette; if stripped, default #outer box-shadow above still applies */
+/* :has() home: taller soft bottom fade into forest green (gradient only, no url) */
 #outer:has(#main.docs.index),
 #outer:has(#main .splash),
 #outer:has(#main.splash),
 body.home #outer,
 body.home #outer.wrapper {
-  background-image: none;
-  box-shadow: inset 0 16em 18em rgba(26, 48, 38, 0.1), inset 0 40em 24em rgba(26, 48, 38, 0.45);
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 26%,
+    rgba(26, 46, 36, 0.32) 48%,
+    rgba(26, 46, 36, 0.78) 74%,
+    #1a2e24 100%
+  );
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 54em;
+  background-attachment: scroll;
+  box-shadow: none;
 }
 
 #outer #main.docs.index,
