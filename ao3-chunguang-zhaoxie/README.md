@@ -11,7 +11,11 @@ Archive of Our Own 站点皮肤。深绿底、电影《春光乍泄》剧照底�
 3. 把下面的 CSS 全文贴进文本框，保存并 **Update**。
 4. 在 My Skins 里选用它。
 
-合并进 `main` 后的 CSS 地址见仓库该目录下的 `chunguang-zhaoxie.css`；背景图在 `assets/chunguang-bg.webp`（当前源自豆瓣公开图，已托管到本仓库 raw）。
+**分支最新 CSS（贴进 AO3 后 Update）：**
+
+`https://raw.githubusercontent.com/HSDCT1230/hsdct/cursor/ao3-chunguang-skin-ad56/ao3-chunguang-zhaoxie/chunguang-zhaoxie.css`
+
+合并进 `main` 后可改用对应 commit 的 raw 地址。背景图 `assets/chunguang-bg.webp` 已托管，CSS 内自动引用。
 
 ## 底图
 
