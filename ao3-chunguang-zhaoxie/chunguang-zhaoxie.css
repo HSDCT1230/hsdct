@@ -31,10 +31,11 @@ body {
 body.javascript #outer,
 body.javascript #outer.wrapper {
   background-color: #1a2e24;
-  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0) 0%, rgba(26, 48, 38, 0) 46%, rgba(26, 48, 38, 0.28) 68%, rgba(26, 48, 38, 0.72) 84%, rgba(26, 48, 38, 1) 100%), url("https://raw.githubusercontent.com/HSDCT1230/hsdct/76609b57dd202b5de768db39d22e350b605fd897/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
-  background-repeat: no-repeat, no-repeat;
-  background-position: center top, center top;
-  background-size: 100% 52em, cover;
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/76609b57dd202b5de768db39d22e350b605fd897/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 52em;
+  box-shadow: inset 0 14em 16em rgba(26, 48, 38, 0.22), inset 0 36em 22em rgba(26, 48, 38, 0.72);
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
@@ -5396,10 +5397,11 @@ body.home #outer #inner.wrapper {
 #outer:has(#main.splash),
 body.home #outer,
 body.home #outer.wrapper {
-  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0) 0%, rgba(26, 48, 38, 0) 48%, rgba(26, 48, 38, 0.22) 64%, rgba(26, 48, 38, 0.72) 82%, rgba(26, 48, 38, 1) 100%), url("https://raw.githubusercontent.com/HSDCT1230/hsdct/76609b57dd202b5de768db39d22e350b605fd897/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
-  background-repeat: no-repeat, no-repeat;
-  background-position: center top, center top;
-  background-size: 100% 58em, cover;
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/76609b57dd202b5de768db39d22e350b605fd897/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 58em;
+  box-shadow: inset 0 16em 18em rgba(26, 48, 38, 0.18), inset 0 40em 24em rgba(26, 48, 38, 0.78);
 }
 
 #outer #main.docs.index,
@@ -6335,7 +6337,7 @@ body.dashboard #outer #main {
   max-width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 0.55em 2.85em 0.55em 0.75em;
+  padding: 0.55em 0.75em;
   box-sizing: border-box;
   overflow: visible;
   white-space: normal;
@@ -6359,7 +6361,7 @@ body.dashboard #outer #main {
   background-color: #24382d;
   color: #e0c070;
   border-color: rgba(224, 192, 112, 0.45);
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/76609b57dd202b5de768db39d22e350b605fd897/ao3-chunguang-zhaoxie/assets/components/icon-cloud.webp");
+  background-image: none;
 }
 
 #outer #footer a.tumblr,
@@ -6367,7 +6369,7 @@ body.dashboard #outer #main {
   background-color: rgba(26, 46, 36, 0.95);
   color: #e8eef3;
   border-color: rgba(201, 168, 76, 0.38);
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/76609b57dd202b5de768db39d22e350b605fd897/ao3-chunguang-zhaoxie/assets/components/icon-flip-flops.webp");
+  background-image: none;
 }
 
 #outer #footer .module ul.actions a:hover,
@@ -6380,20 +6382,14 @@ body.dashboard #outer #main {
 }
 
 #outer #footer .module.group {
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/76609b57dd202b5de768db39d22e350b605fd897/ao3-chunguang-zhaoxie/assets/components/icon-water-bottle.webp");
-  background-repeat: no-repeat;
-  background-position: right 0.55em top 0.55em;
-  background-size: 2.1em 2.1em;
+  background-image: none;
 }
 
 #outer #footer .module h3.landmark,
 #outer #footer .module h3.heading.landmark {
-  padding-left: 2.35em;
-  min-height: 2em;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/76609b57dd202b5de768db39d22e350b605fd897/ao3-chunguang-zhaoxie/assets/components/chunguang-embrace.webp");
-  background-repeat: no-repeat;
-  background-position: left center;
-  background-size: 2em 2em;
+  padding-left: 0;
+  min-height: 0;
+  background-image: none;
 }
 
 #outer #footer ul.navigation.actions > li > a,
@@ -6925,44 +6921,12 @@ body.home #outer #main .news h3 .link {
   text-transform: uppercase;
 }
 
-/* Kraft paper + film grain (春光胶片质感) */
+/* Kraft / film (AO3-safe: no ::before url tiles, no pointer-events, no multi-layer bg on #outer) */
 #outer,
 #outer.wrapper,
 body.javascript #outer,
 body.javascript #outer.wrapper {
   position: relative;
-}
-
-#outer::before {
-  content: "";
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.16;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/e654c810df09c77041ce0aa54753610ba38719a8/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
-  background-repeat: repeat;
-  background-size: 128px 128px;
-}
-
-#outer::after {
-  content: "";
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 52em;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.2;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/e654c810df09c77041ce0aa54753610ba38719a8/ao3-chunguang-zhaoxie/assets/film-grain-tile.webp");
-  background-repeat: repeat;
-  background-size: 128px 128px;
 }
 
 #outer #header,
@@ -6990,12 +6954,11 @@ body.javascript #outer.wrapper {
 #outer #inner.wrapper {
   position: relative;
   z-index: 2;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/e654c810df09c77041ce0aa54753610ba38719a8/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
-  background-repeat: repeat;
-  background-size: 128px 128px;
+  background-color: rgba(42, 62, 50, 0.92);
+  background-image: none;
   border: 4px double rgba(184, 146, 58, 0.42);
   border-radius: 3px;
-  box-shadow: inset 0 0 0 3px rgba(26, 46, 36, 0.88);
+  box-shadow: inset 0 0 0 3px rgba(26, 46, 36, 0.88), inset 0 0 2.5em rgba(201, 168, 76, 0.06);
 }
 
 #outer #main.splash .module,
@@ -7011,9 +6974,8 @@ body.javascript #outer.wrapper {
   border: 4px double rgba(196, 168, 74, 0.5);
   border-radius: 2px;
   padding: 0.25em;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/e654c810df09c77041ce0aa54753610ba38719a8/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
-  background-repeat: repeat;
-  background-size: 128px 128px;
+  background-color: rgba(36, 56, 45, 0.88);
+  background-image: none;
   box-shadow: inset 0 0 0 2px rgba(26, 46, 36, 0.9);
   box-sizing: border-box;
   max-width: 100%;
@@ -7070,15 +7032,6 @@ body.javascript #outer.wrapper {
   #outer #header > nav > ul.primary.navigation.actions {
     white-space: normal;
     overflow-x: hidden;
-  }
-
-  #outer::before {
-    opacity: 0.09;
-  }
-
-  #outer::after {
-    opacity: 0.12;
-    height: 42em;
   }
 
   #outer #inner,

@@ -76,6 +76,13 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 同红灯雾海：无 `calc()`、`caret-color`、`-webkit-text-fill-color`；`#header` 与 `#inner` 并列，顶栏规则写在 `#outer #header` 上。
 
+**消毒器额外限制（春光 1.0 已遵守）：**
+
+- `#outer` 的 `background-image` 只能单层 `url()`，不能 `linear-gradient` 与 `url` 逗号叠放
+- 禁止 `pointer-events`
+- 禁止在 `::before` / `::after`、`#inner`、页脚模块等使用外链纹理 `background-image`（页脚小图标仅本地预览；AO3 上为金绿纯色按钮）
+- 牛皮纸/胶片质感改用 `background-color`、`box-shadow`、`double` 边框模拟
+
 ## 许可
 
 见 [LICENSE](LICENSE)。底图版权归原作者所有；在 AO3 使用请遵守 AO3 与图片来源规定。
