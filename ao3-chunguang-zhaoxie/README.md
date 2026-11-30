@@ -32,9 +32,21 @@ Archive of Our Own 站点皮肤。深绿底、电影《春光乍泄》剧照底�
 ao3-chunguang-zhaoxie/
 ├── chunguang-zhaoxie.css    # 贴进 AO3
 ├── assets/chunguang-bg.webp
-├── preview/index.html
+├── preview/index.html      # 预览导航
+├── preview/home.html       # 首页 splash
+├── preview/fandoms.html    # Fandoms 列表
 └── LICENSE
 ```
+
+## 本地预览
+
+```bash
+cd ao3-chunguang-zhaoxie
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+- <http://127.0.0.1:8765/preview/home.html>
+- <http://127.0.0.1:8765/preview/fandoms.html>
 
 ## AO3 约束
 
