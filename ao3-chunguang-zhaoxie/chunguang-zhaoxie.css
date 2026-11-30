@@ -8265,15 +8265,17 @@ html body #outer #footer > .module .actions {
  * Same gold-green translucent pill language; greeting slightly lighter fill,
  * thinner border, tighter letter-spacing; username vs action hierarchy.
  * No tray behind #greeting / ul.primary. AO3-safe: no calc / pointer-events.
+ * Specificity must beat #outer header#header.region > nav#greeting > ul.user
+ * .navigation.actions { display:inline-block } (3,4,3).
  * =====================================================================
  */
 html body #outer header#header.region > nav#greeting,
 html body #outer header#header.region > nav#greeting.actions,
-html body #outer #header #greeting,
-html body #outer #header nav#greeting,
+html body #outer #header > nav#greeting,
+html body #outer #header > nav#greeting.actions,
 html body #outer header#header.region > ul.primary.navigation.actions,
 html body #outer header#header.region > nav > ul.primary.navigation.actions,
-html body #outer #header ul.primary,
+html body #outer #header > ul.primary.navigation.actions,
 html body #outer #header ul.primary.navigation.actions,
 html body #outer #header .primary {
   float: none;
@@ -8284,8 +8286,8 @@ html body #outer #header .primary {
   box-sizing: border-box;
   margin-left: 0;
   margin-right: 0;
-  padding-left: 0.45em;
-  padding-right: 0.45em;
+  padding-left: 0;
+  padding-right: 0;
   text-align: left;
   background: none;
   background-color: transparent;
@@ -8295,13 +8297,15 @@ html body #outer #header .primary {
   box-shadow: none;
 }
 
-html body #outer #header #greeting ul.user,
-html body #outer #header #greeting ul.user.menu,
-html body #outer #header #greeting ul.user.navigation.actions,
-html body #outer header#header.region > nav#greeting > ul.user,
+html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions,
+html body #outer header#header.region > nav#greeting > ul.user.navigation.actions,
+html body #outer #header > nav#greeting.actions > ul.user.navigation.actions,
+html body #outer #header > nav#greeting > ul.user.navigation.actions,
 html body #outer header#header.region > nav#greeting.actions > ul.user,
+html body #outer header#header.region > nav#greeting > ul.user,
 html body #outer header#header.region > ul.primary.navigation.actions,
-html body #outer #header ul.primary,
+html body #outer header#header.region > nav > ul.primary.navigation.actions,
+html body #outer #header > ul.primary.navigation.actions,
 html body #outer #header ul.primary.navigation.actions {
   display: flex;
   flex-wrap: wrap;
@@ -8322,13 +8326,18 @@ html body #outer #header ul.primary.navigation.actions {
   background-image: none;
   border: none;
   box-shadow: none;
+  vertical-align: middle;
+  position: static;
 }
 
-html body #outer #header #greeting ul.user > li,
-html body #outer #header #greeting ul.user.menu > li,
-html body #outer #header #greeting ul.user.navigation.actions > li,
-html body #outer header#header.region > nav#greeting > ul.user > li,
-html body #outer #header ul.primary > li,
+html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions > li,
+html body #outer header#header.region > nav#greeting > ul.user.navigation.actions > li,
+html body #outer #header > nav#greeting.actions > ul.user.navigation.actions > li,
+html body #outer #header > nav#greeting > ul.user.navigation.actions > li,
+html body #outer header#header.region > nav#greeting.actions > ul.user > li,
+html body #outer header#header.region > ul.primary.navigation.actions > li,
+html body #outer header#header.region > nav > ul.primary.navigation.actions > li,
+html body #outer #header > ul.primary.navigation.actions > li,
 html body #outer #header ul.primary.navigation.actions > li,
 html body #outer #header li.search {
   display: block;
@@ -8346,10 +8355,10 @@ html body #outer #header li.search {
 }
 
 /* Greeting pills: same language, subtler than primary */
-html body #outer #header #greeting ul.user > li > a,
-html body #outer #header #greeting ul.user.menu > li > a,
-html body #outer #header #greeting ul.user.navigation.actions > li > a,
-html body #outer header#header.region > nav#greeting > ul.user > li > a,
+html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions > li > a,
+html body #outer header#header.region > nav#greeting > ul.user.navigation.actions > li > a,
+html body #outer #header > nav#greeting.actions > ul.user.navigation.actions > li > a,
+html body #outer #header > nav#greeting > ul.user.navigation.actions > li > a,
 html body #outer header#header.region > nav#greeting.actions > ul.user > li > a {
   display: inline-block;
   background-color: rgba(36, 56, 45, 0.38);
@@ -8373,27 +8382,30 @@ html body #outer header#header.region > nav#greeting.actions > ul.user > li > a 
 }
 
 /* Username slightly stronger than Post / Log Out */
-html body #outer #header #greeting ul.user > li.user > a,
-html body #outer #header #greeting ul.user.navigation.actions > li.user > a,
-html body #outer header#header.region > nav#greeting > ul.user > li.user > a {
+html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions > li.user > a,
+html body #outer header#header.region > nav#greeting > ul.user.navigation.actions > li.user > a,
+html body #outer #header > nav#greeting > ul.user.navigation.actions > li.user > a {
   background-color: rgba(36, 56, 45, 0.48);
   border-color: rgba(201, 168, 76, 0.38);
   letter-spacing: 0.06em;
 }
 
-html body #outer #header #greeting ul.user > li > a:hover,
-html body #outer #header #greeting ul.user > li > a:focus,
-html body #outer #header #greeting ul.user.navigation.actions > li > a:hover,
-html body #outer #header #greeting ul.user.navigation.actions > li > a:focus {
+html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions > li > a:hover,
+html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions > li > a:focus,
+html body #outer header#header.region > nav#greeting > ul.user.navigation.actions > li > a:hover,
+html body #outer header#header.region > nav#greeting > ul.user.navigation.actions > li > a:focus,
+html body #outer #header > nav#greeting > ul.user.navigation.actions > li > a:hover,
+html body #outer #header > nav#greeting > ul.user.navigation.actions > li > a:focus {
   color: #ffffff;
   background-color: rgba(196, 168, 74, 0.3);
   border-color: rgba(201, 168, 76, 0.5);
 }
 
 /* Primary keeps denser fill / wider tracking (same family, clearer hierarchy) */
-html body #outer #header ul.primary > li > a,
-html body #outer #header ul.primary.navigation.actions > li > a,
-html body #outer header#header.region > ul.primary.navigation.actions > li > a {
+html body #outer header#header.region > ul.primary.navigation.actions > li > a,
+html body #outer header#header.region > nav > ul.primary.navigation.actions > li > a,
+html body #outer #header > ul.primary.navigation.actions > li > a,
+html body #outer #header ul.primary.navigation.actions > li > a {
   background-color: rgba(36, 56, 45, 0.55);
   border: 1px solid rgba(160, 196, 168, 0.42);
   border-radius: 8px;
@@ -8409,27 +8421,39 @@ html body #outer header#header.region > ul.primary.navigation.actions > li > a {
 @media screen and (max-width: 42em) {
   html body #outer header#header.region > nav#greeting,
   html body #outer header#header.region > nav#greeting.actions,
-  html body #outer #header #greeting,
+  html body #outer #header > nav#greeting,
   html body #outer header#header.region > ul.primary.navigation.actions,
-  html body #outer #header ul.primary,
+  html body #outer #header > ul.primary.navigation.actions,
   html body #outer #header ul.primary.navigation.actions,
   html body #outer #header .primary {
-    padding-left: 0.25em;
-    padding-right: 0.25em;
+    padding-left: 0;
+    padding-right: 0;
   }
 
-  html body #outer #header #greeting ul.user > li > a,
-  html body #outer #header #greeting ul.user.navigation.actions > li > a,
-  html body #outer header#header.region > nav#greeting > ul.user > li > a {
+  html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions > li > a,
+  html body #outer header#header.region > nav#greeting > ul.user.navigation.actions > li > a,
+  html body #outer #header > nav#greeting > ul.user.navigation.actions > li > a {
     font-size: 0.68em;
     letter-spacing: 0.06em;
     padding: 0.22em 0.4em;
   }
 
-  html body #outer #header ul.primary > li > a,
+  html body #outer header#header.region > ul.primary.navigation.actions > li > a,
+  html body #outer #header > ul.primary.navigation.actions > li > a,
   html body #outer #header ul.primary.navigation.actions > li > a {
     font-size: 0.72em;
     letter-spacing: 0.08em;
     padding: 0.24em 0.4em;
   }
+}
+
+/* Greeting side pad sync: match ul.primary (pad 0); header rails own the gutter */
+html body #outer header#header.region > nav#greeting.actions,
+html body #outer header#header.region > nav#greeting,
+html body #outer #header > nav#greeting.actions,
+html body #outer #header > nav#greeting {
+  padding-top: 0.2em;
+  padding-bottom: 0.15em;
+  padding-left: 0;
+  padding-right: 0;
 }
