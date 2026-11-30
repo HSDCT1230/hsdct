@@ -15,7 +15,8 @@ html.javascript {
   background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c686ebc276f22b232fdb9117dfebc7a30ee4525e/ao3-chunguang-zhaoxie/assets/chunguang-bg.jpg");
   background-repeat: no-repeat;
   background-position: center top;
-  background-size: 100% 52em;
+  /* Height-led: preserve portrait aspect — never stretch with 100% width */
+  background-size: auto 52em;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
@@ -87,8 +88,8 @@ body.javascript {
 /* Card on #main (not #inner) so AO3 homepage #main.docs.index stays open without :has() */
 #outer #inner #main:not(.docs.index) {
   background-color: rgba(36, 56, 45, 0.22);
-  border: 1px solid rgba(160, 196, 168, 0.28);
-  border-radius: 12px;
+  border: none;
+  border-radius: 0;
   box-sizing: border-box;
 }
 
@@ -163,14 +164,15 @@ a:focus {
 }
 
 #header {
-  background-color: rgba(36, 56, 45, 0.42);
+  background-color: transparent;
+  background-image: none;
   color: #f0f4f7;
   text-align: center;
   margin-bottom: 0;
   padding: 0.55em 0.85em 0.5em 0.85em;
   border: none;
-  border-bottom: 1px solid rgba(160, 196, 168, 0.22);
-  border-radius: 12px 12px 0 0;
+  border-bottom: none;
+  border-radius: 0;
   box-shadow: none;
 }
 
@@ -5400,10 +5402,8 @@ html body #outer p.qr svg {
 #outer #inner:has(#main.home),
 body.home #outer #inner,
 body.home #outer #inner.wrapper {
+  /* Fill stays light; vertical film-strip rails applied in final override below */
   background-color: transparent;
-  background-image: none;
-  border: none;
-  box-shadow: none;
   border-radius: 0;
   max-width: 42em;
 }
@@ -5411,7 +5411,8 @@ body.home #outer #inner.wrapper {
 /* Home: taller hero crop on html (not #outer — AO3 blocks bg url there) */
 body.home html,
 body.home html.javascript {
-  background-size: 100% 58em;
+  background-size: auto 58em;
+  background-position: center top;
 }
 
 /* :has() home vignette; if stripped, default #outer box-shadow above still applies */
@@ -7251,4 +7252,257 @@ html body #outer #main > h2.heading,
 html body #outer #main > h2 {
   background-color: rgba(30, 50, 40, 0.28);
   background-image: linear-gradient(to right, rgba(166, 139, 46, 0.55), rgba(30, 50, 40, 0.22));
+}
+
+
+/*
+ * =====================================================================
+ * Vertical 35mm film strip (final override)
+ * Ref: assets/components/vertical-film-strip-reference.png
+ * One continuous strip: side rails + sprocket rhythm on #inner/#footer.
+ * Modules = translucent frames separated by thin horizontal matte only
+ * (no nested boxes / no per-module sprocket chrome).
+ * Header floats transparent over hero; buttons/inputs keep fills.
+ * AO3-safe: no #outer bg url, no webp, no calc, no pointer-events.
+ * =====================================================================
+ */
+
+/* Header: transparent over hero — continuity with body */
+html body #outer #header,
+html body #outer header#header.region,
+html body.home #outer #header {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-bottom: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html body #outer #header .primary,
+html body #outer #header ul.primary.navigation.actions {
+  background-color: rgba(26, 48, 38, 0.48);
+  border: 1px solid rgba(160, 196, 168, 0.28);
+  border-radius: 8px;
+}
+
+html body #outer #header .primary > li > a,
+html body #outer #header ul.primary > li > a {
+  background-color: rgba(36, 56, 45, 0.55);
+  border-color: rgba(160, 196, 168, 0.42);
+}
+
+/* Single vertical strip column */
+html body #outer #inner,
+html body #outer #inner.wrapper,
+html body.home #outer #inner,
+html body.home #outer #inner.wrapper,
+html body #outer #inner:has(#main.docs.index),
+html body #outer #inner:has(#main .splash),
+html body #outer #inner:has(#main.splash),
+html body #outer #inner:has(#main.home) {
+  position: relative;
+  z-index: 2;
+  background-color: rgba(42, 62, 50, 0.22);
+  background-image: repeating-linear-gradient(
+      180deg,
+      #0a0a0a 0,
+      #0a0a0a 8px,
+      rgba(58, 78, 64, 0.5) 8px,
+      rgba(58, 78, 64, 0.5) 14px,
+      #0a0a0a 14px,
+      #0a0a0a 24px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      #0a0a0a 0,
+      #0a0a0a 8px,
+      rgba(58, 78, 64, 0.5) 8px,
+      rgba(58, 78, 64, 0.5) 14px,
+      #0a0a0a 14px,
+      #0a0a0a 24px
+    );
+  background-size: 12px auto, 12px auto;
+  background-position: left top, right top;
+  background-repeat: repeat-y, repeat-y;
+  border-top: 10px solid #0a0a0a;
+  border-bottom: 10px solid #0a0a0a;
+  border-left: 12px solid #0a0a0a;
+  border-right: 12px solid #0a0a0a;
+  border-radius: 1px;
+  padding-top: 0.65em;
+  padding-bottom: 0.65em;
+  padding-left: 0.55em;
+  padding-right: 0.55em;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.26);
+  box-sizing: border-box;
+}
+
+html body.home #outer #inner,
+html body.home #outer #inner.wrapper,
+html body #outer #inner:has(#main.docs.index),
+html body #outer #inner:has(#main .splash),
+html body #outer #inner:has(#main.splash),
+html body #outer #inner:has(#main.home) {
+  background-color: rgba(42, 62, 50, 0.16);
+}
+
+/* Frames inside the strip: translucent fill + horizontal gap only */
+html body #outer #main.splash .module,
+html body #outer #main.splash .news,
+html body #outer #main.splash .favorite,
+html body #outer #main.splash .browse,
+html body #outer #main.docs.index .splash .module,
+html body #outer #main.docs.index .splash .browse.module,
+html body #outer #main.docs.index .splash .latest.news.module,
+html body #outer #main.docs.index .splash .favorite.module,
+html body #outer #main.docs.index .splash .news.module,
+html body #outer #main .splash .module,
+html body #outer #main .splash .browse.module,
+html body #outer #main .splash .latest.news.module,
+html body #outer #main .splash .favorite.module,
+html body #outer #main .splash .news.module,
+html body.home #outer #main .browse.module,
+html body.home #outer #main .latest.news.module,
+html body.home #outer #main .favorite.module,
+html body.home #outer #main .news.module,
+html body #outer #main .listbox,
+html body #outer #main li.letter.listbox,
+html body #outer #footer .module,
+html body #outer #footer .module.group {
+  position: relative;
+  border: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: 3px solid #0a0a0a;
+  border-radius: 0;
+  padding: 0.7em 0.45em 0.85em;
+  margin: 0;
+  background-color: rgba(36, 56, 45, 0.18);
+  background-image: none;
+  box-shadow: none;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+html body #outer #main .listbox,
+html body #outer #main li.letter.listbox,
+html body #outer #footer .module,
+html body #outer #footer .module.group {
+  background-color: rgba(36, 56, 45, 0.30);
+}
+
+html body #outer #main.splash .module,
+html body #outer #main.splash .news,
+html body #outer #main.splash .favorite,
+html body #outer #main.splash .browse,
+html body #outer #main.docs.index .splash .module,
+html body #outer #main.docs.index .splash .browse.module,
+html body #outer #main.docs.index .splash .latest.news.module {
+  box-shadow: inset 14px 10px 28px -24px rgba(255, 150, 55, 0.08);
+}
+
+html body #outer #main.splash .module:last-child,
+html body #outer #main.docs.index .splash .module:last-child,
+html body #outer #main .listbox:last-child,
+html body #outer #footer .module:last-child,
+html body #outer #footer .module.group:last-child {
+  border-bottom: none;
+}
+
+html body #outer #main.docs.index,
+html body #outer #main .splash,
+html body.home #outer #main.docs.index,
+html body.home #outer #main .splash {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+html body #outer #inner #main:not(.docs.index) {
+  background-color: rgba(36, 56, 45, 0.20);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Footer continues strip rails */
+html body #outer #footer {
+  background-color: rgba(36, 56, 45, 0.34);
+  background-image: repeating-linear-gradient(
+      180deg,
+      #0a0a0a 0,
+      #0a0a0a 8px,
+      rgba(58, 78, 64, 0.42) 8px,
+      rgba(58, 78, 64, 0.42) 14px,
+      #0a0a0a 14px,
+      #0a0a0a 24px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      #0a0a0a 0,
+      #0a0a0a 8px,
+      rgba(58, 78, 64, 0.42) 8px,
+      rgba(58, 78, 64, 0.42) 14px,
+      #0a0a0a 14px,
+      #0a0a0a 24px
+    );
+  background-size: 12px auto, 12px auto;
+  background-position: left top, right top;
+  background-repeat: repeat-y, repeat-y;
+  border-top: 3px solid #0a0a0a;
+  border-bottom: 10px solid #0a0a0a;
+  border-left: 12px solid #0a0a0a;
+  border-right: 12px solid #0a0a0a;
+  border-radius: 0;
+  box-shadow: none;
+  max-width: 42em;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+html body #outer #main.splash .module h3.heading,
+html body #outer #main.docs.index .splash .module h3.heading,
+html body #outer #main .listbox h3.heading,
+html body #outer #footer .module h3.heading {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ddb85a;
+}
+
+html body #outer #main.splash .module h2,
+html body #outer #main.splash .module h3,
+html body #outer #main.docs.index .splash .module h3.heading {
+  border-bottom: 1px solid rgba(10, 10, 10, 0.5);
+  box-shadow: none;
+  padding-bottom: 0.25em;
+  margin-bottom: 0.45em;
+}
+
+@media screen and (max-width: 42em) {
+  html body #outer #inner,
+  html body #outer #inner.wrapper,
+  html body.home #outer #inner,
+  html body #outer #footer {
+    border-left-width: 8px;
+    border-right-width: 8px;
+    border-top-width: 8px;
+    border-bottom-width: 8px;
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+    background-size: 8px auto, 8px auto;
+  }
+
+  html body #outer #main.splash .module,
+  html body #outer #main.docs.index .splash .module,
+  html body #outer #main .listbox,
+  html body #outer #footer .module,
+  html body #outer #footer .module.group {
+    border: none;
+    border-bottom: 2px solid #0a0a0a;
+    padding: 0.55em 0.35em 0.7em;
+  }
 }

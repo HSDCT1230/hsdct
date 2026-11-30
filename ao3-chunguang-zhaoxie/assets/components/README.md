@@ -12,6 +12,7 @@
 设计参考（文档用，不入 AO3 CSS）：
 
 - `film-frame-reference.png` — 35mm / 接触印相胶片边框示意
+- `vertical-film-strip-reference.png` — 竖向连续胶片条（整站一条 strip，侧轨齿孔 + 画幅横隔）
 
 当前 1.0 组件（WebP，CSS 内 raw 固定 commit）：
 
