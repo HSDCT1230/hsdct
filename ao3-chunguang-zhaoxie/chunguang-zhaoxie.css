@@ -6944,7 +6944,7 @@ body.javascript #outer.wrapper {
   pointer-events: none;
   z-index: 0;
   opacity: 0.16;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/cursor/ao3-chunguang-skin-ad56/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/e654c810df09c77041ce0aa54753610ba38719a8/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
   background-repeat: repeat;
   background-size: 128px 128px;
 }
@@ -6960,7 +6960,7 @@ body.javascript #outer.wrapper {
   pointer-events: none;
   z-index: 1;
   opacity: 0.2;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/cursor/ao3-chunguang-skin-ad56/ao3-chunguang-zhaoxie/assets/film-grain-tile.webp");
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/e654c810df09c77041ce0aa54753610ba38719a8/ao3-chunguang-zhaoxie/assets/film-grain-tile.webp");
   background-repeat: repeat;
   background-size: 128px 128px;
 }
@@ -6990,7 +6990,7 @@ body.javascript #outer.wrapper {
 #outer #inner.wrapper {
   position: relative;
   z-index: 2;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/cursor/ao3-chunguang-skin-ad56/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/e654c810df09c77041ce0aa54753610ba38719a8/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
   background-repeat: repeat;
   background-size: 128px 128px;
   border: 4px double rgba(184, 146, 58, 0.42);
@@ -7011,7 +7011,7 @@ body.javascript #outer.wrapper {
   border: 4px double rgba(196, 168, 74, 0.5);
   border-radius: 2px;
   padding: 0.25em;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/cursor/ao3-chunguang-skin-ad56/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/e654c810df09c77041ce0aa54753610ba38719a8/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
   background-repeat: repeat;
   background-size: 128px 128px;
   box-shadow: inset 0 0 0 2px rgba(26, 46, 36, 0.9);
