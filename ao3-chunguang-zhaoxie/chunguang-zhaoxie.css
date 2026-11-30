@@ -12,7 +12,7 @@ html,
 html.javascript {
   /* Solid fallback always applies if AO3 strips the url below */
   background-color: #1a2e24;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/9c89095f9c6ee63e16e59d6ed329bf757adf048a/ao3-chunguang-zhaoxie/assets/chunguang-bg.jpg");
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c686ebc276f22b232fdb9117dfebc7a30ee4525e/ao3-chunguang-zhaoxie/assets/chunguang-bg.jpg");
   background-repeat: no-repeat;
   background-position: center top;
   background-size: 100% 52em;
