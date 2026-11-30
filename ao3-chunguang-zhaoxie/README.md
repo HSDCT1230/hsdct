@@ -43,11 +43,32 @@ ao3-chunguang-zhaoxie/
 
 ## 本地预览
 
+**`127.0.0.1` 只指向你正在操作的这台电脑。** 在 Cursor Cloud Agent 里起的预览服务，你在自己浏览器里打不开；须在本机仓库目录起服务。
+
+### Windows（台式机 / 笔记本）
+
+1. `git pull` 分支 `cursor/ao3-chunguang-skin-ad56`（或从 PR 拿到 `ao3-chunguang-zhaoxie` 文件夹）。
+2. 双击 `ao3-chunguang-zhaoxie/preview-server.bat`，或在 PowerShell 里：
+
+   ```powershell
+   cd G:\code\<你的仓库路径>\ao3-chunguang-zhaoxie
+   .\preview-server.ps1
+   ```
+
+3. 浏览器打开 <http://127.0.0.1:8765/preview/home.html>。
+
+若提示「无法连接 / ERR_CONNECTION_REFUSED」：说明**本机还没运行**上面的脚本，或端口被占用（可把命令里的 `8765` 改成 `8877` 并改 URL 端口）。
+
+**不要**在资源管理器里双击 `preview/home.html`（`file://` 协议常导致 CSS/字体加载不全）。
+
+### macOS / Linux
+
 ```bash
 cd ao3-chunguang-zhaoxie
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
+- <http://127.0.0.1:8765/preview/index.html>
 - <http://127.0.0.1:8765/preview/home.html>
 - <http://127.0.0.1:8765/preview/fandoms.html>
 
