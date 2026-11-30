@@ -9,6 +9,10 @@
 
 `https://raw.githubusercontent.com/HSDCT1230/hsdct/<commit>/ao3-chunguang-zhaoxie/assets/components/<文件名>`
 
+设计参考（文档用，不入 AO3 CSS）：
+
+- `film-frame-reference.png` — 35mm / 接触印相胶片边框示意
+
 当前 1.0 组件（WebP，CSS 内 raw 固定 commit）：
 
 - `chunguang-embrace.webp` — 页脚「Follow us」标题左侧
