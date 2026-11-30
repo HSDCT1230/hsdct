@@ -8071,7 +8071,33 @@ html body #outer #inner #main:not(.docs.index) > h2.heading {
   box-sizing: border-box;
 }
 
-/* Footer rejoins vertical strip so cells share rails with header/inner */
+/* Parent index lists must not inset film-cell listboxes from the rails */
+html body #outer #main > ul.index,
+html body #outer #main > ol.index,
+html body #outer #main > ul.index.group,
+html body #outer #main > ol.index.group,
+html body #outer #main > ul.group.index,
+html body #outer #main > ol.group.index {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Footer rejoins vertical strip so cells share rails with header/inner.
+ * font-size: 100% so max-width: 42em matches #header/#inner (AO3 footer
+ * often inherits a smaller size, which was shrinking the whole strip). */
 html body #outer #footer,
 html body #outer #footer.region,
 html body #outer footer#footer,
@@ -8084,6 +8110,7 @@ html body #outer.wrapper #footer {
   width: 100%;
   max-width: 42em;
   min-width: 0;
+  font-size: 100%;
   margin-top: 0;
   margin-bottom: 0;
   margin-left: auto;
@@ -8146,6 +8173,7 @@ html body #outer #footer > .module.group {
   max-width: 100%;
   width: 100%;
   float: none;
+  font-size: 100%;
 }
 
 html body #outer #footer > .module h3.heading,
@@ -8170,19 +8198,32 @@ html body #outer #footer > .module .actions {
 }
 
 @media screen and (max-width: 42em) {
+  html body #outer #header,
+  html body #outer header#header.region,
+  html body.home #outer #header,
+  html body #outer #inner,
+  html body #outer #inner.wrapper,
+  html body.home #outer #inner,
   html body #outer #footer,
   html body #outer #footer.region,
   html body #outer footer#footer {
     border-left-width: 8px;
     border-right-width: 8px;
+    background-size: 8px auto, 8px auto;
+  }
+
+  html body #outer #footer,
+  html body #outer #footer.region,
+  html body #outer footer#footer {
     border-bottom-width: 8px;
     border-top-width: 0;
     padding-left: 0;
     padding-right: 0;
-    background-size: 8px auto, 8px auto;
     border-radius: 0 0 1px 1px;
     margin-top: 0;
     margin-bottom: 0;
+    font-size: 100%;
+    max-width: 42em;
   }
 
   html body #outer #footer > .module,
@@ -8194,11 +8235,19 @@ html body #outer #footer > .module .actions {
     padding-bottom: 0.8em;
     padding-left: 0.4em;
     padding-right: 0.4em;
+    max-width: 100%;
   }
 
   html body #outer #inner #main:not(.docs.index) > h2,
   html body #outer #inner #main:not(.docs.index) > h2.heading {
     padding-left: 0.4em;
     padding-right: 0.4em;
+  }
+
+  html body #outer #main > ul.index,
+  html body #outer #main > ol.index,
+  html body #outer #main > ul.index.group {
+    padding-left: 0;
+    padding-right: 0;
   }
 }
