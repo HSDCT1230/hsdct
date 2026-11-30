@@ -13,6 +13,7 @@
 
 - `film-frame-reference.png` — 35mm / 接触印相胶片边框示意
 - `vertical-film-strip-reference.png` — 竖向连续胶片条（整站一条 strip，侧轨齿孔 + 画幅横隔）
+- `horizontal-film-frame-reference.png` — 横向 35mm 画幅框（页脚粗上下边 + 齿孔节奏）
 
 当前 1.0 组件（WebP，CSS 内 raw 固定 commit）：
 
