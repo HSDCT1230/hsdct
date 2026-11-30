@@ -1,15 +1,18 @@
+/* AO3 may strip @import on save; Caveat/Montserrat below are bonus — stacks use montserrat, raleway, arial. */
 @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Montserrat:wght@400;500;600&display=swap");
 
 /* 春光乍泄 · AO3 site skin
  * Spring greens + golden accents. Hero: chunguang-bg.jpg on html (AO3: no webp, no bg url on #outer).
  * Typography: Caveat on #header .heading + splash h3 only; Montserrat everywhere else (AO3 lowercase stacks).
  * Based on 红灯雾海 layout fixes; palette only differs.
+ * AO3 sanitizer audit: only html may use background-image url(); no calc/pointer-events/caret-color/text-fill.
  */
 
 html,
 html.javascript {
+  /* Solid fallback always applies if AO3 strips the url below */
   background-color: #1a2e24;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/039629a57cf07b4c35b298efca3e2d4ad4f5c605/ao3-chunguang-zhaoxie/assets/chunguang-bg.jpg");
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/9c89095f9c6ee63e16e59d6ed329bf757adf048a/ao3-chunguang-zhaoxie/assets/chunguang-bg.jpg");
   background-repeat: no-repeat;
   background-position: center top;
   background-size: 100% 52em;
@@ -17,6 +20,11 @@ html.javascript {
   max-width: 100%;
   overflow-x: hidden;
 }
+
+/*
+ * If html background-image url is stripped after Update, you still get #1a2e24 + #outer inset vignette.
+ * Optional manual hero (never #outer): put the same jpg url on #outer #header or body.home #outer #main.docs.index only.
+ */
 
 body {
   background-color: transparent;
@@ -71,8 +79,16 @@ body.javascript {
   box-shadow: none;
   border-radius: 12px;
   overflow: visible;
+  background-color: transparent;
+  background-image: none;
+  box-sizing: border-box;
+}
+
+/* Card on #main (not #inner) so AO3 homepage #main.docs.index stays open without :has() */
+#outer #inner #main:not(.docs.index) {
   background-color: rgba(36, 56, 45, 0.88);
   border: 1px solid rgba(160, 196, 168, 0.28);
+  border-radius: 12px;
   box-sizing: border-box;
 }
 
@@ -5376,7 +5392,7 @@ html body #outer p.qr svg {
  * Other pages keep the styles above.
  * ------------------------------------------------------------------ */
 
-/* Open the #inner card so the #outer film still reads full-bleed on home */
+/* Home: open layout — default #inner is already transparent; :has() refs kept if AO3 keeps them (body.home = preview) */
 #outer #inner:has(#main.docs.index),
 #outer #inner:has(#main .splash),
 #outer #inner:has(#main.splash),
@@ -5397,6 +5413,7 @@ body.home html.javascript {
   background-size: 100% 58em;
 }
 
+/* :has() home vignette; if stripped, default #outer box-shadow above still applies */
 #outer:has(#main.docs.index),
 #outer:has(#main .splash),
 #outer:has(#main.splash),

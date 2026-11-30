@@ -15,29 +15,31 @@ Archive of Our Own 站点皮肤。深绿底、电影《春光乍泄》剧照底�
 
 `https://raw.githubusercontent.com/HSDCT1230/hsdct/cursor/ao3-chunguang-skin-ad56/ao3-chunguang-zhaoxie/chunguang-zhaoxie.css`
 
-合并进 `main` 后可改用对应 commit 的 raw 地址。背景图 `assets/chunguang-bg.webp` 已托管，CSS 内自动引用。
+合并进 `main` 后可改用对应 commit 的 raw 地址。线上底图使用 **`chunguang-bg.jpg`**（AO3 不认 `.webp`），由 CSS 内 `raw.githubusercontent.com` 外链引用。
 
 ## 底图
 
-- 源：`chunguang-bg.webp`（春光乍泄剧照）
-- CSS 内通过 `raw.githubusercontent.com/.../ao3-chunguang-zhaoxie/assets/chunguang-bg.webp` 引用，无需在 AO3 单独上传。
+- 源文件：`assets/chunguang-bg.jpg`（由剧照导出；`chunguang-bg.webp` 仅作本地素材）
+- **剧照挂在 `html` 上**（`background-image: url(...)`），**不要**给 `#outer` 设外链 `url()`
+- 若保存后剧照被剥掉：仍保留 `html { background-color: #1a2e24 }` 与 `#outer` 内阴影；可把同一 jpg 改挂在 `#outer #header` 或首页 `#main.docs.index`（勿用 `#outer` 根节点）
 
 ## 小组件 / 素材
 
-`assets/components/` 已含页脚装饰图（拥抱 / 云 / 水瓶 / 拖鞋 WebP），CSS 内以 GitHub raw 钉版本。新增素材时改 raw 提交 SHA，并注意 AO3 消毒器可能剥掉部分 `background-image` 外链。
+`assets/components/` 含页脚装饰图（WebP），**仅本地预览**用；AO3 版 CSS 不含任何 webp / 组件 `url()`。预览里金绿纯色按钮替代图标。
 
 ## 目录
 
 ```
 ao3-chunguang-zhaoxie/
 ├── chunguang-zhaoxie.css    # 贴进 AO3
-├── assets/chunguang-bg.webp
+├── assets/chunguang-bg.jpg  # AO3 外链底图
+├── assets/chunguang-bg.webp # 本地
 ├── assets/kraft-paper-tile.webp
 ├── assets/film-grain-tile.webp
-├── assets/components/*.webp  # 页脚等小图标
-├── preview/index.html      # 预览导航
-├── preview/home.html       # 首页 splash
-├── preview/fandoms.html    # Fandoms 列表
+├── assets/components/*.webp  # 预览用小图标
+├── preview/index.html
+├── preview/home.html
+├── preview/fandoms.html
 └── LICENSE
 ```
 
@@ -72,17 +74,21 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - <http://127.0.0.1:8765/preview/home.html>
 - <http://127.0.0.1:8765/preview/fandoms.html>
 
-## AO3 约束
+## AO3 消毒器 / 保存约束
 
-同红灯雾海：无 `calc()`、`caret-color`、`-webkit-text-fill-color`；`#header` 与 `#inner` 并列，顶栏规则写在 `#outer #header` 上。
+同红灯雾海：无 `calc()`、`caret-color`、`-webkit-text-fill-color`、`pointer-events`；`#header` 与 `#inner` 并列，顶栏写在 `#outer #header` 上。
 
-**消毒器额外限制（春光 1.0 已遵守）：**
+**春光 1.0 额外遵守（避免 Update 失败）：**
 
-- 剧照用 **`chunguang-bg.jpg`**（AO3 不认 `.webp`）；挂在 **`html`** 上，不要给 `#outer` 设 `background-image` url
-- `#outer` 的 `background-image` 不能为外链 `url()`；不能 `linear-gradient` 与 `url` 逗号叠放
-- 禁止 `pointer-events`
-- 禁止在 `::before` / `::after`、`#inner`、页脚模块等使用外链纹理 `background-image`（页脚小图标仅本地预览；AO3 上为金绿纯色按钮）
-- 牛皮纸/胶片质感改用 `background-color`、`box-shadow`、`double` 边框模拟
+| 项 | 做法 |
+| --- | --- |
+| 图片格式 | 仅 **`chunguang-bg.jpg`** 一处 `url()`；全文无 `.webp` |
+| 背景 url 位置 | 只在 **`html`**；`#outer` 与各层 `background-image: none` 或纯色/渐变 |
+| 多层背景 | 禁止 `url(...), linear-gradient(...)` 等同条叠加 |
+| 首页敞口 | 卡片在 `#outer #inner #main:not(.docs.index)`，真站首页 ` #main.docs.index` 不需要 `:has()` 也能铺满 |
+| `:has()` | 仍保留首页 `#outer` 内阴影微调；若被剥，回退为默认 `#outer` 阴影 |
+| `@import` Google Fonts | 可能被剥；`font-family` 已写 `montserrat` / `raleway` / `arial` 栈 |
+| 页脚纹理 | 牛皮纸/胶片用 `background-color`、`box-shadow`、`border: double` 模拟，无 `::before` 外链 |
 
 ## 许可
 
