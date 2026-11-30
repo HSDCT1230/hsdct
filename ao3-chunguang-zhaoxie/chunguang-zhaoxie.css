@@ -7320,7 +7320,7 @@ html body #outer #main > h2 {
  * Modules = film cells: translucent fill + ONE thick black horizontal
  * divider (no nested full boxes / no per-module sprocket chrome).
  * Alignment: shells share 0 L/R pad so cell dividers meet rails;
- * one shared content gutter (1.15em / 0.85em mobile) on header chrome
+ * one shared content gutter (1.75em / 1.25em mobile) on header chrome
  * and every film cell — no nested #main/#footer side insets.
  * Header chrome transparent over hero; buttons/inputs keep fills.
  * AO3-safe: no #outer bg url, no webp, no calc, no pointer-events.
@@ -7328,7 +7328,8 @@ html body #outer #main > h2 {
  */
 
 /* Shared strip gutter token (keep in sync across shells + cells below) */
-/* Desktop gutter: 1.15em · Mobile gutter: 0.85em · Rail: 12px / 8px */
+/* Desktop gutter: 1.75em · Mobile gutter: 1.25em · Rail: 12px / 8px
+ * Must exceed sprocket bg band (12px/8px) so text clears the black matte. */
 
 /* Header joins the strip: transparent fill, top matte, side rails; NO bottom bar */
 html body #outer #header,
@@ -7370,8 +7371,8 @@ html body.home #outer #header {
   border-radius: 1px 1px 0 0;
   padding-top: 0.55em;
   padding-bottom: 0.45em;
-  padding-left: 1.15em;
-  padding-right: 1.15em;
+  padding-left: 1.75em;
+  padding-right: 1.75em;
   box-shadow: none;
   box-sizing: border-box;
 }
@@ -7512,15 +7513,15 @@ html body #outer #inner #main:not(.docs.index) {
   box-shadow: none;
   padding-top: 0.55em;
   padding-bottom: 0.55em;
-  padding-left: 1.15em;
-  padding-right: 1.15em;
+  padding-left: 1.75em;
+  padding-right: 1.75em;
 }
 
 /*
  * Film cells (browse / news / favorite / listbox / footer modules):
  * continuous L/R rails live on #header/#inner/#footer — cells only add
  * one thick black horizontal divider (no side borders = no double rails).
- * Shared content gutter 1.15em matches #header padding (clears black matte).
+ * Shared content gutter 1.75em matches #header padding (clears black matte + sprocket band).
  */
 html body #outer #main.splash > .module,
 html body #outer #main.splash > .news,
@@ -7557,8 +7558,8 @@ html body #outer #footer > .module.group {
   border-radius: 0;
   padding-top: 0.85em;
   padding-bottom: 1em;
-  padding-left: 1.15em;
-  padding-right: 1.15em;
+  padding-left: 1.75em;
+  padding-right: 1.75em;
   margin-top: 0;
   margin-bottom: 0;
   margin-left: 0;
@@ -7650,8 +7651,8 @@ html body #outer #main.docs.index .splash > .browse.module h3.heading {
   html body.home #outer #header {
     border-top-width: 8px;
     border-bottom-width: 0;
-    padding-left: 0.85em;
-    padding-right: 0.85em;
+    padding-left: 1.25em;
+    padding-right: 1.25em;
   }
 
   html body #outer #inner,
@@ -7668,8 +7669,8 @@ html body #outer #main.docs.index .splash > .browse.module h3.heading {
   }
 
   html body #outer #inner #main:not(.docs.index) {
-    padding-left: 0.85em;
-    padding-right: 0.85em;
+    padding-left: 1.25em;
+    padding-right: 1.25em;
   }
 
   html body #outer #main.splash > .module,
@@ -7685,8 +7686,8 @@ html body #outer #main.docs.index .splash > .browse.module h3.heading {
     border-bottom: 8px solid #0a0a0a;
     padding-top: 0.65em;
     padding-bottom: 0.8em;
-    padding-left: 0.85em;
-    padding-right: 0.85em;
+    padding-left: 1.25em;
+    padding-right: 1.25em;
   }
 }
 
@@ -8066,8 +8067,8 @@ html body #outer #inner #main:not(.docs.index) > h2,
 html body #outer #inner #main:not(.docs.index) > h2.heading {
   margin-left: 0;
   margin-right: 0;
-  padding-left: 1.15em;
-  padding-right: 1.15em;
+  padding-left: 1.75em;
+  padding-right: 1.75em;
   box-sizing: border-box;
 }
 
@@ -8163,8 +8164,8 @@ html body #outer #footer > .module.group {
   border-radius: 0;
   padding-top: 0.85em;
   padding-bottom: 1em;
-  padding-left: 1.15em;
-  padding-right: 1.15em;
+  padding-left: 1.75em;
+  padding-right: 1.75em;
   margin: 0;
   background-color: rgba(36, 56, 45, 0.32);
   background-image: none;
@@ -8238,15 +8239,15 @@ html body #outer #footer > .module .actions {
     border-radius: 0;
     padding-top: 0.65em;
     padding-bottom: 0.8em;
-    padding-left: 0.85em;
-    padding-right: 0.85em;
+    padding-left: 1.25em;
+    padding-right: 1.25em;
     max-width: 100%;
   }
 
   html body #outer #inner #main:not(.docs.index) > h2,
   html body #outer #inner #main:not(.docs.index) > h2.heading {
-    padding-left: 0.85em;
-    padding-right: 0.85em;
+    padding-left: 1.25em;
+    padding-right: 1.25em;
   }
 
   html body #outer #main > ul.index,
@@ -8259,14 +8260,13 @@ html body #outer #footer > .module .actions {
 
 /*
  * =====================================================================
- * Greeting row alignment (final override — keep last among header chrome)
- * Share horizontal edges / padding with ul.primary + search under film rails.
- * Full-width rows, space-between items (not a centered orphan cluster).
- * Same gold-green translucent pill language; greeting slightly lighter fill,
- * thinner border, tighter letter-spacing; username vs action hierarchy.
- * No tray behind #greeting / ul.primary. AO3-safe: no calc / pointer-events.
- * Specificity must beat #outer header#header.region > nav#greeting > ul.user
- * .navigation.actions { display:inline-block } (3,4,3).
+ * Header nav distribution (final override — keep last among header chrome)
+ * Greeting: compact RIGHT-aligned action cluster (not space-between orphans).
+ * Primary: ONE centered coherent row — Fandoms · Browse · Search · About
+ * stay together so About is never stranded alone on a third row.
+ * Even flex gap; lighter greeting pills vs denser primary; no tray fills.
+ * Keeps sibling film gutter (1.75em / 1.25em) on #header — do not zero rails.
+ * AO3-safe: no calc / pointer-events. Specificity beats inline-block (3,4,3).
  * =====================================================================
  */
 html body #outer header#header.region > nav#greeting,
@@ -8288,7 +8288,7 @@ html body #outer #header .primary {
   margin-right: 0;
   padding-left: 0;
   padding-right: 0;
-  text-align: left;
+  text-align: center;
   background: none;
   background-color: transparent;
   background-image: none;
@@ -8297,19 +8297,27 @@ html body #outer #header .primary {
   box-shadow: none;
 }
 
+/* Greeting: compact right-aligned user actions */
+html body #outer header#header.region > nav#greeting.actions,
+html body #outer header#header.region > nav#greeting,
+html body #outer #header > nav#greeting.actions,
+html body #outer #header > nav#greeting {
+  padding-top: 0.25em;
+  padding-bottom: 0.2em;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: right;
+}
+
 html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions,
 html body #outer header#header.region > nav#greeting > ul.user.navigation.actions,
 html body #outer #header > nav#greeting.actions > ul.user.navigation.actions,
 html body #outer #header > nav#greeting > ul.user.navigation.actions,
 html body #outer header#header.region > nav#greeting.actions > ul.user,
-html body #outer header#header.region > nav#greeting > ul.user,
-html body #outer header#header.region > ul.primary.navigation.actions,
-html body #outer header#header.region > nav > ul.primary.navigation.actions,
-html body #outer #header > ul.primary.navigation.actions,
-html body #outer #header ul.primary.navigation.actions {
+html body #outer header#header.region > nav#greeting > ul.user {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   float: none;
   clear: none;
@@ -8318,7 +8326,37 @@ html body #outer #header ul.primary.navigation.actions {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  text-align: left;
+  gap: 0.4em;
+  text-align: right;
+  white-space: normal;
+  overflow: visible;
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  vertical-align: middle;
+  position: static;
+}
+
+/* Primary: one centered band — nav pills + search + About share rhythm */
+html body #outer header#header.region > ul.primary.navigation.actions,
+html body #outer header#header.region > nav > ul.primary.navigation.actions,
+html body #outer #header > ul.primary.navigation.actions,
+html body #outer #header ul.primary.navigation.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  float: none;
+  clear: none;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0.3em 0 0.1em 0;
+  padding: 0;
+  gap: 0.45em;
+  text-align: center;
   white-space: normal;
   overflow: visible;
   background: none;
@@ -8345,10 +8383,11 @@ html body #outer #header li.search {
   clear: none;
   width: auto;
   max-width: 100%;
-  margin-top: 0.12em;
-  margin-bottom: 0.12em;
+  margin-top: 0;
+  margin-bottom: 0;
   margin-left: 0;
   margin-right: 0;
+  flex: 0 1 auto;
   vertical-align: middle;
   position: static;
   white-space: normal;
@@ -8406,28 +8445,114 @@ html body #outer header#header.region > ul.primary.navigation.actions > li > a,
 html body #outer header#header.region > nav > ul.primary.navigation.actions > li > a,
 html body #outer #header > ul.primary.navigation.actions > li > a,
 html body #outer #header ul.primary.navigation.actions > li > a {
+  display: inline-block;
   background-color: rgba(36, 56, 45, 0.55);
   border: 1px solid rgba(160, 196, 168, 0.42);
   border-radius: 8px;
   font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 0.82em;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 0.28em 0.58em;
+  padding: 0.28em 0.55em;
   margin: 0;
+  line-height: 1.45;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+/*
+ * Search sits in the same primary band. Visual order via flex order
+ * (DOM unchanged): Fandoms · Browse · About · Search — so About joins
+ * the nav cluster and never wraps alone after the search field.
+ */
+html body #outer header#header.region > ul.primary.navigation.actions > li.search,
+html body #outer header#header.region > nav > ul.primary.navigation.actions > li.search,
+html body #outer #header > ul.primary.navigation.actions > li.search,
+html body #outer #header li.search {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  order: 5;
+}
+
+html body #outer header#header.region > ul.primary.navigation.actions > li.search > form#search,
+html body #outer header#header.region > ul.primary.navigation.actions > li.search > form.search,
+html body #outer header#header.region > nav > ul.primary.navigation.actions > li.search > form#search,
+html body #outer #header > ul.primary.navigation.actions > li.search > form#search,
+html body #outer #header #search {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.3em;
+  margin: 0;
+  padding: 0;
+  float: none;
+  width: auto;
+  max-width: 100%;
+}
+
+html body #outer header#header.region > ul.primary.navigation.actions > li.search input.text,
+html body #outer header#header.region > ul.primary.navigation.actions > li.search input[type="text"],
+html body #outer #header > ul.primary.navigation.actions > li.search input.text,
+html body #outer #header #search input.text,
+html body #outer #header #search input[type="text"] {
+  width: 7.5em;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.26em 0.45em;
+  line-height: 1.45;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+html body #outer header#header.region > ul.primary.navigation.actions > li.search input.button,
+html body #outer header#header.region > ul.primary.navigation.actions > li.search input[type="submit"],
+html body #outer #header > ul.primary.navigation.actions > li.search input.button,
+html body #outer #header #search input.button,
+html body #outer #header #search input[type="submit"],
+html body #outer #header #search .button {
+  margin: 0;
+  padding: 0.26em 0.55em;
+  line-height: 1.45;
+  vertical-align: middle;
+  box-sizing: border-box;
 }
 
 @media screen and (max-width: 42em) {
-  html body #outer header#header.region > nav#greeting,
+  /* Mobile: both rows center as compact wraps — no edge orphans */
   html body #outer header#header.region > nav#greeting.actions,
-  html body #outer #header > nav#greeting,
+  html body #outer header#header.region > nav#greeting,
+  html body #outer #header > nav#greeting.actions,
+  html body #outer #header > nav#greeting {
+    text-align: center;
+    padding-top: 0.2em;
+    padding-bottom: 0.15em;
+  }
+
+  html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions,
+  html body #outer header#header.region > nav#greeting > ul.user.navigation.actions,
+  html body #outer #header > nav#greeting > ul.user.navigation.actions {
+    justify-content: center;
+    gap: 0.3em;
+  }
+
   html body #outer header#header.region > ul.primary.navigation.actions,
   html body #outer #header > ul.primary.navigation.actions,
-  html body #outer #header ul.primary.navigation.actions,
-  html body #outer #header .primary {
-    padding-left: 0;
-    padding-right: 0;
+  html body #outer #header ul.primary.navigation.actions {
+    justify-content: center;
+    gap: 0.3em;
+  }
+
+  /* Search on its own centered row; Fandoms · Browse · About stay together above */
+  html body #outer header#header.region > ul.primary.navigation.actions > li.search,
+  html body #outer #header > ul.primary.navigation.actions > li.search,
+  html body #outer #header li.search {
+    flex-basis: 100%;
+    justify-content: center;
+    margin-top: 0.15em;
   }
 
   html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions > li > a,
@@ -8445,15 +8570,19 @@ html body #outer #header ul.primary.navigation.actions > li > a {
     letter-spacing: 0.08em;
     padding: 0.24em 0.4em;
   }
-}
 
-/* Greeting side pad sync: match ul.primary (pad 0); header rails own the gutter */
-html body #outer header#header.region > nav#greeting.actions,
-html body #outer header#header.region > nav#greeting,
-html body #outer #header > nav#greeting.actions,
-html body #outer #header > nav#greeting {
-  padding-top: 0.2em;
-  padding-bottom: 0.15em;
-  padding-left: 0;
-  padding-right: 0;
+  html body #outer header#header.region > ul.primary.navigation.actions > li.search input.text,
+  html body #outer #header #search input.text,
+  html body #outer #header #search input[type="text"] {
+    width: 8em;
+    padding: 0.2em 0.35em;
+  }
+
+  html body #outer header#header.region > ul.primary.navigation.actions > li.search input.button,
+  html body #outer #header #search input.button,
+  html body #outer #header #search input[type="submit"],
+  html body #outer #header #search .button {
+    padding: 0.2em 0.4em;
+    font-size: 0.72em;
+  }
 }
