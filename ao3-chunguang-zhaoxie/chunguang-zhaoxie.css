@@ -47,19 +47,21 @@ body {
 #outer.wrapper,
 body.javascript #outer,
 body.javascript #outer.wrapper {
-  /* Transparent so html jpg shows through; gradient-only fade (no url) into forest green */
+  /* Transparent so html jpg shows through; full-height gradient-only (no url).
+   * Em stops keep the soft hero fade fixed; #1a2e24 holds for the rest of the page
+   * (do NOT size the gradient to a short band — cover would reappear below it). */
   background-color: transparent;
   background-image: linear-gradient(
     to bottom,
-    transparent 0%,
-    transparent 30%,
-    rgba(26, 46, 36, 0.4) 52%,
-    rgba(26, 46, 36, 0.82) 78%,
+    transparent 0,
+    transparent 16em,
+    rgba(26, 46, 36, 0.35) 26em,
+    rgba(26, 46, 36, 0.78) 36em,
+    #1a2e24 44em,
     #1a2e24 100%
   );
   background-repeat: no-repeat;
   background-position: center top;
-  background-size: 100% 48em;
   background-attachment: scroll;
   box-shadow: none;
   width: 100%;
@@ -5440,7 +5442,7 @@ body.home {
   background-image: none;
 }
 
-/* :has() home: taller soft bottom fade into forest green (gradient only, no url) */
+/* :has() home: slightly taller soft bottom fade (gradient only, no url; full height) */
 #outer:has(#main.docs.index),
 #outer:has(#main .splash),
 #outer:has(#main.splash),
@@ -5449,15 +5451,15 @@ body.home #outer.wrapper {
   background-color: transparent;
   background-image: linear-gradient(
     to bottom,
-    transparent 0%,
-    transparent 26%,
-    rgba(26, 46, 36, 0.32) 48%,
-    rgba(26, 46, 36, 0.78) 74%,
+    transparent 0,
+    transparent 14em,
+    rgba(26, 46, 36, 0.28) 24em,
+    rgba(26, 46, 36, 0.72) 34em,
+    #1a2e24 42em,
     #1a2e24 100%
   );
   background-repeat: no-repeat;
   background-position: center top;
-  background-size: 100% 54em;
   background-attachment: scroll;
   box-shadow: none;
 }
