@@ -15,8 +15,9 @@ html.javascript {
   background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c686ebc276f22b232fdb9117dfebc7a30ee4525e/ao3-chunguang-zhaoxie/assets/chunguang-bg.jpg");
   background-repeat: no-repeat;
   background-position: center top;
-  /* Height-led: preserve portrait aspect — never stretch with 100% width */
-  background-size: auto 52em;
+  /* Full-bleed cover: fill viewport width+height; crop to keep aspect (no stretch squash) */
+  background-size: cover;
+  background-attachment: scroll;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
@@ -5408,11 +5409,21 @@ body.home #outer #inner.wrapper {
   max-width: 42em;
 }
 
-/* Home: taller hero crop on html (not #outer — AO3 blocks bg url there) */
-body.home html,
-body.home html.javascript {
-  background-size: auto 58em;
+/* Home: full-bleed cover on html (not #outer — AO3 blocks bg url there).
+ * Prefer :has() when AO3 keeps it; body.home html is invalid ancestry and never matches. */
+html:has(body.home),
+html.javascript:has(body.home),
+html:has(#main.docs.index),
+html.javascript:has(#main.docs.index) {
+  background-size: cover;
   background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+body.home {
+  background-color: transparent;
+  background-image: none;
 }
 
 /* :has() home vignette; if stripped, default #outer box-shadow above still applies */
