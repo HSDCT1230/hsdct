@@ -45,7 +45,7 @@ body.javascript #outer,
 body.javascript #outer.wrapper {
   background-color: transparent;
   background-image: none;
-  box-shadow: inset 0 14em 16em rgba(26, 48, 38, 0.22), inset 0 36em 22em rgba(26, 48, 38, 0.72);
+  box-shadow: inset 0 14em 16em rgba(26, 48, 38, 0.12), inset 0 36em 22em rgba(26, 48, 38, 0.42);
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
@@ -86,7 +86,7 @@ body.javascript {
 
 /* Card on #main (not #inner) so AO3 homepage #main.docs.index stays open without :has() */
 #outer #inner #main:not(.docs.index) {
-  background-color: rgba(36, 56, 45, 0.88);
+  background-color: rgba(36, 56, 45, 0.48);
   border: 1px solid rgba(160, 196, 168, 0.28);
   border-radius: 12px;
   box-sizing: border-box;
@@ -163,7 +163,7 @@ a:focus {
 }
 
 #header {
-  background-color: rgba(36, 56, 45, 0.88);
+  background-color: rgba(36, 56, 45, 0.42);
   color: #f0f4f7;
   text-align: center;
   margin-bottom: 0;
@@ -252,7 +252,7 @@ a:focus {
 #greeting li.dropdown.open ul.menu,
 #header #small_login ul.menu,
 #header li.user ul.menu {
-  background-color: rgba(26, 46, 36, 0.96);
+  background-color: rgba(26, 46, 36, 0.58);
   background-image: none;
   border: 1px solid rgba(160, 196, 168, 0.42);
   box-shadow: none;
@@ -425,7 +425,7 @@ a:focus {
 
 #dashboard,
 #dashboard.own {
-  background-color: rgba(36, 56, 45, 0.82);
+  background-color: rgba(36, 56, 45, 0.42);
   color: #f0f4f7;
   border: none;
   border-bottom: 1px solid rgba(160, 196, 168, 0.22);
@@ -453,8 +453,9 @@ a:focus {
 }
 
 #main {
-  background-color: rgba(36, 56, 45, 0.82);
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
+  text-shadow: 0 1px 1px rgba(10, 22, 16, 0.35);
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -615,7 +616,7 @@ a.tag {
   border: none;
   border-radius: 999px;
   padding: 0.12em 0.5em;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #e8f2e4;
 }
 
@@ -639,7 +640,7 @@ input[type="submit"],
 input[type="button"],
 input[type="reset"] {
   background-image: none;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border: none;
   border-radius: 8px;
@@ -674,7 +675,7 @@ input,
 textarea,
 select,
 select option {
-  background-color: rgba(26, 46, 36, 0.82);
+  background-color: rgba(26, 46, 36, 0.55);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.55);
   border-radius: 8px;
@@ -686,13 +687,13 @@ select option {
 
 #header #search input,
 #search input {
-  background-color: rgba(26, 46, 36, 0.82);
+  background-color: rgba(26, 46, 36, 0.55);
   color: #f0f4f7;
 }
 
 #search .button,
 #header #search .button {
-  background-color: rgba(36, 56, 45, 0.84);
+  background-color: rgba(36, 56, 45, 0.52);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.52);
   border-radius: 8px;
@@ -701,7 +702,7 @@ select option {
 .flash,
 .notice,
 .caution {
-  background-color: rgba(26, 46, 36, 0.82);
+  background-color: rgba(26, 46, 36, 0.48);
   color: #f0f4f7;
   border: none;
   border-bottom: 1px solid rgba(196, 168, 74, 0.38);
@@ -734,7 +735,7 @@ select option {
 }
 
 #footer {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.45);
   background-image: none;
   color: #d8e2ea;
   border: none;
@@ -798,14 +799,14 @@ select option {
 
 legend {
   color: #f0f4f7;
-  background-color: rgba(26, 46, 36, 0.9);
+  background-color: rgba(26, 46, 36, 0.55);
   border: 1px solid rgba(160, 196, 168, 0.48);
   padding: 0.12em 0.55em;
   border-radius: 6px;
 }
 
 fieldset {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.42);
   color: #f0f4f7;
   border-width: 1px;
   border-style: solid;
@@ -901,7 +902,7 @@ td {
 
 .pagination a,
 .navigation.pagination a {
-  background-color: rgba(36, 56, 45, 0.85);
+  background-color: rgba(36, 56, 45, 0.48);
   color: #e8eef3;
   border: 1px solid rgba(160, 196, 168, 0.45);
   border-radius: 6px;
@@ -910,7 +911,7 @@ td {
 
 #search .button,
 #header #search .button {
-  background-color: rgba(36, 56, 45, 0.92);
+  background-color: rgba(36, 56, 45, 0.50);
   color: #f0f4f7;
 }
 
@@ -918,7 +919,7 @@ td {
 #outer #dashboard a,
 #outer #dashboard a:link,
 #outer #dashboard a:visited {
-  background-color: rgba(36, 56, 45, 0.92);
+  background-color: rgba(36, 56, 45, 0.50);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.55);
   border-radius: 6px;
@@ -938,7 +939,7 @@ td {
 #outer #search input[type="submit"],
 #outer #header #search input[type="submit"] {
   background-image: none;
-  background-color: rgba(36, 56, 45, 0.92);
+  background-color: rgba(36, 56, 45, 0.50);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.58);
 }
@@ -950,7 +951,7 @@ td {
 #outer ol.pagination li a,
 #outer ul.pagination li a {
   background-image: none;
-  background-color: rgba(36, 56, 45, 0.92);
+  background-color: rgba(36, 56, 45, 0.50);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.55);
   border-radius: 6px;
@@ -986,7 +987,7 @@ td {
 #outer .filters .actions a,
 #outer .listbox .navigation.actions a {
   background-image: none;
-  background-color: rgba(36, 56, 45, 0.92);
+  background-color: rgba(36, 56, 45, 0.50);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.58);
   border-radius: 8px;
@@ -1079,7 +1080,7 @@ body.skins-edit #outer #main fieldset legend,
 body.skins-new #outer #main fieldset legend,
 body.skins-show #outer #main fieldset legend {
   color: #f0f4f7;
-  background-color: rgba(26, 46, 36, 0.92);
+  background-color: rgba(26, 46, 36, 0.55);
   border: 1px solid rgba(160, 196, 168, 0.5);
 }
 
@@ -1123,7 +1124,7 @@ body.skins-show #outer #main fieldset select {
 #outer .filters input[type="submit"],
 #outer .search input[type="submit"] {
   background-image: none;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.62);
   border-radius: 8px;
@@ -1175,7 +1176,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main p.jump input[type="submit"],
 #outer #main form.pagination input[type="submit"] {
   background-image: none;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.62);
   border-radius: 6px;
@@ -1231,7 +1232,7 @@ body.skins-show #outer #main fieldset select {
 #outer #greeting .dropdown ul.menu,
 #outer #header #small_login ul.menu,
 #outer #header li.user ul.menu {
-  background-color: rgba(26, 46, 36, 0.96);
+  background-color: rgba(26, 46, 36, 0.58);
   background-image: none;
   border: 1px solid rgba(160, 196, 168, 0.42);
   overflow: visible;
@@ -1427,7 +1428,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main li.share a,
 #outer #main li.mark a {
   background-image: none;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border: none;
   border-radius: 8px;
@@ -1476,7 +1477,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main .listbox .index,
 #outer #main .listbox .index ol,
 #outer #main .listbox .index ul {
-  background-color: rgba(36, 56, 45, 0.82);
+  background-color: rgba(36, 56, 45, 0.38);
   color: #e8eef3;
   border: 1px solid rgba(160, 196, 168, 0.28);
   border-radius: 8px;
@@ -1490,7 +1491,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main > ol.index.group > li > a,
 #outer #main > ul.index.group > li > a {
   background-image: none;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border: none;
   border-radius: 6px;
@@ -1504,7 +1505,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main .listbox ol.index li a,
 #outer #main .listbox ul.index li a {
   background-image: none;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #e8f2e4;
   border: none;
   border-radius: 999px;
@@ -1538,7 +1539,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main .landmark a.action,
 #outer #main .landmark a.top {
   background-image: none;
-  background-color: rgba(36, 56, 45, 0.88);
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.5);
   border-radius: 6px;
@@ -1547,7 +1548,7 @@ body.skins-show #outer #main fieldset select {
 }
 
 #outer #main .listbox {
-  background-color: rgba(36, 56, 45, 0.8);
+  background-color: rgba(36, 56, 45, 0.38);
   border: 1px solid rgba(160, 196, 168, 0.3);
   border-radius: 10px;
   color: #e8eef3;
@@ -1564,7 +1565,7 @@ body.skins-show #outer #main fieldset select {
   border: 1px solid rgba(160, 196, 168, 0.28);
   border-radius: 10px;
   overflow: hidden;
-  background-color: rgba(26, 46, 36, 0.38);
+  background-color: rgba(26, 46, 36, 0.22);
   margin: 0.75em 0;
   box-sizing: border-box;
 }
@@ -1574,7 +1575,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main.splash .news h3,
 #outer #main.splash .favorite h3,
 #outer #main.splash h3.landmark {
-  background-color: rgba(26, 46, 36, 0.65);
+  background-color: rgba(26, 46, 36, 0.32);
   border: none;
   border-bottom: 2px solid rgba(196, 168, 74, 0.55);
   border-radius: 0;
@@ -1684,7 +1685,7 @@ body.skins-show #outer #main fieldset select {
 
 #outer #main li.blurb p.actions a,
 #outer #main li.blurb ul.actions a {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.58);
   border-radius: 8px;
@@ -1693,7 +1694,7 @@ body.skins-show #outer #main fieldset select {
 
 #outer #main fieldset legend {
   color: #f0f4f7;
-  background-color: rgba(26, 46, 36, 0.92);
+  background-color: rgba(26, 46, 36, 0.55);
   border: 1px solid rgba(160, 196, 168, 0.48);
 }
 
@@ -1756,7 +1757,7 @@ body.skins-show #outer #main fieldset select {
 #outer #main p.actions a,
 #outer #main fieldset.actions a,
 #outer #main fieldset.actions input {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.58);
 }
@@ -1916,7 +1917,7 @@ body.skins-show #outer #main fieldset select {
 
 #outer #main textarea,
 #outer #main textarea:focus {
-  background-color: rgba(26, 46, 36, 0.98);
+  background-color: rgba(26, 46, 36, 0.62);
   color: #e0efe4;
 }
 
@@ -2029,7 +2030,7 @@ body.skins-show #outer #inner #main fieldset,
 #outer #main fieldset#advanced,
 #outer #main fieldset#actions,
 #outer #main fieldset.meta {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border-width: 1px;
   border-style: solid;
@@ -2066,7 +2067,7 @@ body.skins-show #outer #main textarea,
 #outer #main fieldset textarea,
 #outer #main textarea#content,
 #outer #main textarea.large {
-  background-color: rgba(26, 46, 36, 0.96);
+  background-color: rgba(26, 46, 36, 0.58);
   color: #e0efe4;
   border: 1px solid rgba(160, 196, 168, 0.58);
   padding: 0.75em 0.85em;
@@ -2096,7 +2097,7 @@ body.skins-edit #outer #main fieldset input,
 body.skins-new #outer #main fieldset input,
 #outer #main form fieldset input[type="text"],
 #outer #main fieldset input[type="text"] {
-  background-color: rgba(26, 46, 36, 0.96);
+  background-color: rgba(26, 46, 36, 0.58);
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.58);
   padding: 0.45em 0.65em;
@@ -2107,7 +2108,7 @@ body.skins-new #outer #main fieldset legend,
 body.skins-show #outer #main fieldset legend,
 #outer #main form fieldset legend {
   color: #f0f4f7;
-  background-color: rgba(26, 46, 36, 0.94);
+  background-color: rgba(26, 46, 36, 0.55);
   border: 1px solid rgba(160, 196, 168, 0.5);
   padding: 0.15em 0.6em;
 }
@@ -2282,7 +2283,7 @@ body.skins-edit #outer #main li.error,
   z-index: 700;
   list-style: none;
   text-align: left;
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: none;
   border: 1px solid rgba(160, 196, 168, 0.45);
   border-radius: 0;
@@ -2367,7 +2368,7 @@ body.skins-edit #outer #main li.error,
   white-space: normal;
   word-wrap: break-word;
   overflow: visible;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border: 1px solid #4a6b52;
   border-radius: 0;
@@ -2435,7 +2436,7 @@ body.skins-edit #outer #main li.error,
 #outer #header #small_login a,
 #outer #header #small_login a:link,
 #outer #header #small_login a:visited {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border: 1px solid #4a6b52;
   border-radius: 0;
@@ -2470,7 +2471,7 @@ body.skins-edit #outer #main li.error,
 #outer #header ul.dropdown-menu li,
 #outer #greeting ul.menu li,
 #outer #greeting ul.dropdown-menu li {
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: none;
   box-shadow: none;
 }
@@ -2486,7 +2487,7 @@ body.skins-edit #outer #main li.error,
 #outer ol.fandom.index,
 #outer .alphabet .listbox,
 #outer .media .listbox {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border: 1px solid #6b8f72;
   box-shadow: none;
@@ -2505,7 +2506,7 @@ body.skins-edit #outer #main li.error,
 #outer #main .letter .heading a,
 #outer #main .letter .heading a:link,
 #outer #main .letter .heading a:visited {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border: 1px solid #6b8f72;
   box-shadow: none;
@@ -2517,7 +2518,7 @@ body.skins-edit #outer #main li.error,
 #outer #main .autocomplete ul,
 #outer .ui-autocomplete,
 #outer .ui-menu {
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: none;
   border: 1px solid #6b8f72;
   box-shadow: none;
@@ -2532,7 +2533,7 @@ body.skins-edit #outer #main li.error,
 #outer .ui-menu a,
 #outer .ui-menu a:link,
 #outer .ui-menu a:visited {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border: 1px solid #4a6b52;
   box-shadow: none;
@@ -2576,7 +2577,7 @@ body.skins-edit #outer #main li.error,
 #outer #main form dt,
 #outer #main .notice,
 #outer #main .required.notice {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   box-shadow: none;
   color: #eef2f6;
@@ -2608,7 +2609,7 @@ body.skins-edit #outer #main li.error,
 #outer #main fieldset .actions a:visited,
 #outer #main form input[type="submit"],
 #outer #main form button {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border: 1px solid #6b8f72;
   box-shadow: none;
@@ -2643,7 +2644,7 @@ body.skins-edit #outer #main li.error,
 #outer #header #greeting ul.user.navigation.actions li.dropdown > ul.menu,
 #outer #header #greeting ul.user.navigation.actions li.dropdown > ul.menu.dropdown-menu,
 #outer #header #greeting ul.user.navigation.actions li.dropdown > ul.dropdown-menu {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border-color: #6b8f72;
   box-shadow: none;
@@ -2658,7 +2659,7 @@ body.skins-edit #outer #main li.error,
 #outer #header #greeting ul.user.navigation.actions li.dropdown > ul.dropdown-menu > li,
 #outer #header ul.primary.navigation.actions li.dropdown > ul.menu li[id^="medium_"],
 #outer #header ul.primary.navigation.actions li.dropdown > ul.dropdown-menu li[id^="medium_"] {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border: 0 solid #6b8f72;
   border-bottom: 1px solid rgba(160, 196, 168, 0.4);
@@ -2730,7 +2731,7 @@ body.skins-edit #outer #main li.error,
 #outer #header ul.primary.navigation.actions li.dropdown > ul.dropdown-menu li[id^="medium_"] > a:hover,
 #outer #header ul.primary.navigation.actions li.dropdown > ul.dropdown-menu li[id^="medium_"] > a:focus,
 #outer #header ul.primary.navigation.actions li.dropdown > ul.dropdown-menu li[id^="medium_"] > a:active {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border: 0 solid #6b8f72;
   box-shadow: none;
@@ -3050,7 +3051,7 @@ body.skins-edit #outer #main li.error,
   border-width: 1px;
   border-style: solid;
   border-color: rgba(160, 196, 168, 0.45);
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   box-shadow: none;
 }
@@ -3066,7 +3067,7 @@ body.skins-edit #outer #main li.error,
   border-style: solid;
   border-color: transparent;
   border-bottom-width: 0;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   box-shadow: none;
   box-sizing: border-box;
@@ -3120,7 +3121,7 @@ body.skins-edit #outer #main li.error,
   border-width: 0;
   border-style: solid;
   border-color: transparent;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   box-shadow: none;
   color: #f0f4f7;
@@ -3165,7 +3166,7 @@ body.skins-edit #outer #main li.error,
  * Red is the search field, the hovered row, and the current capsule.
  */
 #outer header#header.region {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border-width: 0;
   border-style: solid;
@@ -3224,7 +3225,7 @@ body.skins-edit #outer #main li.error,
   text-align: center;
   overflow: visible;
   box-sizing: border-box;
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: none;
   border-width: 0;
   border-style: solid;
@@ -3328,7 +3329,7 @@ body.skins-edit #outer #main li.error,
   text-align: center;
   overflow: visible;
   box-sizing: border-box;
-  background-color: rgba(26, 46, 36, 0.85);
+  background-color: rgba(26, 46, 36, 0.42);
   background-image: none;
   border-width: 1px;
   border-style: solid;
@@ -3405,7 +3406,7 @@ body.skins-edit #outer #main li.error,
   z-index: 700;
   list-style: none;
   text-align: left;
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: none;
   border-width: 0;
   border-style: solid;
@@ -3444,7 +3445,7 @@ body.skins-edit #outer #main li.error,
   margin: 0.25em 0.4em;
   padding: 0;
   box-sizing: border-box;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border-width: 0;
   border-style: solid;
@@ -3493,7 +3494,7 @@ body.skins-edit #outer #main li.error,
   text-decoration: none;
   text-shadow: none;
   overflow: visible;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border-width: 0;
   border-style: solid;
@@ -3710,7 +3711,7 @@ body.javascript #outer #main form.search,
 #outer #main form.filters dt.exclude,
 #outer #main form.filters dt.sort,
 #outer #main form.search dt.heading {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   color: #f0f4f7;
 }
@@ -3803,7 +3804,7 @@ body.javascript #outer #main form.search,
 #outer #main form.filters button,
 #outer #main form.filters dd.submit input {
   width: 100%;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   color: #f0f4f7;
   border-width: 1px;
@@ -3863,7 +3864,7 @@ body.javascript #outer #main form.search,
   word-wrap: break-word;
   word-break: break-word;
   color: #f0f4f7;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
 }
 
@@ -3881,7 +3882,7 @@ body.javascript #outer #main form.search,
   white-space: normal;
   word-wrap: break-word;
   word-break: break-word;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   color: #f0f4f7;
   border-width: 1px;
@@ -3896,7 +3897,7 @@ body.javascript #outer #main form.search,
   min-width: 0;
   box-sizing: border-box;
   overflow: visible;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   color: #f0f4f7;
 }
@@ -4005,7 +4006,7 @@ body.javascript #outer #inner #main form.filters,
 #outer #inner #main form.filters dt.include.heading,
 #outer #inner #main form.filters dt.exclude.heading,
 #outer #inner #main form.filters dt.sort {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   color: #f0f4f7;
 }
@@ -4079,7 +4080,7 @@ body.javascript #outer #inner #main form.filters,
   overflow-wrap: break-word;
   word-break: break-word;
   color: #f0f4f7;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
 }
 
@@ -4095,7 +4096,7 @@ body.javascript #outer #inner #main form.filters,
   padding: 1.15em 1em 1.45em 1em;
   box-sizing: border-box;
   overflow: visible;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   color: #f0f4f7;
 }
@@ -4203,7 +4204,7 @@ body.javascript #outer #inner #main form.filters,
   margin-left: 0;
   margin-right: 0;
   box-sizing: border-box;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   color: #f0f4f7;
 }
@@ -4251,7 +4252,7 @@ html body #outer.wrapper header#header.region > nav > ul.primary.navigation.acti
 html body #outer.wrapper header#header.region > nav#greeting > ul.user.navigation.actions > li.dropdown > ul.menu,
 html body #outer.wrapper header#header.region > nav#greeting > ul.user.navigation.actions > li.dropdown > ul.menu.dropdown-menu,
 html body #outer.wrapper header#header.region > nav#greeting > ul.user.navigation.actions > li.dropdown > ul.dropdown-menu {
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: none;
   border-width: 0;
   border-style: solid;
@@ -4276,7 +4277,7 @@ html body #outer.wrapper header#header.region > nav > ul.primary.navigation.acti
 html body #outer.wrapper header#header.region > nav > ul.primary.navigation.actions > li.dropdown > ul.menu.dropdown-menu li[id^="medium_"],
 html body #outer.wrapper header#header.region > nav#greeting > ul.user.navigation.actions > li.dropdown > ul.menu > li,
 html body #outer.wrapper header#header.region > nav#greeting > ul.user.navigation.actions > li.dropdown > ul.menu.dropdown-menu > li {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border-width: 0;
   border-style: solid;
@@ -4338,7 +4339,7 @@ html body #outer.wrapper header#header.region > nav#greeting > ul.user.navigatio
   margin: 0;
   padding: 0.65em 0.85em;
   box-sizing: border-box;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border-width: 0;
   border-style: solid;
@@ -4482,7 +4483,7 @@ body.javascript #outer #inner #main form.filters,
 
 #outer #main .listbox,
 #outer #main li.letter.listbox {
-  background-color: rgba(36, 56, 45, 0.8);
+  background-color: rgba(36, 56, 45, 0.38);
   background-image: none;
   border-width: 1px;
   border-style: solid;
@@ -4579,7 +4580,7 @@ html body #outer #header li[id^="medium_"] a:link,
 html body #outer #header li[id^="medium_"] a:visited,
 html body #outer #header li[id^="medium_"] a:hover,
 html body #outer #header li[id^="medium_"] a:focus {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border-top-width: 0;
   border-right-width: 0;
@@ -4596,7 +4597,7 @@ html body #outer #header ul.menu,
 html body #outer #greeting ul.menu,
 html body #outer #header ul.dropdown-menu,
 html body #outer #greeting ul.dropdown-menu {
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
 }
 
 html body #outer #header ul.menu a:hover,
@@ -4646,7 +4647,7 @@ html body #outer fieldset,
 html body #outer .secondary,
 html body #outer .autocomplete div.dropdown ul {
   border-color: #6b8f72;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
 }
 
 html body #outer .ui-sortable li,
@@ -4658,7 +4659,7 @@ html body #outer .post .meta dd ul li.added {
   border-left-width: 0;
   border-style: solid;
   border-color: transparent;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   box-shadow: none;
   box-sizing: border-box;
@@ -4752,7 +4753,7 @@ html body #outer .verbose form legend,
 html body #outer #small_login,
 html body #outer .work.navigation .download,
 html body #outer .work.navigation .download .secondary {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   color: #f0f4f7;
   box-shadow: none;
@@ -4777,7 +4778,7 @@ html body #outer .actions span.defaulted {
 
 html body #outer #main > h2.heading,
 html body #outer #main > h2 {
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: linear-gradient(to right, #a68b2e, #1e3228);
   border-width: 0;
   border-style: solid;
@@ -5063,7 +5064,7 @@ html body #outer #header ul.primary.navigation.actions li.dropdown ul.dropdown-m
 html body #outer #header ul.user.navigation.actions li.dropdown ul.menu,
 html body #outer #greeting ul.user.navigation.actions li.dropdown ul.menu,
 html body #outer #greeting ul.user.navigation.actions li.dropdown ul.dropdown-menu {
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: none;
   border-width: 0;
   border-style: solid;
@@ -5083,7 +5084,7 @@ html body #outer #greeting ul.actions li.dropdown ul.menu li,
 html body #outer #header ul.primary.navigation.actions li.dropdown ul.menu li,
 html body #outer #header ul.primary.navigation.actions li.dropdown ul.dropdown-menu li,
 html body #outer #greeting ul.user.navigation.actions li.dropdown ul.menu li {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border-width: 0;
   border-style: solid;
@@ -5126,7 +5127,7 @@ html body #outer #header ul.primary.navigation.actions li.dropdown ul.dropdown-m
 html body #outer #header ul.primary.navigation.actions li.dropdown ul.menu li[id^="medium_"] a,
 html body #outer #header ul.primary.navigation.actions li.dropdown ul.menu li[id^="medium_"] a:link,
 html body #outer #header ul.primary.navigation.actions li.dropdown ul.menu li[id^="medium_"] a:visited {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border-width: 0;
   border-style: solid;
@@ -5215,7 +5216,7 @@ html body #outer #main table,
 html body #outer #main th,
 html body #outer #main td,
 html body #outer #main tr:hover {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   box-shadow: none;
   border-color: #4a6b52;
@@ -5224,7 +5225,7 @@ html body #outer #main tr:hover {
 
 html body #outer #main .listbox .index,
 html body #outer #main fieldset fieldset {
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: none;
 }
 
@@ -5420,7 +5421,7 @@ body.home html.javascript {
 body.home #outer,
 body.home #outer.wrapper {
   background-image: none;
-  box-shadow: inset 0 16em 18em rgba(26, 48, 38, 0.18), inset 0 40em 24em rgba(26, 48, 38, 0.78);
+  box-shadow: inset 0 16em 18em rgba(26, 48, 38, 0.1), inset 0 40em 24em rgba(26, 48, 38, 0.45);
 }
 
 #outer #main.docs.index,
@@ -5909,7 +5910,7 @@ body.home #outer #main .news p.jump a:hover {
 #outer #main.splash .social.module,
 #outer #main.splash .readings.module,
 body.home #outer #main .social.module {
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: linear-gradient(to bottom, #24382d 0%, #1e3228 100%);
   border: none;
   border-radius: 0;
@@ -6019,7 +6020,7 @@ body.dashboard #outer #main {
 #outer #main .media.fandom.index a.tag,
 #outer #main .tags.index a {
   background-image: none;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #e8f2e4;
   border: none;
   border-bottom: none;
@@ -6101,7 +6102,7 @@ body.dashboard #outer #main {
 #outer #main > ol.index.group > li > a,
 #outer #main > ul.index.group > li > a {
   background-image: none;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border: none;
   border-bottom: none;
@@ -6149,7 +6150,7 @@ body.dashboard #outer #main {
 #outer ul.pagination a,
 #outer .navigation.pagination a {
   background-image: none;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border: none;
   border-bottom: none;
@@ -6193,7 +6194,7 @@ body.dashboard #outer #main {
 #outer #main li.blurb .tags a.tag,
 #outer #main li.blurb a.tag,
 #outer #main .blurb .tags a {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #e8f2e4;
   border: none;
   border-radius: 999px;
@@ -6249,7 +6250,7 @@ body.dashboard #outer #main {
   padding: 1.2em 1em 1.6em 1em;
   box-sizing: border-box;
   overflow: visible;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   border: none;
   border-radius: 0;
@@ -6274,7 +6275,7 @@ body.dashboard #outer #main {
   padding: 0.85em 0.75em;
   box-sizing: border-box;
   overflow: visible;
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: none;
   border: none;
   border-radius: 10px;
@@ -6368,7 +6369,7 @@ body.dashboard #outer #main {
   background-repeat: no-repeat;
   background-position: right 0.65em center;
   background-size: 1.75em 1.75em;
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #f0f4f7;
   border: 1px solid rgba(201, 168, 76, 0.42);
   border-radius: 8px;
@@ -6377,7 +6378,7 @@ body.dashboard #outer #main {
 
 #outer #footer a.bluesky,
 #outer #footer .module a.bluesky {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   color: #e0c070;
   border-color: rgba(224, 192, 112, 0.45);
   background-image: none;
@@ -6385,7 +6386,7 @@ body.dashboard #outer #main {
 
 #outer #footer a.tumblr,
 #outer #footer .module a.tumblr {
-  background-color: rgba(26, 46, 36, 0.95);
+  background-color: rgba(26, 46, 36, 0.55);
   color: #e8eef3;
   border-color: rgba(201, 168, 76, 0.38);
   background-image: none;
@@ -6541,7 +6542,7 @@ html body #outer .search [role="tooltip"],
 html body #outer .autocomplete div.dropdown ul,
 html body #outer .autocomplete .dropdown,
 html body #outer .autocomplete .dropdown ul {
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: none;
   color: #f0f4f7;
   border-color: #4a6b52;
@@ -6572,7 +6573,7 @@ html body #tos_prompt .heading,
 html body #outer #modal .heading,
 html body #outer .secondary .heading,
 html body #outer .download .heading {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   color: #f0dcb0;
   border: none;
@@ -6688,7 +6689,7 @@ html body #outer #modal button,
 html body #outer .secondary .actions a,
 html body #outer .secondary button,
 html body #outer .download .actions a {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   color: #f0f4f7;
   border: none;
@@ -6742,7 +6743,7 @@ html body .ui-state-default,
 html body .ui-widget-content .ui-state-default,
 html body .ui-widget-header .ui-state-default,
 html body .ui-datepicker .ui-state-default {
-  background-color: #24382d;
+  background-color: rgba(36, 56, 45, 0.48);
   background-image: none;
   color: #f0f4f7;
   border-color: #4a6b52;
@@ -6794,7 +6795,7 @@ html body #outer #main .notice,
 html body #outer #main .caution,
 html body #outer #main .error,
 html body #outer #main .required.notice {
-  background-color: #1e3228;
+  background-color: rgba(30, 50, 40, 0.42);
   background-image: none;
   color: #f0f4f7;
   border-color: #4a6b52;
@@ -6978,7 +6979,7 @@ body.javascript #outer.wrapper {
 #outer #inner.wrapper {
   position: relative;
   z-index: 2;
-  background-color: rgba(42, 62, 50, 0.94);
+  background-color: rgba(42, 62, 50, 0.40);
   background-image: none;
   border: 3px solid #0a0a0a;
   border-radius: 1px;
@@ -6988,14 +6989,14 @@ body.javascript #outer.wrapper {
   box-sizing: border-box;
 }
 
-/* Homepage splash: translucent inner column — hero shows through; list/read pages keep opaque above */
+/* Homepage splash: light inner column; list/read pages also translucent so hero atmosphere shows through */
 body.home #outer #inner,
 body.home #outer #inner.wrapper,
 #outer #inner:has(#main.docs.index),
 #outer #inner:has(#main .splash),
 #outer #inner:has(#main.splash),
 #outer #inner:has(#main.home) {
-  background-color: rgba(42, 62, 50, 0.24);
+  background-color: rgba(42, 62, 50, 0.20);
   background-image: none;
   box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.32);
 }
@@ -7015,18 +7016,18 @@ body.home #outer #inner.wrapper,
   border: 2px solid #0a0a0a;
   border-radius: 1px;
   padding: 0.45em 0.55em 0.55em;
-  background-color: rgba(36, 56, 45, 0.94);
+  background-color: rgba(36, 56, 45, 0.36);
   background-image: none;
   box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.28);
   box-sizing: border-box;
   max-width: 100%;
 }
 
-/* List / reading surfaces: opaque fill, quiet frame — text contrast over film chrome */
+/* List / reading surfaces: translucent fill, quiet frame — hero shows through */
 #outer #main .listbox,
 #outer #footer .module,
 #outer #footer .module.group {
-  background-color: rgba(36, 56, 45, 0.96);
+  background-color: rgba(36, 56, 45, 0.40);
   box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.22);
 }
 
@@ -7064,7 +7065,7 @@ body.home #outer #main .browse.module,
 body.home #outer #main .latest.news.module,
 body.home #outer #main .favorite.module,
 body.home #outer #main .news.module {
-  background-color: rgba(36, 56, 45, 0.22);
+  background-color: rgba(36, 56, 45, 0.18);
   background-image: none;
 }
 
