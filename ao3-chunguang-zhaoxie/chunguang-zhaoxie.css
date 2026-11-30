@@ -2,7 +2,7 @@
 
 /* 春光乍泄 · AO3 site skin
  * Spring greens + golden accents. Hero: chunguang-bg.webp (春光乍泄 film still).
- * Typography: Caveat script (poster neon title) + Montserrat UI sans (Buenos Aires labels).
+ * Typography: Caveat on #header .heading + splash h3 only; Montserrat everywhere else (AO3 lowercase stacks).
  * Based on 红灯雾海 layout fixes; palette only differs.
  */
 
@@ -113,7 +113,7 @@ h4,
 h5,
 h6,
 .heading {
-  font-family: "source han serif sc", "songti sc", "stsong", "simsun", "noto serif sc", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-weight: 400;
   line-height: 1.55;
   letter-spacing: normal;
@@ -476,7 +476,7 @@ a:focus {
 .userstuff h4,
 .userstuff h5,
 .userstuff h6 {
-  font-family: "source han serif sc", "songti sc", "stsong", "simsun", "noto serif sc", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-weight: 400;
   color: #f0f4f7;
   line-height: 1.6;
@@ -508,7 +508,7 @@ a:focus {
 #main.works-show > h2,
 #main.works-show > h2.heading,
 h2.title {
-  font-family: "source han serif sc", "songti sc", "stsong", "simsun", "noto serif sc", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   color: #f0f4f7;
   text-align: center;
   font-size: 1.48em;
@@ -524,7 +524,7 @@ h2.title {
 #main.works-index > h2.heading,
 #main.bookmarks-index > h2,
 #main.collections-index > h2 {
-  font-family: "source han serif sc", "songti sc", "stsong", "simsun", "noto serif sc", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 1.05em;
   line-height: 1.55;
   text-align: left;
@@ -535,7 +535,7 @@ h2.title {
 
 li.blurb h4,
 li.blurb h4.heading {
-  font-family: "source han serif sc", "songti sc", "stsong", "simsun", "noto serif sc", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 1.2em;
   line-height: 1.5;
   color: #e8eef3;
@@ -543,7 +543,7 @@ li.blurb h4.heading {
 
 li.blurb h4 a,
 li.blurb h4.heading a {
-  font-family: "source han serif sc", "songti sc", "stsong", "simsun", "noto serif sc", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 1em;
   line-height: 1.5;
   color: #e8eef3;
@@ -556,7 +556,7 @@ li.blurb h5 a,
 li.blurb h5.fandoms a,
 li.blurb h6,
 li.blurb h6 a {
-  font-family: "source han serif sc", "songti sc", "stsong", "simsun", "noto serif sc", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 0.9em;
   line-height: 1.55;
   font-weight: 400;
@@ -628,7 +628,7 @@ input[type="reset"] {
   border-radius: 8px;
   box-shadow: none;
   text-shadow: none;
-  font-family: "source han serif sc", "songti sc", "stsong", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 0.9em;
   letter-spacing: normal;
   padding: 0.4em 0.7em;
@@ -661,7 +661,7 @@ select option {
   color: #f0f4f7;
   border: 1px solid rgba(160, 196, 168, 0.55);
   border-radius: 8px;
-  font-family: "songti sc", "stsong", "georgia", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 1em;
   line-height: 1.75;
   letter-spacing: normal;
@@ -5558,7 +5558,7 @@ body.home #outer #main .browse li {
   color: #c9a84c;
   display: list-item;
   float: left;
-  font-family: "lucida grande", "lucida sans unicode", "dejavu sans", "helvetica", "arial", sans-serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   list-style-type: none;
   list-style-position: outside;
   margin: 0 0 0.45em 0;
@@ -5598,7 +5598,7 @@ body.home #outer #main .browse li a {
   border-radius: 0;
   box-shadow: none;
   color: #f0f4f7;
-  font-family: "lucida grande", "lucida sans unicode", "dejavu sans", "helvetica", "arial", sans-serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   text-decoration: none;
   text-shadow: 0 1px 2px rgba(26, 46, 36, 0.45);
 }
@@ -5680,7 +5680,7 @@ body.home #outer #main .news h3 .title {
 #outer #main.splash .news h3 .link,
 body.home #outer #main .news h3 .link {
   float: right;
-  font-family: "lucida grande", "lucida sans unicode", "dejavu sans", "helvetica", "arial", sans-serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 0.52em;
   line-height: 2.4;
   margin: 0;
@@ -5765,7 +5765,7 @@ body.home #outer #main .news h4.heading {
   background-color: transparent;
   border: none;
   color: #b8e0c8;
-  font-family: "source han serif sc", "songti sc", "stsong", "simsun", "noto serif sc", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 1.2em;
   font-weight: 400;
   line-height: 1.35;
@@ -5801,7 +5801,7 @@ body.home #outer #main .news p.meta {
   background-color: transparent;
   border: none;
   color: #b4c2ce;
-  font-family: "lucida grande", "lucida sans unicode", "dejavu sans", "helvetica", "arial", sans-serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 0.82em;
   line-height: 1.45;
   margin: 0 0 0.55em 0;
@@ -5830,7 +5830,7 @@ body.home #outer #main .news blockquote {
   border-radius: 0;
   box-shadow: none;
   color: #ffffff;
-  font-family: "lucida grande", "lucida sans unicode", "dejavu sans", "helvetica", "arial", sans-serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 0.98em;
   line-height: 1.55;
   margin: 0 0 0.45em 0;
@@ -5865,7 +5865,7 @@ body.home #outer #main .news p.jump a {
   border: none;
   border-bottom: 1px solid rgba(240, 244, 247, 0.55);
   color: #ffffff;
-  font-family: "lucida grande", "lucida sans unicode", "dejavu sans", "helvetica", "arial", sans-serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 0.92em;
   text-decoration: none;
 }
@@ -5906,7 +5906,7 @@ body.home #outer #main .social h3.heading {
   border: none;
   border-bottom: 1px solid rgba(168, 210, 178, 0.4);
   color: #c9a84c;
-  font-family: "source han serif sc", "songti sc", "stsong", "simsun", "noto serif sc", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 1.45em;
   margin: 0 0 0.55em 0;
   padding: 0 0 0.3em 0;
@@ -6053,7 +6053,7 @@ body.dashboard #outer #main {
   box-shadow: none;
   color: #f0dcb0;
   padding: 0;
-  font-family: "source han serif sc", "songti sc", "stsong", "simsun", "noto serif sc", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 1.05em;
 }
 
@@ -6266,7 +6266,7 @@ body.dashboard #outer #main {
   background-image: none;
   border: none;
   color: #c9a84c;
-  font-family: "source han serif sc", "songti sc", "stsong", "simsun", "noto serif sc", "georgia", "times new roman", serif;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 1.35em;
   margin: 0 0 0.45em 0;
   padding: 0;
@@ -6810,6 +6810,16 @@ html body #outer .notice a:hover {
  * Poster typography · Happy Together / Buenos Aires neon script + UI sans
  * ------------------------------------------------------------------ */
 
+#header .heading,
+#header h1,
+#header h1.heading,
+#outer #header .heading,
+#outer #header h1.heading,
+#outer header#header.region > h1.heading {
+  font-family: "caveat", "shadows into light", "sacramento", cursive;
+  font-weight: 600;
+}
+
 #header .heading a,
 #header h1 a,
 #outer #header .heading a,
@@ -6915,6 +6925,109 @@ body.home #outer #main .news h3 .link {
   text-transform: uppercase;
 }
 
+/* Kraft paper + film grain (春光胶片质感) */
+#outer,
+#outer.wrapper,
+body.javascript #outer,
+body.javascript #outer.wrapper {
+  position: relative;
+}
+
+#outer::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.16;
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/cursor/ao3-chunguang-skin-ad56/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+#outer::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 52em;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.2;
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/cursor/ao3-chunguang-skin-ad56/ao3-chunguang-zhaoxie/assets/film-grain-tile.webp");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+#outer #header,
+#outer header#header.region {
+  background-color: rgba(26, 48, 38, 0.28);
+  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0.05) 0%, rgba(26, 48, 38, 0.22) 55%, rgba(36, 56, 45, 0.55) 100%);
+  border-bottom: 1px solid rgba(160, 196, 168, 0.1);
+  border-radius: 0;
+  box-shadow: 0 0.5em 1.4em rgba(26, 48, 38, 0.38);
+}
+
+#outer #header .primary,
+#outer #header ul.primary.navigation.actions {
+  background-color: rgba(26, 48, 38, 0.32);
+  border-color: rgba(160, 196, 168, 0.16);
+}
+
+#outer #header .primary > li > a,
+#outer #header ul.primary > li > a {
+  background-color: rgba(36, 56, 45, 0.42);
+  border-color: rgba(160, 196, 168, 0.38);
+}
+
+#outer #inner,
+#outer #inner.wrapper {
+  position: relative;
+  z-index: 2;
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/cursor/ao3-chunguang-skin-ad56/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  border: 4px double rgba(184, 146, 58, 0.42);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 3px rgba(26, 46, 36, 0.88);
+}
+
+#outer #main.splash .module,
+#outer #main.splash .news,
+#outer #main.splash .favorite,
+#outer #main.splash .browse,
+#outer #main.docs.index .splash .module,
+#outer #main.docs.index .splash .browse.module,
+#outer #main.docs.index .splash .latest.news.module,
+#outer #main .listbox,
+#outer #footer .module,
+#outer #footer .module.group {
+  border: 4px double rgba(196, 168, 74, 0.5);
+  border-radius: 2px;
+  padding: 0.25em;
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/cursor/ao3-chunguang-skin-ad56/ao3-chunguang-zhaoxie/assets/kraft-paper-tile.webp");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  box-shadow: inset 0 0 0 2px rgba(26, 46, 36, 0.9);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+#outer #main.splash .module h2,
+#outer #main.splash .module h3,
+#outer #main.splash .news h3,
+#outer #main.splash .favorite h3,
+#outer #main.docs.index .splash .module h3.heading {
+  border-bottom-style: double;
+  border-bottom-width: 3px;
+}
+
 @media screen and (max-width: 42em) {
   #outer #header .heading,
   #outer #header h1,
@@ -6957,5 +7070,34 @@ body.home #outer #main .news h3 .link {
   #outer #header > nav > ul.primary.navigation.actions {
     white-space: normal;
     overflow-x: hidden;
+  }
+
+  #outer::before {
+    opacity: 0.09;
+  }
+
+  #outer::after {
+    opacity: 0.12;
+    height: 42em;
+  }
+
+  #outer #inner,
+  #outer #inner.wrapper {
+    border-width: 3px;
+    box-shadow: inset 0 0 0 2px rgba(26, 46, 36, 0.88);
+  }
+
+  #outer #main.splash .module,
+  #outer #main.splash .news,
+  #outer #main.splash .favorite,
+  #outer #main.splash .browse,
+  #outer #main.docs.index .splash .module,
+  #outer #main .listbox,
+  #outer #footer .module,
+  #outer #footer .module.group {
+    border-width: 3px;
+    padding: 0.18em;
+    margin-left: 0;
+    margin-right: 0;
   }
 }

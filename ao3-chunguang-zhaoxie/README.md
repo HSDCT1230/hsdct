@@ -32,6 +32,8 @@ Archive of Our Own 站点皮肤。深绿底、电影《春光乍泄》剧照底�
 ao3-chunguang-zhaoxie/
 ├── chunguang-zhaoxie.css    # 贴进 AO3
 ├── assets/chunguang-bg.webp
+├── assets/kraft-paper-tile.webp
+├── assets/film-grain-tile.webp
 ├── assets/components/*.webp  # 页脚等小图标
 ├── preview/index.html      # 预览导航
 ├── preview/home.html       # 首页 splash
