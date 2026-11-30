@@ -28,7 +28,7 @@ body {
 body.javascript #outer,
 body.javascript #outer.wrapper {
   background-color: #1a2e24;
-  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0) 0%, rgba(26, 48, 38, 0) 46%, rgba(26, 48, 38, 0.28) 68%, rgba(26, 48, 38, 0.72) 84%, rgba(26, 48, 38, 1) 100%), url("https://raw.githubusercontent.com/HSDCT1230/hsdct/PLACEHOLDER_SHA/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
+  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0) 0%, rgba(26, 48, 38, 0) 46%, rgba(26, 48, 38, 0.28) 68%, rgba(26, 48, 38, 0.72) 84%, rgba(26, 48, 38, 1) 100%), url("https://raw.githubusercontent.com/HSDCT1230/hsdct/e7887b4d1c590107cba34e9700eb6b3bbcfb4420/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
   background-repeat: no-repeat, no-repeat;
   background-position: center top, center top;
   background-size: 100% 133vw, 100% auto;
@@ -5389,7 +5389,7 @@ body.home #outer #inner.wrapper {
 #outer:has(#main.splash),
 body.home #outer,
 body.home #outer.wrapper {
-  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0) 0%, rgba(26, 48, 38, 0) 48%, rgba(26, 48, 38, 0.22) 64%, rgba(26, 48, 38, 0.72) 82%, rgba(26, 48, 38, 1) 100%), url("https://raw.githubusercontent.com/HSDCT1230/hsdct/PLACEHOLDER_SHA/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
+  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0) 0%, rgba(26, 48, 38, 0) 48%, rgba(26, 48, 38, 0.22) 64%, rgba(26, 48, 38, 0.72) 82%, rgba(26, 48, 38, 1) 100%), url("https://raw.githubusercontent.com/HSDCT1230/hsdct/e7887b4d1c590107cba34e9700eb6b3bbcfb4420/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
   background-repeat: no-repeat, no-repeat;
   background-position: center top, center 12%;
   background-size: 100% 170vw, 100% auto;
