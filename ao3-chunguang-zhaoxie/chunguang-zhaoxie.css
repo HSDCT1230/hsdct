@@ -7320,7 +7320,7 @@ html body #outer #main > h2 {
  * Modules = film cells: translucent fill + ONE thick black horizontal
  * divider (no nested full boxes / no per-module sprocket chrome).
  * Alignment: shells share 0 L/R pad so cell dividers meet rails;
- * one shared content gutter (0.55em / 0.4em mobile) on header chrome
+ * one shared content gutter (1.15em / 0.85em mobile) on header chrome
  * and every film cell — no nested #main/#footer side insets.
  * Header chrome transparent over hero; buttons/inputs keep fills.
  * AO3-safe: no #outer bg url, no webp, no calc, no pointer-events.
@@ -7328,7 +7328,7 @@ html body #outer #main > h2 {
  */
 
 /* Shared strip gutter token (keep in sync across shells + cells below) */
-/* Desktop gutter: 0.55em · Mobile gutter: 0.4em · Rail: 12px / 8px */
+/* Desktop gutter: 1.15em · Mobile gutter: 0.85em · Rail: 12px / 8px */
 
 /* Header joins the strip: transparent fill, top matte, side rails; NO bottom bar */
 html body #outer #header,
@@ -7370,8 +7370,8 @@ html body.home #outer #header {
   border-radius: 1px 1px 0 0;
   padding-top: 0.55em;
   padding-bottom: 0.45em;
-  padding-left: 0.55em;
-  padding-right: 0.55em;
+  padding-left: 1.15em;
+  padding-right: 1.15em;
   box-shadow: none;
   box-sizing: border-box;
 }
@@ -7512,15 +7512,15 @@ html body #outer #inner #main:not(.docs.index) {
   box-shadow: none;
   padding-top: 0.55em;
   padding-bottom: 0.55em;
-  padding-left: 0.55em;
-  padding-right: 0.55em;
+  padding-left: 1.15em;
+  padding-right: 1.15em;
 }
 
 /*
  * Film cells (browse / news / favorite / listbox / footer modules):
  * continuous L/R rails live on #header/#inner/#footer — cells only add
  * one thick black horizontal divider (no side borders = no double rails).
- * Shared content gutter 0.55em matches #header padding.
+ * Shared content gutter 1.15em matches #header padding (clears black matte).
  */
 html body #outer #main.splash > .module,
 html body #outer #main.splash > .news,
@@ -7557,8 +7557,8 @@ html body #outer #footer > .module.group {
   border-radius: 0;
   padding-top: 0.85em;
   padding-bottom: 1em;
-  padding-left: 0.55em;
-  padding-right: 0.55em;
+  padding-left: 1.15em;
+  padding-right: 1.15em;
   margin-top: 0;
   margin-bottom: 0;
   margin-left: 0;
@@ -7650,8 +7650,8 @@ html body #outer #main.docs.index .splash > .browse.module h3.heading {
   html body.home #outer #header {
     border-top-width: 8px;
     border-bottom-width: 0;
-    padding-left: 0.4em;
-    padding-right: 0.4em;
+    padding-left: 0.85em;
+    padding-right: 0.85em;
   }
 
   html body #outer #inner,
@@ -7668,8 +7668,8 @@ html body #outer #main.docs.index .splash > .browse.module h3.heading {
   }
 
   html body #outer #inner #main:not(.docs.index) {
-    padding-left: 0.4em;
-    padding-right: 0.4em;
+    padding-left: 0.85em;
+    padding-right: 0.85em;
   }
 
   html body #outer #main.splash > .module,
@@ -7685,8 +7685,8 @@ html body #outer #main.docs.index .splash > .browse.module h3.heading {
     border-bottom: 8px solid #0a0a0a;
     padding-top: 0.65em;
     padding-bottom: 0.8em;
-    padding-left: 0.4em;
-    padding-right: 0.4em;
+    padding-left: 0.85em;
+    padding-right: 0.85em;
   }
 }
 
@@ -8066,8 +8066,8 @@ html body #outer #inner #main:not(.docs.index) > h2,
 html body #outer #inner #main:not(.docs.index) > h2.heading {
   margin-left: 0;
   margin-right: 0;
-  padding-left: 0.55em;
-  padding-right: 0.55em;
+  padding-left: 1.15em;
+  padding-right: 1.15em;
   box-sizing: border-box;
 }
 
@@ -8163,8 +8163,8 @@ html body #outer #footer > .module.group {
   border-radius: 0;
   padding-top: 0.85em;
   padding-bottom: 1em;
-  padding-left: 0.55em;
-  padding-right: 0.55em;
+  padding-left: 1.15em;
+  padding-right: 1.15em;
   margin: 0;
   background-color: rgba(36, 56, 45, 0.32);
   background-image: none;
@@ -8238,15 +8238,15 @@ html body #outer #footer > .module .actions {
     border-radius: 0;
     padding-top: 0.65em;
     padding-bottom: 0.8em;
-    padding-left: 0.4em;
-    padding-right: 0.4em;
+    padding-left: 0.85em;
+    padding-right: 0.85em;
     max-width: 100%;
   }
 
   html body #outer #inner #main:not(.docs.index) > h2,
   html body #outer #inner #main:not(.docs.index) > h2.heading {
-    padding-left: 0.4em;
-    padding-right: 0.4em;
+    padding-left: 0.85em;
+    padding-right: 0.85em;
   }
 
   html body #outer #main > ul.index,
