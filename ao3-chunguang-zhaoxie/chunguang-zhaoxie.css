@@ -7041,7 +7041,7 @@ body.home #outer #inner.wrapper,
   box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.32);
 }
 
-/* Modules / listboxes / footer: thin matte + gold hairline (no sprocket chrome) */
+/* Modules / listboxes / footer: horizontal divider only (rails live on strip shell) */
 #outer #main.splash .module,
 #outer #main.splash .news,
 #outer #main.splash .favorite,
@@ -7053,12 +7053,13 @@ body.home #outer #inner.wrapper,
 #outer #footer .module,
 #outer #footer .module.group {
   position: relative;
-  border: 2px solid #0a0a0a;
-  border-radius: 1px;
+  border: none;
+  border-bottom: 10px solid #0a0a0a;
+  border-radius: 0;
   padding: 0.45em 0.55em 0.55em;
   background-color: rgba(36, 56, 45, 0.30);
   background-image: none;
-  box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.28);
+  box-shadow: none;
   box-sizing: border-box;
   max-width: 100%;
 }
@@ -7071,7 +7072,7 @@ body.home #outer #inner.wrapper,
   box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.22);
 }
 
-/* Light-leak corner glow — splash modules only, very subtle */
+/* Soft light-leak wash — splash film cells only (no extra box edge) */
 #outer #main.splash .module,
 #outer #main.splash .news,
 #outer #main.splash .favorite,
@@ -7079,11 +7080,7 @@ body.home #outer #inner.wrapper,
 #outer #main.docs.index .splash .module,
 #outer #main.docs.index .splash .browse.module,
 #outer #main.docs.index .splash .latest.news.module {
-  box-shadow: inset 0 0 0 1px rgba(212, 175, 95, 0.3), inset 18px 14px 36px -28px rgba(255, 150, 55, 0.12),
-    inset -12px -10px 28px -24px rgba(255, 130, 40, 0.06);
-  border-color: #0a0a0a;
-  border-top-color: rgba(255, 170, 70, 0.16);
-  border-left-color: rgba(255, 150, 55, 0.12);
+  box-shadow: inset 18px 14px 36px -28px rgba(255, 150, 55, 0.1);
 }
 
 /* Homepage splash modules: light film fill so chunguang hero reads through (borders unchanged) */
@@ -7213,7 +7210,8 @@ body.home #outer #main.docs.index .splash .latest.news.module,
   #outer #main .listbox,
   #outer #footer .module,
   #outer #footer .module.group {
-    border-width: 2px;
+    border: none;
+    border-bottom: 8px solid #0a0a0a;
     padding: 0.4em 0.45em 0.5em;
     margin-left: 0;
     margin-right: 0;
@@ -7299,8 +7297,8 @@ html body #outer #main > h2 {
  * Vertical 35mm film strip (final override)
  * Ref: assets/components/vertical-film-strip-reference.png
  * One continuous strip: side rails + sprocket rhythm on #inner/#footer.
- * Modules = translucent frames separated by thin horizontal matte only
- * (no nested boxes / no per-module sprocket chrome).
+ * Modules = film cells: translucent fill + ONE thick black horizontal
+ * divider (no nested full boxes / no per-module sprocket chrome).
  * Header floats transparent over hero; buttons/inputs keep fills.
  * AO3-safe: no #outer bg url, no webp, no calc, no pointer-events.
  * =====================================================================
@@ -7386,67 +7384,77 @@ html body #outer #inner:has(#main.home) {
   background-color: rgba(42, 62, 50, 0.16);
 }
 
-/* Frames inside the strip: translucent fill + horizontal gap only */
-html body #outer #main.splash .module,
-html body #outer #main.splash .news,
-html body #outer #main.splash .favorite,
-html body #outer #main.splash .browse,
-html body #outer #main.docs.index .splash .module,
-html body #outer #main.docs.index .splash .browse.module,
-html body #outer #main.docs.index .splash .latest.news.module,
-html body #outer #main.docs.index .splash .favorite.module,
-html body #outer #main.docs.index .splash .news.module,
-html body #outer #main .splash .module,
-html body #outer #main .splash .browse.module,
-html body #outer #main .splash .latest.news.module,
-html body #outer #main .splash .favorite.module,
-html body #outer #main .splash .news.module,
-html body.home #outer #main .browse.module,
-html body.home #outer #main .latest.news.module,
-html body.home #outer #main .favorite.module,
-html body.home #outer #main .news.module,
-html body #outer #main .listbox,
+/*
+ * Film cells (browse / news / favorite / listbox / footer modules):
+ * continuous L/R rails live on #header/#inner/#footer — cells only add
+ * one thick black horizontal divider (no side borders = no double rails).
+ */
+html body #outer #main.splash > .module,
+html body #outer #main.splash > .news,
+html body #outer #main.splash > .favorite,
+html body #outer #main.splash > .browse,
+html body #outer #main.docs.index .splash > .module,
+html body #outer #main.docs.index .splash > .browse.module,
+html body #outer #main.docs.index .splash > .latest.news.module,
+html body #outer #main.docs.index .splash > .favorite.module,
+html body #outer #main.docs.index .splash > .news.module,
+html body #outer #main .splash > .module,
+html body #outer #main .splash > .browse.module,
+html body #outer #main .splash > .latest.news.module,
+html body #outer #main .splash > .favorite.module,
+html body #outer #main .splash > .news.module,
+html body.home #outer #main .splash > .browse.module,
+html body.home #outer #main .splash > .latest.news.module,
+html body.home #outer #main .splash > .favorite.module,
+html body.home #outer #main .splash > .news.module,
+html body #outer #main > .listbox,
+html body #outer #main ul.index > li.listbox,
 html body #outer #main li.letter.listbox,
-html body #outer #footer .module,
-html body #outer #footer .module.group {
+html body #outer #footer > .module,
+html body #outer #footer > .module.group {
   position: relative;
   border: none;
   border-top: none;
   border-left: none;
   border-right: none;
-  border-bottom: 3px solid #0a0a0a;
+  border-bottom: 10px solid #0a0a0a;
   border-radius: 0;
-  padding: 0.7em 0.45em 0.85em;
+  padding: 0.85em 0.55em 1em;
   margin: 0;
-  background-color: rgba(36, 56, 45, 0.18);
+  background-color: rgba(36, 56, 45, 0.22);
   background-image: none;
   box-shadow: none;
   box-sizing: border-box;
   max-width: 100%;
 }
 
-html body #outer #main .listbox,
+html body #outer #main > .listbox,
+html body #outer #main ul.index > li.listbox,
 html body #outer #main li.letter.listbox,
-html body #outer #footer .module,
-html body #outer #footer .module.group {
-  background-color: rgba(36, 56, 45, 0.30);
+html body #outer #footer > .module,
+html body #outer #footer > .module.group {
+  background-color: rgba(36, 56, 45, 0.32);
 }
 
-html body #outer #main.splash .module,
-html body #outer #main.splash .news,
-html body #outer #main.splash .favorite,
-html body #outer #main.splash .browse,
-html body #outer #main.docs.index .splash .module,
-html body #outer #main.docs.index .splash .browse.module,
-html body #outer #main.docs.index .splash .latest.news.module {
-  box-shadow: inset 14px 10px 28px -24px rgba(255, 150, 55, 0.08);
+/* Nested .header.module inside news posts is NOT a film cell */
+html body #outer #main.docs.index .splash .latest.news.module .header.module,
+html body #outer #main .splash .latest.news.module .header.module,
+html body #outer #main.splash .news .header.module,
+html body.home #outer #main .news .header.module,
+html body #outer #main .module .module,
+html body #outer #footer .module .module {
+  border: none;
+  border-bottom: none;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
 }
 
-html body #outer #main.splash .module:last-child,
-html body #outer #main.docs.index .splash .module:last-child,
-html body #outer #main .listbox:last-child,
-html body #outer #footer .module:last-child,
-html body #outer #footer .module.group:last-child {
+/* Last footer cell: strip bottom matte on #footer closes the reel */
+html body #outer #footer > .module:last-child,
+html body #outer #footer > .module.group:last-child {
   border-bottom: none;
 }
 
@@ -7543,5 +7551,124 @@ html body #outer #main.docs.index .splash .module h3.heading {
     border: none;
     border-bottom: 2px solid #0a0a0a;
     padding: 0.55em 0.35em 0.7em;
+  }
+}
+
+/*
+ * =====================================================================
+ * Header-in-strip continuity (final override — keep last)
+ * Extends vertical sprocket rails through #header so nav + #inner +
+ * #footer read as one film strip. Removes the hard black matte that
+ * severed header from body. Header chrome stays transparent; button
+ * and search fills unchanged. AO3-safe (no #outer bg url / webp / calc).
+ * =====================================================================
+ */
+
+html body #outer #header,
+html body #outer header#header.region,
+html body.home #outer #header,
+html body #outer.wrapper #header {
+  position: relative;
+  z-index: 50;
+  max-width: 42em;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 0;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+      180deg,
+      #0a0a0a 0,
+      #0a0a0a 8px,
+      rgba(58, 78, 64, 0.5) 8px,
+      rgba(58, 78, 64, 0.5) 14px,
+      #0a0a0a 14px,
+      #0a0a0a 24px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      #0a0a0a 0,
+      #0a0a0a 8px,
+      rgba(58, 78, 64, 0.5) 8px,
+      rgba(58, 78, 64, 0.5) 14px,
+      #0a0a0a 14px,
+      #0a0a0a 24px
+    );
+  background-size: 12px auto, 12px auto;
+  background-position: left top, right top;
+  background-repeat: repeat-y, repeat-y;
+  border-top: 10px solid #0a0a0a;
+  border-bottom: none;
+  border-left: 12px solid #0a0a0a;
+  border-right: 12px solid #0a0a0a;
+  border-radius: 1px 1px 0 0;
+  padding-top: 0.55em;
+  padding-bottom: 0.45em;
+  padding-left: 0.55em;
+  padding-right: 0.55em;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+/* Kill the hard black bar under nav — rails continue into #inner */
+html body #outer #inner,
+html body #outer #inner.wrapper,
+html body.home #outer #inner,
+html body.home #outer #inner.wrapper,
+html body #outer #inner:has(#main.docs.index),
+html body #outer #inner:has(#main .splash),
+html body #outer #inner:has(#main.splash),
+html body #outer #inner:has(#main.home) {
+  margin-top: 0;
+  border-top: none;
+  border-radius: 0;
+}
+
+/* Footer: no top matte so rails meet #inner; bottom matte closes strip */
+html body #outer #footer,
+html body #outer #footer.region,
+html body #outer footer#footer {
+  border-top: none;
+  border-radius: 0 0 1px 1px;
+}
+
+/* Buttons / search keep fills */
+html body #outer #header .primary,
+html body #outer #header ul.primary.navigation.actions {
+  background-color: rgba(26, 48, 38, 0.48);
+  border: 1px solid rgba(160, 196, 168, 0.28);
+  border-radius: 8px;
+}
+
+html body #outer #header .primary > li > a,
+html body #outer #header ul.primary > li > a {
+  background-color: rgba(36, 56, 45, 0.55);
+  border-color: rgba(160, 196, 168, 0.42);
+}
+
+@media screen and (max-width: 42em) {
+  html body #outer #header,
+  html body #outer header#header.region,
+  html body.home #outer #header,
+  html body #outer.wrapper #header {
+    border-left-width: 8px;
+    border-right-width: 8px;
+    border-top-width: 8px;
+    border-bottom-width: 0;
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+    background-size: 8px auto, 8px auto;
+  }
+
+  html body #outer #inner,
+  html body #outer #inner.wrapper,
+  html body.home #outer #inner {
+    border-top-width: 0;
+  }
+
+  html body #outer #footer,
+  html body #outer #footer.region {
+    border-top-width: 0;
+    border-bottom-width: 8px;
   }
 }
