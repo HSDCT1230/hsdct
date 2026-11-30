@@ -78,7 +78,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 **消毒器额外限制（春光 1.0 已遵守）：**
 
-- `#outer` 的 `background-image` 只能单层 `url()`，不能 `linear-gradient` 与 `url` 逗号叠放
+- 剧照用 **`chunguang-bg.jpg`**（AO3 不认 `.webp`）；挂在 **`html`** 上，不要给 `#outer` 设 `background-image` url
+- `#outer` 的 `background-image` 不能为外链 `url()`；不能 `linear-gradient` 与 `url` 逗号叠放
 - 禁止 `pointer-events`
 - 禁止在 `::before` / `::after`、`#inner`、页脚模块等使用外链纹理 `background-image`（页脚小图标仅本地预览；AO3 上为金绿纯色按钮）
 - 牛皮纸/胶片质感改用 `background-color`、`box-shadow`、`double` 边框模拟

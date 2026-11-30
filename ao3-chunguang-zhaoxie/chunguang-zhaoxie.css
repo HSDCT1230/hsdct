@@ -1,13 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Montserrat:wght@400;500;600&display=swap");
 
 /* 春光乍泄 · AO3 site skin
- * Spring greens + golden accents. Hero: chunguang-bg.webp (春光乍泄 film still).
+ * Spring greens + golden accents. Hero: chunguang-bg.jpg on html (AO3: no webp, no bg url on #outer).
  * Typography: Caveat on #header .heading + splash h3 only; Montserrat everywhere else (AO3 lowercase stacks).
  * Based on 红灯雾海 layout fixes; palette only differs.
  */
 
-html {
+html,
+html.javascript {
   background-color: #1a2e24;
+  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/cursor/ao3-chunguang-skin-ad56/ao3-chunguang-zhaoxie/assets/chunguang-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 52em;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
@@ -30,11 +35,8 @@ body {
 #outer.wrapper,
 body.javascript #outer,
 body.javascript #outer.wrapper {
-  background-color: #1a2e24;
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/76609b57dd202b5de768db39d22e350b605fd897/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: 100% 52em;
+  background-color: transparent;
+  background-image: none;
   box-shadow: inset 0 14em 16em rgba(26, 48, 38, 0.22), inset 0 36em 22em rgba(26, 48, 38, 0.72);
   width: 100%;
   max-width: 100%;
@@ -45,10 +47,8 @@ body.javascript #outer.wrapper {
   box-sizing: border-box;
 }
 
-body.javascript,
-html.javascript,
-.javascript {
-  background-color: #1a2e24;
+body.javascript {
+  background-color: transparent;
   background-image: none;
 }
 
@@ -5391,16 +5391,18 @@ body.home #outer #inner.wrapper {
   max-width: 42em;
 }
 
-/* Keep the film still clearer through the favorites zone on home only */
+/* Home: taller hero crop on html (not #outer — AO3 blocks bg url there) */
+body.home html,
+body.home html.javascript {
+  background-size: 100% 58em;
+}
+
 #outer:has(#main.docs.index),
 #outer:has(#main .splash),
 #outer:has(#main.splash),
 body.home #outer,
 body.home #outer.wrapper {
-  background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/76609b57dd202b5de768db39d22e350b605fd897/ao3-chunguang-zhaoxie/assets/chunguang-bg.webp");
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: 100% 58em;
+  background-image: none;
   box-shadow: inset 0 16em 18em rgba(26, 48, 38, 0.18), inset 0 40em 24em rgba(26, 48, 38, 0.78);
 }
 
