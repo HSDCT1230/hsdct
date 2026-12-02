@@ -9316,3 +9316,337 @@ html body #outer #main .actions a:hover {
     padding-right: 1.25em;
   }
 }
+
+/*
+ * =====================================================================
+ * Header button composition — final beauty pass
+ * Compact centered clusters (no space-between orphans, no About alone).
+ * Row 1: greeting pills as one tight group
+ * Row 2: Fandoms · Browse · About (search forced to next row)
+ * Row 3: search field + Search submit, centered
+ * Uniform pill rhythm; Search uses uppercase to match other actions.
+ * Beats earlier inline-block / float / space-between rules.
+ * AO3-safe: no calc, no pointer-events, no webp, no #outer bg url.
+ * =====================================================================
+ */
+
+html body #outer header#header.region > nav#greeting,
+html body #outer header#header.region > nav#greeting.actions,
+html body #outer #header > nav#greeting,
+html body #outer #header > nav#greeting.actions {
+  float: none;
+  clear: both;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.25em 0 0.35em 0;
+  padding: 0;
+  text-align: center;
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+html body #outer header#header.region > nav#greeting > ul,
+html body #outer header#header.region > nav#greeting.actions > ul,
+html body #outer header#header.region > nav#greeting > ul.user,
+html body #outer header#header.region > nav#greeting.actions > ul.user,
+html body #outer header#header.region > nav#greeting > ul.user.navigation.actions,
+html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions,
+html body #outer #header > nav#greeting > ul,
+html body #outer #header > nav#greeting.actions > ul,
+html body #outer #header > nav#greeting > ul.user,
+html body #outer #header > nav#greeting.actions > ul.user,
+html body #outer #header > nav#greeting > ul.user.navigation.actions,
+html body #outer #header > nav#greeting.actions > ul.user.navigation.actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  float: none;
+  clear: none;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  gap: 0.45em;
+  list-style: none;
+  text-align: center;
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+html body #outer header#header.region > ul.primary,
+html body #outer header#header.region > ul.primary.navigation.actions,
+html body #outer header#header.region > nav > ul.primary.navigation.actions,
+html body #outer #header > ul.primary,
+html body #outer #header > ul.primary.navigation.actions,
+html body #outer #header ul.primary.navigation.actions,
+html body #outer #header .primary {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  float: none;
+  clear: both;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.15em 0 0.25em 0;
+  padding: 0;
+  gap: 0.5em;
+  list-style: none;
+  text-align: center;
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+html body #outer header#header.region > nav#greeting > ul > li,
+html body #outer header#header.region > nav#greeting > ul.user > li,
+html body #outer header#header.region > nav#greeting > ul.user.navigation.actions > li,
+html body #outer #header > nav#greeting > ul > li,
+html body #outer #header > nav#greeting > ul.user > li,
+html body #outer header#header.region > ul.primary > li,
+html body #outer header#header.region > ul.primary.navigation.actions > li,
+html body #outer #header > ul.primary > li,
+html body #outer #header > ul.primary.navigation.actions > li,
+html body #outer #header ul.primary.navigation.actions > li {
+  display: block;
+  float: none;
+  clear: none;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  position: static;
+  white-space: nowrap;
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* Nav pills stay together; search always takes the next full row */
+html body #outer header#header.region > ul.primary.navigation.actions > li.search,
+html body #outer header#header.region > ul.primary > li.search,
+html body #outer #header > ul.primary.navigation.actions > li.search,
+html body #outer #header > ul.primary > li.search,
+html body #outer #header ul.primary.navigation.actions > li.search,
+html body #outer #header li.search {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 100%;
+  order: 9;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.2em 0 0 0;
+  gap: 0.35em;
+  white-space: normal;
+}
+
+html body #outer header#header.region > ul.primary.navigation.actions > li.dropdown,
+html body #outer header#header.region > ul.primary > li.dropdown,
+html body #outer #header > ul.primary.navigation.actions > li.dropdown,
+html body #outer #header ul.primary.navigation.actions > li.dropdown {
+  order: 1;
+}
+
+html body #outer header#header.region > ul.primary.navigation.actions > li.search > form#search,
+html body #outer header#header.region > ul.primary.navigation.actions > li.search > form.search,
+html body #outer #header > ul.primary.navigation.actions > li.search > form#search,
+html body #outer #header > ul.primary.navigation.actions > li.search > form.search,
+html body #outer #header #search,
+html body #outer #header form.search {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  float: none;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 0.35em;
+}
+
+/* Uniform action pill rhythm */
+html body #outer header#header.region > nav#greeting > ul > li > a,
+html body #outer header#header.region > nav#greeting > ul.user > li > a,
+html body #outer header#header.region > nav#greeting > ul.user.navigation.actions > li > a,
+html body #outer #header > nav#greeting > ul > li > a,
+html body #outer #header > nav#greeting > ul.user > li > a,
+html body #outer header#header.region > ul.primary > li > a,
+html body #outer header#header.region > ul.primary.navigation.actions > li > a,
+html body #outer #header > ul.primary > li > a,
+html body #outer #header > ul.primary.navigation.actions > li > a,
+html body #outer #header ul.primary.navigation.actions > li > a {
+  display: inline-block;
+  float: none;
+  margin: 0;
+  padding: 0.32em 0.72em;
+  min-height: 0;
+  line-height: 1.35;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid rgba(160, 196, 168, 0.48);
+  background-color: rgba(36, 56, 45, 0.52);
+  background-image: none;
+  color: #f5f0e0;
+  box-shadow: none;
+}
+
+/* Greeting slightly quieter than primary */
+html body #outer header#header.region > nav#greeting > ul > li > a,
+html body #outer header#header.region > nav#greeting > ul.user > li > a,
+html body #outer header#header.region > nav#greeting > ul.user.navigation.actions > li > a,
+html body #outer #header > nav#greeting > ul > li > a,
+html body #outer #header > nav#greeting > ul.user > li > a {
+  background-color: rgba(36, 56, 45, 0.38);
+  border: 1px solid rgba(160, 196, 168, 0.36);
+  letter-spacing: 0.06em;
+  font-size: 0.74em;
+  padding: 0.28em 0.62em;
+}
+
+html body #outer header#header.region > nav#greeting > ul > li.user > a,
+html body #outer header#header.region > nav#greeting > ul.user > li.user > a,
+html body #outer #header > nav#greeting > ul.user > li.user > a {
+  border-color: rgba(201, 168, 76, 0.42);
+  color: #f5f0e0;
+}
+
+html body #outer header#header.region > ul.primary.navigation.actions > li.search input.text,
+html body #outer header#header.region > ul.primary > li.search input.text,
+html body #outer #header > ul.primary.navigation.actions > li.search input.text,
+html body #outer #header #search input.text,
+html body #outer #header #search input[type="text"],
+html body #outer #header form.search input.text,
+html body #outer #header form.search input[type="text"] {
+  display: inline-block;
+  float: none;
+  width: 11em;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.32em 0.55em;
+  line-height: 1.35;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  font-size: 0.78em;
+  color: #f0f4f7;
+  background-color: #5a4a20;
+  background-image: none;
+  border: 1px solid rgba(201, 168, 76, 0.55);
+  border-radius: 8px;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+html body #outer header#header.region > ul.primary.navigation.actions > li.search input.button,
+html body #outer header#header.region > ul.primary.navigation.actions > li.search input[type="submit"],
+html body #outer #header > ul.primary.navigation.actions > li.search input.button,
+html body #outer #header > ul.primary.navigation.actions > li.search input[type="submit"],
+html body #outer #header #search input.button,
+html body #outer #header #search input[type="submit"],
+html body #outer #header #search .button,
+html body #outer #header form.search input.button,
+html body #outer #header form.search input[type="submit"] {
+  display: inline-block;
+  float: none;
+  margin: 0;
+  padding: 0.32em 0.78em;
+  line-height: 1.35;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: #a68b2e;
+  background-image: none;
+  border: 1px solid #c9a84c;
+  border-radius: 8px;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+@media screen and (max-width: 42em) {
+  html body #outer header#header.region > nav#greeting > ul,
+  html body #outer header#header.region > nav#greeting > ul.user,
+  html body #outer #header > nav#greeting > ul.user,
+  html body #outer header#header.region > ul.primary,
+  html body #outer #header > ul.primary.navigation.actions {
+    gap: 0.28em;
+  }
+
+  html body #outer header#header.region > nav#greeting > ul > li > a,
+  html body #outer header#header.region > nav#greeting > ul.user > li > a,
+  html body #outer #header > nav#greeting > ul.user > li > a {
+    font-size: 0.68em;
+    padding: 0.24em 0.48em;
+    letter-spacing: 0.05em;
+  }
+
+  html body #outer header#header.region > ul.primary > li > a,
+  html body #outer header#header.region > ul.primary.navigation.actions > li > a,
+  html body #outer #header > ul.primary.navigation.actions > li > a {
+    font-size: 0.7em;
+    padding: 0.26em 0.52em;
+    letter-spacing: 0.06em;
+  }
+
+  html body #outer header#header.region > ul.primary.navigation.actions > li.search input.text,
+  html body #outer #header #search input.text,
+  html body #outer #header #search input[type="text"] {
+    width: 9em;
+    padding: 0.26em 0.42em;
+  }
+
+  html body #outer header#header.region > ul.primary.navigation.actions > li.search input.button,
+  html body #outer #header #search input.button,
+  html body #outer #header #search input[type="submit"] {
+    padding: 0.26em 0.55em;
+    font-size: 0.7em;
+  }
+}
+
+
+/* Kill leftover right-align / flex-end greeting from earlier nav pass */
+html body #outer header#header.region > nav#greeting.actions,
+html body #outer header#header.region > nav#greeting,
+html body #outer #header > nav#greeting.actions,
+html body #outer #header > nav#greeting {
+  text-align: center;
+}
+
+html body #outer header#header.region > nav#greeting.actions > ul.user.navigation.actions,
+html body #outer header#header.region > nav#greeting > ul.user.navigation.actions,
+html body #outer header#header.region > nav#greeting.actions > ul.user,
+html body #outer #header > nav#greeting.actions > ul.user.navigation.actions,
+html body #outer #header > nav#greeting > ul.user.navigation.actions {
+  justify-content: center;
+  text-align: center;
+}
