@@ -14,10 +14,16 @@ html.javascript {
   background-color: #1a2e24;
   background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c686ebc276f22b232fdb9117dfebc7a30ee4525e/ao3-chunguang-zhaoxie/assets/chunguang-bg.jpg");
   background-repeat: no-repeat;
-  background-position: center top;
-  /* Full-bleed cover: fill viewport width+height; crop to keep aspect (no stretch squash) */
-  background-size: cover;
-  background-attachment: scroll;
+  /* Portrait still (640x977): bias slightly down so the couple stays in frame */
+  background-position: center 32%;
+  /*
+   * Desktop: height-lock to the VIEWPORT (fixed), keep natural aspect.
+   * `cover` on a wide desktop zooms this portrait ~2–3× until only green
+   * grain remains. `auto 100%` + fixed shows the couple at true proportions;
+   * side gutters use #1a2e24. Mobile: width-locked 100% auto (media query).
+   */
+  background-size: auto 100%;
+  background-attachment: fixed;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
@@ -5436,16 +5442,34 @@ body.home #outer #inner.wrapper {
   max-width: 42em;
 }
 
-/* Home: full-bleed cover on html (not #outer — AO3 blocks bg url there).
- * Prefer :has() when AO3 keeps it; body.home html is invalid ancestry and never matches. */
+/* Home: same viewport-height lock as global html (not #outer — AO3 blocks bg url). */
 html:has(body.home),
 html.javascript:has(body.home),
 html:has(#main.docs.index),
 html.javascript:has(#main.docs.index) {
-  background-size: cover;
-  background-position: center top;
+  background-size: auto 100%;
+  background-position: center 32%;
   background-repeat: no-repeat;
-  background-attachment: scroll;
+  background-attachment: fixed;
+}
+
+/*
+ * Phones: do NOT use cover+scroll on a tall page (zooms into feet at bottom).
+ * 100% auto keeps the 640x977 aspect, fills width, natural height; solid
+ * forest green continues under modules/footer. Top-align so the couple
+ * reads behind the film strip like the schematic.
+ */
+@media screen and (max-width: 42em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-size: 100% auto;
+    background-position: center top;
+    background-attachment: scroll;
+  }
 }
 
 body.home {
@@ -5473,6 +5497,29 @@ body.home #outer.wrapper {
   background-position: center top;
   background-attachment: scroll;
   box-shadow: none;
+}
+
+/* Mobile home: fade earlier so width-locked hero still shows under header/modules */
+@media screen and (max-width: 42em) {
+  #outer:has(#main.docs.index),
+  #outer:has(#main .splash),
+  #outer:has(#main.splash),
+  body.home #outer,
+  body.home #outer.wrapper,
+  #outer,
+  #outer.wrapper,
+  body.javascript #outer,
+  body.javascript #outer.wrapper {
+    background-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 10em,
+      rgba(26, 46, 36, 0.3) 18em,
+      rgba(26, 46, 36, 0.75) 26em,
+      #1a2e24 32em,
+      #1a2e24 100%
+    );
+  }
 }
 
 #outer #main.docs.index,
