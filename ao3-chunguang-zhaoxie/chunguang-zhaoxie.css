@@ -9677,3 +9677,444 @@ html body #outer header#header.region > ul.primary.navigation.actions > li.searc
 html body #outer #header li.search {
   margin-top: 0.25em;
 }
+
+/*
+ * =====================================================================
+ * Footer UI — final override
+ * Live AO3 footer is #footer > h3.landmark + ul.navigation.actions >
+ * li.module (About / Contact / Development). Earlier .actions a rules
+ * painted every nested menu link as a full-width pill and broke the GPL
+ * line. Compact text links, three desktop columns, stacked mobile.
+ * Preview Follow-us chips stay hug-content, not stretched tracks.
+ * AO3-safe: no gap, no calc, no repeating-linear-gradient, no #outer
+ * linear-gradient. Landmark hide uses AO3's own font-size/opacity zero.
+ * =====================================================================
+ */
+
+html body #outer #footer,
+html body #outer #footer.region,
+html body #outer footer#footer,
+html body #outer.wrapper #footer {
+  clear: both;
+  float: none;
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 42em;
+  min-width: 0;
+  font-size: 100%;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 1.05em;
+  padding-bottom: 1.2em;
+  padding-left: 1.75em;
+  padding-right: 1.75em;
+  box-sizing: border-box;
+  overflow: visible;
+  color: #f4f0dc;
+  background-color: rgba(14, 30, 22, 0.9);
+  background-image: none;
+  border-top: none;
+  border-bottom: 10px solid #0a0a0a;
+  border-left: 12px solid #0a0a0a;
+  border-right: 12px solid #0a0a0a;
+  border-radius: 0 0 1px 1px;
+  box-shadow: none;
+}
+
+/* Region landmark "Footer" — AO3 default hides .landmark; keep it in the
+ * tree for assistive tech, but do not show it as a visible title. */
+html body #outer #footer > h3.landmark,
+html body #outer #footer > h3.landmark.heading,
+html body #outer #footer > h3.heading.landmark {
+  font-size: 0;
+  line-height: 0;
+  height: 0;
+  width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: transparent;
+  opacity: 0;
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html body #outer #footer > ul.navigation.actions,
+html body #outer #footer > ul.navigation {
+  display: block;
+  float: none;
+  clear: both;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  text-align: left;
+  background: none;
+  background-color: transparent;
+  border: none;
+}
+
+html body #outer #footer > ul.navigation.actions > li.module,
+html body #outer #footer > ul.navigation.actions > li.module.group,
+html body #outer #footer > ul.navigation > li.module {
+  float: left;
+  clear: none;
+  display: block;
+  width: 30%;
+  max-width: 30%;
+  margin: 0;
+  padding: 0.15em 0.55em 0.2em 0;
+  box-sizing: border-box;
+  overflow: visible;
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 100%;
+}
+
+html body #outer #footer > ul.navigation.actions > li.module:nth-child(2),
+html body #outer #footer > ul.navigation.actions > li.module.group:nth-child(2) {
+  width: 32%;
+  max-width: 32%;
+}
+
+html body #outer #footer > ul.navigation.actions > li.module:nth-child(3),
+html body #outer #footer > ul.navigation.actions > li.module.group:nth-child(3) {
+  width: 38%;
+  max-width: 38%;
+  padding-right: 0;
+}
+
+html body #outer #footer > .module,
+html body #outer #footer > .module.group {
+  float: none;
+  clear: both;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: visible;
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html body #outer #footer .module h4.heading,
+html body #outer #footer .module h3.heading,
+html body #outer #footer .module h3.heading.landmark,
+html body #outer #footer li.module h4.heading {
+  display: block;
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  color: #ddb85a;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  margin: 0 0 0.45em 0;
+  padding: 0;
+  width: auto;
+  max-width: 100%;
+  white-space: normal;
+  opacity: 1;
+  height: auto;
+  overflow: visible;
+}
+
+html body #outer #footer .module p,
+html body #outer #footer .module .userstuff,
+html body #outer #footer .module .userstuff p {
+  color: #f4f0dc;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 0.7em 0;
+  padding: 0;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+
+html body #outer #footer .module ul.menu,
+html body #outer #footer li.module ul.menu,
+html body #outer #footer ul.menu {
+  display: block;
+  float: none;
+  clear: both;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: visible;
+  text-align: left;
+}
+
+html body #outer #footer .module ul.menu > li,
+html body #outer #footer li.module ul.menu > li,
+html body #outer #footer ul.menu > li,
+html body #outer #footer ul.navigation.actions ul.menu > li {
+  display: block;
+  float: none;
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 0.28em 0;
+  padding: 0;
+  overflow: visible;
+  box-sizing: border-box;
+  white-space: normal;
+  line-height: 1.45;
+  color: #f4f0dc;
+  font-size: 0.9em;
+}
+
+/* Nested footer menu links are inside ul.navigation.actions, so they
+ * match .actions a. Reset them to readable inline text links. */
+html body #outer #footer ul.menu a,
+html body #outer #footer ul.menu a:link,
+html body #outer #footer ul.menu a:visited,
+html body #outer #footer ul.menu > li > a,
+html body #outer #footer ul.menu > li > a:link,
+html body #outer #footer ul.menu > li > a:visited,
+html body #outer #footer .module ul.menu a,
+html body #outer #footer .module ul.menu a:link,
+html body #outer #footer .module ul.menu a:visited,
+html body #outer #footer ul.navigation.actions ul.menu a,
+html body #outer #footer ul.navigation.actions ul.menu a:link,
+html body #outer #footer ul.navigation.actions ul.menu a:visited,
+html body #outer #footer ul.navigation.actions ul.menu li a,
+html body #outer #footer .actions ul.menu a,
+html body #outer #footer .actions ul.menu a:link,
+html body #outer #footer .actions ul.menu a:visited {
+  display: inline;
+  float: none;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.08em 0;
+  box-sizing: border-box;
+  overflow: visible;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.45;
+  text-align: left;
+  text-decoration: none;
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  color: #f4f0dc;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  font-size: 1em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+html body #outer #footer ul.menu a:hover,
+html body #outer #footer ul.menu a:focus,
+html body #outer #footer ul.navigation.actions ul.menu a:hover,
+html body #outer #footer ul.navigation.actions ul.menu a:focus,
+html body #outer #footer .actions ul.menu a:hover,
+html body #outer #footer .actions ul.menu a:focus {
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  color: #e8f5a8;
+  border: none;
+  text-decoration: underline;
+}
+
+/* Follow-us preview: compact chips, not full-width empty tracks */
+html body #outer #footer > .module ul.actions,
+html body #outer #footer .module ul.actions {
+  display: block;
+  float: none;
+  clear: both;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: visible;
+  text-align: left;
+}
+
+html body #outer #footer > .module ul.actions > li,
+html body #outer #footer .module ul.actions > li {
+  display: inline-block;
+  float: none;
+  width: auto;
+  max-width: 100%;
+  margin: 0 0.45em 0.45em 0;
+  padding: 0;
+  overflow: visible;
+  box-sizing: border-box;
+  vertical-align: top;
+}
+
+html body #outer #footer > .module ul.actions a,
+html body #outer #footer > .module ul.actions a:link,
+html body #outer #footer > .module ul.actions a:visited,
+html body #outer #footer .module ul.actions a,
+html body #outer #footer .module ul.actions a:link,
+html body #outer #footer .module ul.actions a:visited,
+html body #outer #footer .module a.action,
+html body #outer #footer .module a.button,
+html body #outer #footer a.bluesky,
+html body #outer #footer a.tumblr,
+html body #outer #footer .module a.bluesky,
+html body #outer #footer .module a.tumblr {
+  display: inline-block;
+  float: none;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.38em 0.85em;
+  box-sizing: border-box;
+  overflow: visible;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  background-image: none;
+  background-color: rgba(36, 56, 45, 0.72);
+  color: #f4f0dc;
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  border-radius: 8px;
+  box-shadow: none;
+  font-family: "montserrat", "raleway", "arial", sans-serif;
+  font-size: 0.82em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+html body #outer #footer a.bluesky,
+html body #outer #footer .module a.bluesky {
+  color: #e0c070;
+  border-color: rgba(224, 192, 112, 0.55);
+}
+
+html body #outer #footer a.tumblr,
+html body #outer #footer .module a.tumblr {
+  color: #e8eef3;
+  border-color: rgba(201, 168, 76, 0.42);
+}
+
+html body #outer #footer > .module ul.actions a:hover,
+html body #outer #footer .module ul.actions a:hover,
+html body #outer #footer a.bluesky:hover,
+html body #outer #footer a.tumblr:hover,
+html body #outer #footer .module a.action:hover {
+  background-color: #5a4a20;
+  background-image: none;
+  color: #ffffff;
+  border-color: #e0c070;
+}
+
+@media screen and (max-width: 42em) {
+  html body #outer #footer,
+  html body #outer #footer.region,
+  html body #outer footer#footer,
+  html body #outer.wrapper #footer {
+    border-left-width: 8px;
+    border-right-width: 8px;
+    border-bottom-width: 8px;
+    border-top-width: 0;
+    padding-top: 0.9em;
+    padding-bottom: 1.05em;
+    padding-left: 1.25em;
+    padding-right: 1.25em;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 100%;
+    max-width: 42em;
+  }
+
+  html body #outer #footer > ul.navigation.actions > li.module,
+  html body #outer #footer > ul.navigation.actions > li.module.group,
+  html body #outer #footer > ul.navigation > li.module,
+  html body #outer #footer > ul.navigation.actions > li.module:nth-child(2),
+  html body #outer #footer > ul.navigation.actions > li.module.group:nth-child(2),
+  html body #outer #footer > ul.navigation.actions > li.module:nth-child(3),
+  html body #outer #footer > ul.navigation.actions > li.module.group:nth-child(3) {
+    float: none;
+    clear: both;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 0.85em 0;
+    padding: 0;
+  }
+
+  html body #outer #footer > ul.navigation.actions > li.module:last-child,
+  html body #outer #footer > ul.navigation.actions > li.module.group:last-child {
+    margin-bottom: 0;
+  }
+
+  html body #outer #footer .module h4.heading,
+  html body #outer #footer .module h3.heading,
+  html body #outer #footer .module h3.heading.landmark {
+    font-size: 0.8em;
+    letter-spacing: 0.08em;
+  }
+
+  html body #outer #footer .module ul.menu > li,
+  html body #outer #footer ul.menu > li {
+    margin: 0 0 0.38em 0;
+    font-size: 0.95em;
+  }
+
+  html body #outer #footer ul.menu a,
+  html body #outer #footer ul.navigation.actions ul.menu a {
+    padding: 0.18em 0;
+    line-height: 1.5;
+  }
+
+  html body #outer #footer > .module ul.actions > li,
+  html body #outer #footer .module ul.actions > li {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    margin: 0 0 0.45em 0;
+  }
+
+  html body #outer #footer > .module ul.actions a,
+  html body #outer #footer .module ul.actions a,
+  html body #outer #footer a.bluesky,
+  html body #outer #footer a.tumblr {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    padding: 0.45em 0.9em;
+  }
+}
