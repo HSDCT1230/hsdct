@@ -53,19 +53,10 @@ body {
 #outer.wrapper,
 body.javascript #outer,
 body.javascript #outer.wrapper {
-  /* Transparent so html jpg shows through; full-height gradient-only (no url).
-   * Em stops keep the soft hero fade fixed; #1a2e24 holds for the rest of the page
-   * (do NOT size the gradient to a short band — cover would reappear below it). */
-  background-color: transparent;
-  background-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 16em,
-    rgba(26, 46, 36, 0.35) 26em,
-    rgba(26, 46, 36, 0.78) 36em,
-    #1a2e24 44em,
-    #1a2e24 100%
-  );
+  /* AO3 currently rejects linear-gradient on #outer. Keep hero on html;
+   * a light forest wash keeps text readable without a banned fade. */
+  background-color: rgba(26, 46, 36, 0.28);
+  background-image: none;
   background-repeat: no-repeat;
   background-position: center top;
   background-attachment: scroll;
@@ -4815,7 +4806,7 @@ html body #outer .actions span.defaulted {
 html body #outer #main > h2.heading,
 html body #outer #main > h2 {
   background-color: rgba(30, 50, 40, 0.28);
-  background-image: linear-gradient(to right, rgba(166, 139, 46, 0.55), rgba(30, 50, 40, 0.22));
+  background-image: none;
   border-width: 0;
   border-style: solid;
   border-color: transparent;
@@ -4833,7 +4824,7 @@ html body #outer #main form.filters input[type="submit"],
 html body #outer #main form.filters button,
 html body #outer #main dd.submit input[type="submit"] {
   background-color: #5a4a20;
-  background-image: linear-gradient(to bottom, #a68b2e, #5a4a20);
+  background-image: none;
   color: #ffffff;
   border-width: 0;
   border-style: solid;
@@ -4853,7 +4844,7 @@ html body #outer #main fieldset.work dd.freeform input,
 html body #outer #main .autocomplete li.added,
 html body #outer #main .ui-sortable li {
   background-color: #5a4a20;
-  background-image: linear-gradient(to bottom, #a68b2e, #4a3d18);
+  background-image: none;
   color: #f5f0e0;
   border-top-width: 0;
   border-right-width: 0;
@@ -5215,7 +5206,7 @@ html body #outer #greeting li.dropdown.open > a:visited,
 html body #outer #greeting li.dropdown.open > a:hover,
 html body #outer #greeting li.dropdown.open > a:focus {
   background-color: #5a4a20;
-  background-image: linear-gradient(to bottom, #a68b2e, #5a4a20);
+  background-image: none;
   color: #ffffff;
   border-width: 0;
   border-style: solid;
@@ -5390,7 +5381,7 @@ html body #outer #inner #main form.filters dd.character .ui-sortable li,
 html body #outer #inner #main form.filters dd.relationship .ui-sortable li,
 html body #outer #inner #main form.filters dd.freeform .ui-sortable li {
   background-color: #5a4a20;
-  background-image: linear-gradient(to bottom, #a68b2e, #4a3d18);
+  background-image: none;
   border-width: 0;
   border-style: solid;
   border-color: transparent;
@@ -5483,16 +5474,8 @@ body.home {
 #outer:has(#main.splash),
 body.home #outer,
 body.home #outer.wrapper {
-  background-color: transparent;
-  background-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 14em,
-    rgba(26, 46, 36, 0.28) 24em,
-    rgba(26, 46, 36, 0.72) 34em,
-    #1a2e24 42em,
-    #1a2e24 100%
-  );
+  background-color: rgba(26, 46, 36, 0.22);
+  background-image: none;
   background-repeat: no-repeat;
   background-position: center top;
   background-attachment: scroll;
@@ -5510,15 +5493,7 @@ body.home #outer.wrapper {
   #outer.wrapper,
   body.javascript #outer,
   body.javascript #outer.wrapper {
-    background-image: linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 10em,
-      rgba(26, 46, 36, 0.3) 18em,
-      rgba(26, 46, 36, 0.75) 26em,
-      #1a2e24 32em,
-      #1a2e24 100%
-    );
+    background-image: none;
   }
 }
 
@@ -6009,7 +5984,7 @@ body.home #outer #main .news p.jump a:hover {
 #outer #main.splash .readings.module,
 body.home #outer #main .social.module {
   background-color: rgba(30, 50, 40, 0.42);
-  background-image: linear-gradient(to bottom, #24382d 0%, #1e3228 100%);
+  background-image: none;
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -7054,7 +7029,7 @@ body.javascript #outer.wrapper {
 #outer #header,
 #outer header#header.region {
   background-color: rgba(26, 48, 38, 0.28);
-  background-image: linear-gradient(to bottom, rgba(26, 48, 38, 0.05) 0%, rgba(26, 48, 38, 0.22) 55%, rgba(36, 56, 45, 0.55) 100%);
+  background-image: none;
   border-bottom: 1px solid rgba(160, 196, 168, 0.1);
   border-radius: 0;
   box-shadow: 0 0.5em 1.4em rgba(26, 48, 38, 0.38);
@@ -7354,7 +7329,7 @@ html body #outer #dashboard.own {
 html body #outer #main > h2.heading,
 html body #outer #main > h2 {
   background-color: rgba(30, 50, 40, 0.28);
-  background-image: linear-gradient(to right, rgba(166, 139, 46, 0.55), rgba(30, 50, 40, 0.22));
+  background-image: none;
 }
 
 
@@ -7390,24 +7365,7 @@ html body.home #outer #header {
   margin-right: auto;
   margin-bottom: 0;
   background-color: transparent;
-  background-image: repeating-linear-gradient(
-      180deg,
-      #0a0a0a 0,
-      #0a0a0a 8px,
-      rgba(58, 78, 64, 0.5) 8px,
-      rgba(58, 78, 64, 0.5) 14px,
-      #0a0a0a 14px,
-      #0a0a0a 24px
-    ),
-    repeating-linear-gradient(
-      180deg,
-      #0a0a0a 0,
-      #0a0a0a 8px,
-      rgba(58, 78, 64, 0.5) 8px,
-      rgba(58, 78, 64, 0.5) 14px,
-      #0a0a0a 14px,
-      #0a0a0a 24px
-    );
+  background-image: none;
   background-size: 12px auto, 12px auto;
   background-position: left top, right top;
   background-repeat: repeat-y, repeat-y;
@@ -7475,24 +7433,7 @@ html body #outer #inner:has(#main.home) {
   margin-left: auto;
   margin-right: auto;
   background-color: rgba(42, 62, 50, 0.22);
-  background-image: repeating-linear-gradient(
-      180deg,
-      #0a0a0a 0,
-      #0a0a0a 8px,
-      rgba(58, 78, 64, 0.5) 8px,
-      rgba(58, 78, 64, 0.5) 14px,
-      #0a0a0a 14px,
-      #0a0a0a 24px
-    ),
-    repeating-linear-gradient(
-      180deg,
-      #0a0a0a 0,
-      #0a0a0a 8px,
-      rgba(58, 78, 64, 0.5) 8px,
-      rgba(58, 78, 64, 0.5) 14px,
-      #0a0a0a 14px,
-      #0a0a0a 24px
-    );
+  background-image: none;
   background-size: 12px auto, 12px auto;
   background-position: left top, right top;
   background-repeat: repeat-y, repeat-y;
@@ -7770,24 +7711,7 @@ html body #outer.wrapper #footer {
   overflow: hidden;
   color: #f0f4f7;
   background-color: #141414;
-  background-image: repeating-linear-gradient(
-      90deg,
-      #141414 0,
-      #141414 9px,
-      #d0d0d0 9px,
-      #d0d0d0 17px,
-      #141414 17px,
-      #141414 30px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #141414 0,
-      #141414 9px,
-      #d0d0d0 9px,
-      #d0d0d0 17px,
-      #141414 17px,
-      #141414 30px
-    );
+  background-image: none;
   background-size: auto 11px, auto 11px;
   background-position: left 7px, left bottom;
   background-repeat: repeat-x, repeat-x;
@@ -7965,24 +7889,7 @@ html body #outer #footer .module h3.heading.landmark {
   html body #outer #footer.region,
   html body #outer footer#footer {
     background-color: #141414;
-    background-image: repeating-linear-gradient(
-        90deg,
-        #141414 0,
-        #141414 9px,
-        #d0d0d0 9px,
-        #d0d0d0 17px,
-        #141414 17px,
-        #141414 30px
-      ),
-      repeating-linear-gradient(
-        90deg,
-        #141414 0,
-        #141414 9px,
-        #d0d0d0 9px,
-        #d0d0d0 17px,
-        #141414 17px,
-        #141414 30px
-      );
+    background-image: none;
     background-size: auto 9px, auto 9px;
     background-position: left 6px, left bottom;
     background-repeat: repeat-x, repeat-x;
@@ -8171,24 +8078,7 @@ html body #outer.wrapper #footer {
   overflow-x: hidden;
   color: #f0f4f7;
   background-color: rgba(36, 56, 45, 0.34);
-  background-image: repeating-linear-gradient(
-      180deg,
-      #0a0a0a 0,
-      #0a0a0a 8px,
-      rgba(58, 78, 64, 0.42) 8px,
-      rgba(58, 78, 64, 0.42) 14px,
-      #0a0a0a 14px,
-      #0a0a0a 24px
-    ),
-    repeating-linear-gradient(
-      180deg,
-      #0a0a0a 0,
-      #0a0a0a 8px,
-      rgba(58, 78, 64, 0.42) 8px,
-      rgba(58, 78, 64, 0.42) 14px,
-      #0a0a0a 14px,
-      #0a0a0a 24px
-    );
+  background-image: none;
   background-size: 12px auto, 12px auto;
   background-position: left top, right top;
   background-repeat: repeat-y, repeat-y;
@@ -8373,7 +8263,6 @@ html body #outer header#header.region > nav#greeting > ul.user {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  gap: 0.4em;
   text-align: right;
   white-space: normal;
   overflow: visible;
@@ -8402,7 +8291,6 @@ html body #outer #header ul.primary.navigation.actions {
   box-sizing: border-box;
   margin: 0.3em 0 0.1em 0;
   padding: 0;
-  gap: 0.45em;
   text-align: center;
   white-space: normal;
   overflow: visible;
@@ -8521,7 +8409,6 @@ html body #outer #header li.search {
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 0.3em;
   order: 5;
 }
 
@@ -8533,7 +8420,6 @@ html body #outer #header #search {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 0.3em;
   margin: 0;
   padding: 0;
   float: none;
@@ -8583,14 +8469,12 @@ html body #outer #header #search .button {
   html body #outer header#header.region > nav#greeting > ul.user.navigation.actions,
   html body #outer #header > nav#greeting > ul.user.navigation.actions {
     justify-content: center;
-    gap: 0.3em;
   }
 
   html body #outer header#header.region > ul.primary.navigation.actions,
   html body #outer #header > ul.primary.navigation.actions,
   html body #outer #header ul.primary.navigation.actions {
     justify-content: center;
-    gap: 0.3em;
   }
 
   /* Search on its own centered row; Fandoms · Browse · About stay together above */
@@ -8686,7 +8570,7 @@ html body #outer #main.works-show > h2 {
   font-family: "montserrat", "raleway", "arial", sans-serif;
   color: #f5f0e0;
   background-color: rgba(30, 50, 40, 0.32);
-  background-image: linear-gradient(to right, rgba(166, 139, 46, 0.5), rgba(30, 50, 40, 0.18));
+  background-image: none;
   border: none;
   border-radius: 8px;
   box-shadow: none;
@@ -8927,7 +8811,7 @@ html body #outer #main.works-search input[type="submit"],
 html body #outer #main.works-search button,
 html body #outer #main form#work-search input[type="submit"] {
   background-color: #5a4a20;
-  background-image: linear-gradient(to bottom, #a68b2e, #5a4a20);
+  background-image: none;
   color: #ffffff;
   border: 1px solid #e0c070;
   border-radius: 8px;
@@ -9040,7 +8924,7 @@ html body #outer #main form.filters button,
 html body #outer #main form.filters dd.submit input,
 html body #outer #main .filters input[type="submit"] {
   background-color: #5a4a20;
-  background-image: linear-gradient(to bottom, #a68b2e, #5a4a20);
+  background-image: none;
   color: #ffffff;
   border: 1px solid #e0c070;
   border-radius: 8px;
@@ -9337,7 +9221,7 @@ html body #outer #main input[type="submit"]:hover,
 html body #outer #main button:hover,
 html body #outer #main .actions a:hover {
   background-color: #5a4a20;
-  background-image: linear-gradient(to bottom, #a68b2e, #5a4a20);
+  background-image: none;
   color: #ffffff;
   border-color: #e0c070;
 }
@@ -9420,7 +9304,6 @@ html body #outer #header > nav#greeting.actions > ul.user.navigation.actions {
   max-width: 100%;
   margin: 0 auto;
   padding: 0;
-  gap: 0.45em;
   list-style: none;
   text-align: center;
   background: none;
@@ -9448,7 +9331,6 @@ html body #outer #header .primary {
   max-width: 100%;
   margin: 0.15em 0 0.25em 0;
   padding: 0;
-  gap: 0.5em;
   list-style: none;
   text-align: center;
   background: none;
@@ -9503,7 +9385,6 @@ html body #outer #header li.search {
   width: 100%;
   max-width: 100%;
   margin: 0.2em 0 0 0;
-  gap: 0.35em;
   white-space: normal;
 }
 
@@ -9529,7 +9410,6 @@ html body #outer #header form.search {
   max-width: 100%;
   margin: 0;
   padding: 0;
-  gap: 0.35em;
 }
 
 /* Uniform action pill rhythm */
@@ -9646,7 +9526,6 @@ html body #outer #header form.search input[type="submit"] {
   html body #outer #header > nav#greeting > ul.user,
   html body #outer header#header.region > ul.primary,
   html body #outer #header > ul.primary.navigation.actions {
-    gap: 0.28em;
   }
 
   html body #outer header#header.region > nav#greeting > ul > li > a,
@@ -9696,4 +9575,32 @@ html body #outer #header > nav#greeting.actions > ul.user.navigation.actions,
 html body #outer #header > nav#greeting > ul.user.navigation.actions {
   justify-content: center;
   text-align: center;
+}
+
+
+/*
+ * AO3 sanitizer: `gap` is not allowed. Recreate header rhythm with margins.
+ */
+html body #outer header#header.region > nav#greeting > ul > li,
+html body #outer header#header.region > nav#greeting > ul.user > li,
+html body #outer #header > nav#greeting > ul > li,
+html body #outer #header > nav#greeting > ul.user > li,
+html body #outer header#header.region > ul.primary > li,
+html body #outer header#header.region > ul.primary.navigation.actions > li,
+html body #outer #header > ul.primary > li,
+html body #outer #header > ul.primary.navigation.actions > li {
+  margin: 0.15em 0.22em;
+}
+
+html body #outer header#header.region > ul.primary.navigation.actions > li.search input.text,
+html body #outer header#header.region > ul.primary > li.search input.text,
+html body #outer #header #search input.text,
+html body #outer #header #search input[type="text"],
+html body #outer #header form.search input.text {
+  margin-right: 0.35em;
+}
+
+html body #outer header#header.region > ul.primary.navigation.actions > li.search,
+html body #outer #header li.search {
+  margin-top: 0.25em;
 }
