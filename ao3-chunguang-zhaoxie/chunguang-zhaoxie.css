@@ -14,8 +14,9 @@ html.javascript {
   background-color: #1a2e24;
   background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c686ebc276f22b232fdb9117dfebc7a30ee4525e/ao3-chunguang-zhaoxie/assets/chunguang-bg.jpg");
   background-repeat: no-repeat;
-  /* Portrait still (640x977): shift down so the couple sits in the first screen */
-  background-position: center 32%;
+  /* Portrait still (640x977): fixed upward crop keeps the couple in the first screen.
+   * Percentage positions slide when the page grows, which pulls the fade off the photo edge. */
+  background-position: center -26em;
   /*
    * Width-fill keeps natural aspect and makes the still as long as the page is wide.
    * Sides stay filled. Do not height-lock (auto 100% left empty gutters) and do not
@@ -5467,7 +5468,7 @@ html.javascript:has(body.home),
 html:has(#main.docs.index),
 html.javascript:has(#main.docs.index) {
   background-size: 100% auto;
-  background-position: center 32%;
+  background-position: center -26em;
   background-repeat: no-repeat;
   background-attachment: scroll;
 }
@@ -10116,5 +10117,3483 @@ html body #outer #footer .module a.action:hover {
     width: auto;
     max-width: 100%;
     padding: 0.45em 0.9em;
+  }
+}
+
+/*
+ * Hero bottom fade. The still ends in a near-black film edge, so the dissolve
+ * finishes before that edge and the rooftop eases into forest green.
+ * AO3 rejects vw/vh and gradients on #outer. A fixed upward crop keeps the
+ * first screen steady when the page length changes; each width bucket follows
+ * the still at the narrow end of that bucket so the black edge stays covered.
+ */
+html,
+html.javascript,
+html:has(body.home),
+html.javascript:has(body.home),
+html:has(#main.docs.index),
+html.javascript:has(#main.docs.index) {
+  background-position: center -26em;
+}
+
+@media screen and (min-width: 42.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -16em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 47.46em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 28.93em,
+      rgba(26, 46, 36, 0.01) 30.74em,
+      rgba(26, 46, 36, 0.09) 32.54em,
+      rgba(26, 46, 36, 0.25) 34.34em,
+      rgba(26, 46, 36, 0.46) 36.14em,
+      rgba(26, 46, 36, 0.65) 37.65em,
+      rgba(26, 46, 36, 0.81) 39.15em,
+      rgba(26, 46, 36, 0.91) 40.35em,
+      rgba(26, 46, 36, 0.97) 41.55em,
+      rgba(26, 46, 36, 0.99) 42.45em,
+      rgba(26, 46, 36, 1.0) 43.2em,
+      rgba(26, 46, 36, 1.0) 43.65em,
+      #1a2e24 43.96em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 43.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -16em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 48.81em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 29.95em,
+      rgba(26, 46, 36, 0.01) 31.79em,
+      rgba(26, 46, 36, 0.09) 33.64em,
+      rgba(26, 46, 36, 0.25) 35.48em,
+      rgba(26, 46, 36, 0.46) 37.32em,
+      rgba(26, 46, 36, 0.65) 38.86em,
+      rgba(26, 46, 36, 0.81) 40.39em,
+      rgba(26, 46, 36, 0.91) 41.62em,
+      rgba(26, 46, 36, 0.97) 42.85em,
+      rgba(26, 46, 36, 0.99) 43.77em,
+      rgba(26, 46, 36, 1.0) 44.54em,
+      rgba(26, 46, 36, 1.0) 45.0em,
+      #1a2e24 45.31em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 44.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -16em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 51.02em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 31.61em,
+      rgba(26, 46, 36, 0.01) 33.52em,
+      rgba(26, 46, 36, 0.09) 35.43em,
+      rgba(26, 46, 36, 0.25) 37.33em,
+      rgba(26, 46, 36, 0.46) 39.24em,
+      rgba(26, 46, 36, 0.65) 40.84em,
+      rgba(26, 46, 36, 0.81) 42.43em,
+      rgba(26, 46, 36, 0.91) 43.7em,
+      rgba(26, 46, 36, 0.97) 44.97em,
+      rgba(26, 46, 36, 0.99) 45.93em,
+      rgba(26, 46, 36, 1.0) 46.72em,
+      rgba(26, 46, 36, 1.0) 47.2em,
+      #1a2e24 47.52em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 45.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -16em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 52.37em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 32.62em,
+      rgba(26, 46, 36, 0.01) 34.57em,
+      rgba(26, 46, 36, 0.09) 36.52em,
+      rgba(26, 46, 36, 0.25) 38.47em,
+      rgba(26, 46, 36, 0.46) 40.42em,
+      rgba(26, 46, 36, 0.65) 42.05em,
+      rgba(26, 46, 36, 0.81) 43.67em,
+      rgba(26, 46, 36, 0.91) 44.97em,
+      rgba(26, 46, 36, 0.97) 46.27em,
+      rgba(26, 46, 36, 0.99) 47.25em,
+      rgba(26, 46, 36, 1.0) 48.06em,
+      rgba(26, 46, 36, 1.0) 48.55em,
+      #1a2e24 48.87em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 47.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -16em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 54.58em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 34.28em,
+      rgba(26, 46, 36, 0.01) 36.29em,
+      rgba(26, 46, 36, 0.09) 38.31em,
+      rgba(26, 46, 36, 0.25) 40.33em,
+      rgba(26, 46, 36, 0.46) 42.34em,
+      rgba(26, 46, 36, 0.65) 44.03em,
+      rgba(26, 46, 36, 0.81) 45.71em,
+      rgba(26, 46, 36, 0.91) 47.05em,
+      rgba(26, 46, 36, 0.97) 48.4em,
+      rgba(26, 46, 36, 0.99) 49.4em,
+      rgba(26, 46, 36, 1.0) 50.24em,
+      rgba(26, 46, 36, 1.0) 50.75em,
+      #1a2e24 51.08em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 48.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -16em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 55.94em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 35.29em,
+      rgba(26, 46, 36, 0.01) 37.35em,
+      rgba(26, 46, 36, 0.09) 39.41em,
+      rgba(26, 46, 36, 0.25) 41.47em,
+      rgba(26, 46, 36, 0.46) 43.52em,
+      rgba(26, 46, 36, 0.65) 45.24em,
+      rgba(26, 46, 36, 0.81) 46.95em,
+      rgba(26, 46, 36, 0.91) 48.32em,
+      rgba(26, 46, 36, 0.97) 49.7em,
+      rgba(26, 46, 36, 0.99) 50.72em,
+      rgba(26, 46, 36, 1.0) 51.58em,
+      rgba(26, 46, 36, 1.0) 52.1em,
+      #1a2e24 52.44em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 49.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -16em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 58.15em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 36.95em,
+      rgba(26, 46, 36, 0.01) 39.07em,
+      rgba(26, 46, 36, 0.09) 41.2em,
+      rgba(26, 46, 36, 0.25) 43.32em,
+      rgba(26, 46, 36, 0.46) 45.44em,
+      rgba(26, 46, 36, 0.65) 47.21em,
+      rgba(26, 46, 36, 0.81) 48.98em,
+      rgba(26, 46, 36, 0.91) 50.4em,
+      rgba(26, 46, 36, 0.97) 51.82em,
+      rgba(26, 46, 36, 0.99) 52.88em,
+      rgba(26, 46, 36, 1.0) 53.76em,
+      rgba(26, 46, 36, 1.0) 54.29em,
+      #1a2e24 54.65em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 50.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -20em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 55.5em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 33.96em,
+      rgba(26, 46, 36, 0.01) 36.13em,
+      rgba(26, 46, 36, 0.09) 38.29em,
+      rgba(26, 46, 36, 0.25) 40.46em,
+      rgba(26, 46, 36, 0.46) 42.62em,
+      rgba(26, 46, 36, 0.65) 44.43em,
+      rgba(26, 46, 36, 0.81) 46.23em,
+      rgba(26, 46, 36, 0.91) 47.67em,
+      rgba(26, 46, 36, 0.97) 49.12em,
+      rgba(26, 46, 36, 0.99) 50.2em,
+      rgba(26, 46, 36, 1.0) 51.1em,
+      rgba(26, 46, 36, 1.0) 51.64em,
+      #1a2e24 52.0em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 52.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -20em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 57.71em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 35.62em,
+      rgba(26, 46, 36, 0.01) 37.85em,
+      rgba(26, 46, 36, 0.09) 40.08em,
+      rgba(26, 46, 36, 0.25) 42.31em,
+      rgba(26, 46, 36, 0.46) 44.54em,
+      rgba(26, 46, 36, 0.65) 46.4em,
+      rgba(26, 46, 36, 0.81) 48.26em,
+      rgba(26, 46, 36, 0.91) 49.75em,
+      rgba(26, 46, 36, 0.97) 51.24em,
+      rgba(26, 46, 36, 0.99) 52.35em,
+      rgba(26, 46, 36, 1.0) 53.28em,
+      rgba(26, 46, 36, 1.0) 53.84em,
+      #1a2e24 54.21em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 53.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -20em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 59.07em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 36.64em,
+      rgba(26, 46, 36, 0.01) 38.91em,
+      rgba(26, 46, 36, 0.09) 41.18em,
+      rgba(26, 46, 36, 0.25) 43.45em,
+      rgba(26, 46, 36, 0.46) 45.72em,
+      rgba(26, 46, 36, 0.65) 47.62em,
+      rgba(26, 46, 36, 0.81) 49.51em,
+      rgba(26, 46, 36, 0.91) 51.02em,
+      rgba(26, 46, 36, 0.97) 52.54em,
+      rgba(26, 46, 36, 0.99) 53.67em,
+      rgba(26, 46, 36, 1.0) 54.62em,
+      rgba(26, 46, 36, 1.0) 55.19em,
+      #1a2e24 55.57em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 54.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -20em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 61.28em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 38.29em,
+      rgba(26, 46, 36, 0.01) 40.63em,
+      rgba(26, 46, 36, 0.09) 42.97em,
+      rgba(26, 46, 36, 0.25) 45.31em,
+      rgba(26, 46, 36, 0.46) 47.65em,
+      rgba(26, 46, 36, 0.65) 49.59em,
+      rgba(26, 46, 36, 0.81) 51.54em,
+      rgba(26, 46, 36, 0.91) 53.1em,
+      rgba(26, 46, 36, 0.97) 54.66em,
+      rgba(26, 46, 36, 0.99) 55.83em,
+      rgba(26, 46, 36, 1.0) 56.8em,
+      rgba(26, 46, 36, 1.0) 57.39em,
+      #1a2e24 57.78em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 55.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -20em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 62.63em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 39.31em,
+      rgba(26, 46, 36, 0.01) 41.69em,
+      rgba(26, 46, 36, 0.09) 44.07em,
+      rgba(26, 46, 36, 0.25) 46.44em,
+      rgba(26, 46, 36, 0.46) 48.82em,
+      rgba(26, 46, 36, 0.65) 50.81em,
+      rgba(26, 46, 36, 0.81) 52.79em,
+      rgba(26, 46, 36, 0.91) 54.37em,
+      rgba(26, 46, 36, 0.97) 55.96em,
+      rgba(26, 46, 36, 0.99) 57.15em,
+      rgba(26, 46, 36, 1.0) 58.14em,
+      rgba(26, 46, 36, 1.0) 58.74em,
+      #1a2e24 59.13em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 57.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -20em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 64.84em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 40.96em,
+      rgba(26, 46, 36, 0.01) 43.41em,
+      rgba(26, 46, 36, 0.09) 45.85em,
+      rgba(26, 46, 36, 0.25) 48.3em,
+      rgba(26, 46, 36, 0.46) 50.75em,
+      rgba(26, 46, 36, 0.65) 52.78em,
+      rgba(26, 46, 36, 0.81) 54.82em,
+      rgba(26, 46, 36, 0.91) 56.45em,
+      rgba(26, 46, 36, 0.97) 58.08em,
+      rgba(26, 46, 36, 0.99) 59.3em,
+      rgba(26, 46, 36, 1.0) 60.32em,
+      rgba(26, 46, 36, 1.0) 60.93em,
+      #1a2e24 61.34em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 58.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -20em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 66.2em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 41.98em,
+      rgba(26, 46, 36, 0.01) 44.46em,
+      rgba(26, 46, 36, 0.09) 46.95em,
+      rgba(26, 46, 36, 0.25) 49.44em,
+      rgba(26, 46, 36, 0.46) 51.92em,
+      rgba(26, 46, 36, 0.65) 54.0em,
+      rgba(26, 46, 36, 0.81) 56.07em,
+      rgba(26, 46, 36, 0.91) 57.72em,
+      rgba(26, 46, 36, 0.97) 59.38em,
+      rgba(26, 46, 36, 0.99) 60.63em,
+      rgba(26, 46, 36, 1.0) 61.66em,
+      rgba(26, 46, 36, 1.0) 62.28em,
+      #1a2e24 62.7em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 59.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -20em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 68.41em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 43.63em,
+      rgba(26, 46, 36, 0.01) 46.19em,
+      rgba(26, 46, 36, 0.09) 48.74em,
+      rgba(26, 46, 36, 0.25) 51.29em,
+      rgba(26, 46, 36, 0.46) 53.85em,
+      rgba(26, 46, 36, 0.65) 55.97em,
+      rgba(26, 46, 36, 0.81) 58.1em,
+      rgba(26, 46, 36, 0.91) 59.8em,
+      rgba(26, 46, 36, 0.97) 61.5em,
+      rgba(26, 46, 36, 0.99) 62.78em,
+      rgba(26, 46, 36, 1.0) 63.84em,
+      rgba(26, 46, 36, 1.0) 64.48em,
+      #1a2e24 64.91em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 60.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -23em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 66.76em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 41.65em,
+      rgba(26, 46, 36, 0.01) 44.24em,
+      rgba(26, 46, 36, 0.09) 46.84em,
+      rgba(26, 46, 36, 0.25) 49.43em,
+      rgba(26, 46, 36, 0.46) 52.02em,
+      rgba(26, 46, 36, 0.65) 54.18em,
+      rgba(26, 46, 36, 0.81) 56.35em,
+      rgba(26, 46, 36, 0.91) 58.07em,
+      rgba(26, 46, 36, 0.97) 59.8em,
+      rgba(26, 46, 36, 0.99) 61.1em,
+      rgba(26, 46, 36, 1.0) 62.18em,
+      rgba(26, 46, 36, 1.0) 62.83em,
+      #1a2e24 63.26em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 62.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -23em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 68.97em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 43.31em,
+      rgba(26, 46, 36, 0.01) 45.97em,
+      rgba(26, 46, 36, 0.09) 48.63em,
+      rgba(26, 46, 36, 0.25) 51.29em,
+      rgba(26, 46, 36, 0.46) 53.95em,
+      rgba(26, 46, 36, 0.65) 56.16em,
+      rgba(26, 46, 36, 0.81) 58.38em,
+      rgba(26, 46, 36, 0.91) 60.15em,
+      rgba(26, 46, 36, 0.97) 61.93em,
+      rgba(26, 46, 36, 0.99) 63.25em,
+      rgba(26, 46, 36, 1.0) 64.36em,
+      rgba(26, 46, 36, 1.0) 65.03em,
+      #1a2e24 65.47em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 63.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -23em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 70.33em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 44.32em,
+      rgba(26, 46, 36, 0.01) 47.02em,
+      rgba(26, 46, 36, 0.09) 49.72em,
+      rgba(26, 46, 36, 0.25) 52.42em,
+      rgba(26, 46, 36, 0.46) 55.12em,
+      rgba(26, 46, 36, 0.65) 57.37em,
+      rgba(26, 46, 36, 0.81) 59.62em,
+      rgba(26, 46, 36, 0.91) 61.42em,
+      rgba(26, 46, 36, 0.97) 63.23em,
+      rgba(26, 46, 36, 0.99) 64.58em,
+      rgba(26, 46, 36, 1.0) 65.7em,
+      rgba(26, 46, 36, 1.0) 66.38em,
+      #1a2e24 66.83em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 64.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -23em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 72.54em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 45.98em,
+      rgba(26, 46, 36, 0.01) 48.74em,
+      rgba(26, 46, 36, 0.09) 51.51em,
+      rgba(26, 46, 36, 0.25) 54.28em,
+      rgba(26, 46, 36, 0.46) 57.05em,
+      rgba(26, 46, 36, 0.65) 59.35em,
+      rgba(26, 46, 36, 0.81) 61.66em,
+      rgba(26, 46, 36, 0.91) 63.5em,
+      rgba(26, 46, 36, 0.97) 65.35em,
+      rgba(26, 46, 36, 0.99) 66.73em,
+      rgba(26, 46, 36, 1.0) 67.88em,
+      rgba(26, 46, 36, 1.0) 68.57em,
+      #1a2e24 69.04em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 65.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -23em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 73.89em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 46.99em,
+      rgba(26, 46, 36, 0.01) 49.8em,
+      rgba(26, 46, 36, 0.09) 52.61em,
+      rgba(26, 46, 36, 0.25) 55.42em,
+      rgba(26, 46, 36, 0.46) 58.22em,
+      rgba(26, 46, 36, 0.65) 60.56em,
+      rgba(26, 46, 36, 0.81) 62.9em,
+      rgba(26, 46, 36, 0.91) 64.78em,
+      rgba(26, 46, 36, 0.97) 66.65em,
+      rgba(26, 46, 36, 0.99) 68.05em,
+      rgba(26, 46, 36, 1.0) 69.22em,
+      rgba(26, 46, 36, 1.0) 69.92em,
+      #1a2e24 70.39em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 67.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -23em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 76.1em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 48.65em,
+      rgba(26, 46, 36, 0.01) 51.52em,
+      rgba(26, 46, 36, 0.09) 54.4em,
+      rgba(26, 46, 36, 0.25) 57.27em,
+      rgba(26, 46, 36, 0.46) 60.15em,
+      rgba(26, 46, 36, 0.65) 62.54em,
+      rgba(26, 46, 36, 0.81) 64.94em,
+      rgba(26, 46, 36, 0.91) 66.85em,
+      rgba(26, 46, 36, 0.97) 68.77em,
+      rgba(26, 46, 36, 0.99) 70.21em,
+      rgba(26, 46, 36, 1.0) 71.4em,
+      rgba(26, 46, 36, 1.0) 72.12em,
+      #1a2e24 72.6em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 68.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -23em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 77.46em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 49.66em,
+      rgba(26, 46, 36, 0.01) 52.58em,
+      rgba(26, 46, 36, 0.09) 55.49em,
+      rgba(26, 46, 36, 0.25) 58.41em,
+      rgba(26, 46, 36, 0.46) 61.32em,
+      rgba(26, 46, 36, 0.65) 63.75em,
+      rgba(26, 46, 36, 0.81) 66.18em,
+      rgba(26, 46, 36, 0.91) 68.13em,
+      rgba(26, 46, 36, 0.97) 70.07em,
+      rgba(26, 46, 36, 0.99) 71.53em,
+      rgba(26, 46, 36, 1.0) 72.74em,
+      rgba(26, 46, 36, 1.0) 73.47em,
+      #1a2e24 73.96em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 69.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -23em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 79.67em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 51.32em,
+      rgba(26, 46, 36, 0.01) 54.3em,
+      rgba(26, 46, 36, 0.09) 57.28em,
+      rgba(26, 46, 36, 0.25) 60.26em,
+      rgba(26, 46, 36, 0.46) 63.25em,
+      rgba(26, 46, 36, 0.65) 65.73em,
+      rgba(26, 46, 36, 0.81) 68.21em,
+      rgba(26, 46, 36, 0.91) 70.2em,
+      rgba(26, 46, 36, 0.97) 72.19em,
+      rgba(26, 46, 36, 0.99) 73.68em,
+      rgba(26, 46, 36, 1.0) 74.92em,
+      rgba(26, 46, 36, 1.0) 75.67em,
+      #1a2e24 76.17em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 70.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -24em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 80.02em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 51.34em,
+      rgba(26, 46, 36, 0.01) 54.36em,
+      rgba(26, 46, 36, 0.09) 57.38em,
+      rgba(26, 46, 36, 0.25) 60.4em,
+      rgba(26, 46, 36, 0.46) 63.42em,
+      rgba(26, 46, 36, 0.65) 65.94em,
+      rgba(26, 46, 36, 0.81) 68.46em,
+      rgba(26, 46, 36, 0.91) 70.48em,
+      rgba(26, 46, 36, 0.97) 72.49em,
+      rgba(26, 46, 36, 0.99) 74.0em,
+      rgba(26, 46, 36, 1.0) 75.26em,
+      rgba(26, 46, 36, 1.0) 76.02em,
+      #1a2e24 76.52em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 72.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -24em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 82.23em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 52.99em,
+      rgba(26, 46, 36, 0.01) 56.08em,
+      rgba(26, 46, 36, 0.09) 59.17em,
+      rgba(26, 46, 36, 0.25) 62.26em,
+      rgba(26, 46, 36, 0.46) 65.35em,
+      rgba(26, 46, 36, 0.65) 67.92em,
+      rgba(26, 46, 36, 0.81) 70.49em,
+      rgba(26, 46, 36, 0.91) 72.55em,
+      rgba(26, 46, 36, 0.97) 74.61em,
+      rgba(26, 46, 36, 0.99) 76.16em,
+      rgba(26, 46, 36, 1.0) 77.44em,
+      rgba(26, 46, 36, 1.0) 78.21em,
+      #1a2e24 78.73em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 73.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -24em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 83.58em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 54.01em,
+      rgba(26, 46, 36, 0.01) 57.14em,
+      rgba(26, 46, 36, 0.09) 60.27em,
+      rgba(26, 46, 36, 0.25) 63.39em,
+      rgba(26, 46, 36, 0.46) 66.52em,
+      rgba(26, 46, 36, 0.65) 69.13em,
+      rgba(26, 46, 36, 0.81) 71.74em,
+      rgba(26, 46, 36, 0.91) 73.83em,
+      rgba(26, 46, 36, 0.97) 75.91em,
+      rgba(26, 46, 36, 0.99) 77.48em,
+      rgba(26, 46, 36, 1.0) 78.78em,
+      rgba(26, 46, 36, 1.0) 79.56em,
+      #1a2e24 80.08em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 74.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -24em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 85.79em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 55.66em,
+      rgba(26, 46, 36, 0.01) 58.86em,
+      rgba(26, 46, 36, 0.09) 62.05em,
+      rgba(26, 46, 36, 0.25) 65.25em,
+      rgba(26, 46, 36, 0.46) 68.45em,
+      rgba(26, 46, 36, 0.65) 71.11em,
+      rgba(26, 46, 36, 0.81) 73.77em,
+      rgba(26, 46, 36, 0.91) 75.9em,
+      rgba(26, 46, 36, 0.97) 78.03em,
+      rgba(26, 46, 36, 0.99) 79.63em,
+      rgba(26, 46, 36, 1.0) 80.96em,
+      rgba(26, 46, 36, 1.0) 81.76em,
+      #1a2e24 82.29em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 75.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -24em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 87.15em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 56.68em,
+      rgba(26, 46, 36, 0.01) 59.92em,
+      rgba(26, 46, 36, 0.09) 63.15em,
+      rgba(26, 46, 36, 0.25) 66.39em,
+      rgba(26, 46, 36, 0.46) 69.62em,
+      rgba(26, 46, 36, 0.65) 72.32em,
+      rgba(26, 46, 36, 0.81) 75.02em,
+      rgba(26, 46, 36, 0.91) 77.18em,
+      rgba(26, 46, 36, 0.97) 79.33em,
+      rgba(26, 46, 36, 0.99) 80.95em,
+      rgba(26, 46, 36, 1.0) 82.3em,
+      rgba(26, 46, 36, 1.0) 83.11em,
+      #1a2e24 83.65em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 77.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -24em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 89.36em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 58.34em,
+      rgba(26, 46, 36, 0.01) 61.64em,
+      rgba(26, 46, 36, 0.09) 64.94em,
+      rgba(26, 46, 36, 0.25) 68.24em,
+      rgba(26, 46, 36, 0.46) 71.55em,
+      rgba(26, 46, 36, 0.65) 74.3em,
+      rgba(26, 46, 36, 0.81) 77.05em,
+      rgba(26, 46, 36, 0.91) 79.25em,
+      rgba(26, 46, 36, 0.97) 81.45em,
+      rgba(26, 46, 36, 0.99) 83.11em,
+      rgba(26, 46, 36, 1.0) 84.48em,
+      rgba(26, 46, 36, 1.0) 85.31em,
+      #1a2e24 85.86em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 78.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -24em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 90.71em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 59.35em,
+      rgba(26, 46, 36, 0.01) 62.69em,
+      rgba(26, 46, 36, 0.09) 66.04em,
+      rgba(26, 46, 36, 0.25) 69.38em,
+      rgba(26, 46, 36, 0.46) 72.72em,
+      rgba(26, 46, 36, 0.65) 75.51em,
+      rgba(26, 46, 36, 0.81) 78.3em,
+      rgba(26, 46, 36, 0.91) 80.53em,
+      rgba(26, 46, 36, 0.97) 82.76em,
+      rgba(26, 46, 36, 0.99) 84.43em,
+      rgba(26, 46, 36, 1.0) 85.82em,
+      rgba(26, 46, 36, 1.0) 86.66em,
+      #1a2e24 87.21em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 79.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -24em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 92.92em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 61.01em,
+      rgba(26, 46, 36, 0.01) 64.42em,
+      rgba(26, 46, 36, 0.09) 67.83em,
+      rgba(26, 46, 36, 0.25) 71.24em,
+      rgba(26, 46, 36, 0.46) 74.65em,
+      rgba(26, 46, 36, 0.65) 77.49em,
+      rgba(26, 46, 36, 0.81) 80.33em,
+      rgba(26, 46, 36, 0.91) 82.6em,
+      rgba(26, 46, 36, 0.97) 84.88em,
+      rgba(26, 46, 36, 0.99) 86.58em,
+      rgba(26, 46, 36, 1.0) 88.0em,
+      rgba(26, 46, 36, 1.0) 88.85em,
+      #1a2e24 89.42em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 80.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -25em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 93.28em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 61.02em,
+      rgba(26, 46, 36, 0.01) 64.47em,
+      rgba(26, 46, 36, 0.09) 67.92em,
+      rgba(26, 46, 36, 0.25) 71.37em,
+      rgba(26, 46, 36, 0.46) 74.82em,
+      rgba(26, 46, 36, 0.65) 77.7em,
+      rgba(26, 46, 36, 0.81) 80.58em,
+      rgba(26, 46, 36, 0.91) 82.88em,
+      rgba(26, 46, 36, 0.97) 85.18em,
+      rgba(26, 46, 36, 0.99) 86.9em,
+      rgba(26, 46, 36, 1.0) 88.34em,
+      rgba(26, 46, 36, 1.0) 89.2em,
+      #1a2e24 89.78em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 82.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -25em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 95.49em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 62.68em,
+      rgba(26, 46, 36, 0.01) 66.2em,
+      rgba(26, 46, 36, 0.09) 69.71em,
+      rgba(26, 46, 36, 0.25) 73.23em,
+      rgba(26, 46, 36, 0.46) 76.75em,
+      rgba(26, 46, 36, 0.65) 79.68em,
+      rgba(26, 46, 36, 0.81) 82.61em,
+      rgba(26, 46, 36, 0.91) 84.95em,
+      rgba(26, 46, 36, 0.97) 87.3em,
+      rgba(26, 46, 36, 0.99) 89.06em,
+      rgba(26, 46, 36, 1.0) 90.52em,
+      rgba(26, 46, 36, 1.0) 91.4em,
+      #1a2e24 91.99em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 83.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -25em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 96.84em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 63.69em,
+      rgba(26, 46, 36, 0.01) 67.25em,
+      rgba(26, 46, 36, 0.09) 70.81em,
+      rgba(26, 46, 36, 0.25) 74.37em,
+      rgba(26, 46, 36, 0.46) 77.92em,
+      rgba(26, 46, 36, 0.65) 80.89em,
+      rgba(26, 46, 36, 0.81) 83.85em,
+      rgba(26, 46, 36, 0.91) 86.23em,
+      rgba(26, 46, 36, 0.97) 88.6em,
+      rgba(26, 46, 36, 0.99) 90.38em,
+      rgba(26, 46, 36, 1.0) 91.86em,
+      rgba(26, 46, 36, 1.0) 92.75em,
+      #1a2e24 93.34em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 84.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -25em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 99.05em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 65.35em,
+      rgba(26, 46, 36, 0.01) 68.97em,
+      rgba(26, 46, 36, 0.09) 72.6em,
+      rgba(26, 46, 36, 0.25) 76.22em,
+      rgba(26, 46, 36, 0.46) 79.85em,
+      rgba(26, 46, 36, 0.65) 82.87em,
+      rgba(26, 46, 36, 0.81) 85.89em,
+      rgba(26, 46, 36, 0.91) 88.3em,
+      rgba(26, 46, 36, 0.97) 90.72em,
+      rgba(26, 46, 36, 0.99) 92.53em,
+      rgba(26, 46, 36, 1.0) 94.04em,
+      rgba(26, 46, 36, 1.0) 94.95em,
+      #1a2e24 95.55em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 85.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -25em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 100.41em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 66.36em,
+      rgba(26, 46, 36, 0.01) 70.03em,
+      rgba(26, 46, 36, 0.09) 73.69em,
+      rgba(26, 46, 36, 0.25) 77.36em,
+      rgba(26, 46, 36, 0.46) 81.02em,
+      rgba(26, 46, 36, 0.65) 84.08em,
+      rgba(26, 46, 36, 0.81) 87.13em,
+      rgba(26, 46, 36, 0.91) 89.58em,
+      rgba(26, 46, 36, 0.97) 92.02em,
+      rgba(26, 46, 36, 0.99) 93.85em,
+      rgba(26, 46, 36, 1.0) 95.38em,
+      rgba(26, 46, 36, 1.0) 96.3em,
+      #1a2e24 96.91em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 87.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -25em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 102.62em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 68.02em,
+      rgba(26, 46, 36, 0.01) 71.75em,
+      rgba(26, 46, 36, 0.09) 75.48em,
+      rgba(26, 46, 36, 0.25) 79.22em,
+      rgba(26, 46, 36, 0.46) 82.95em,
+      rgba(26, 46, 36, 0.65) 86.06em,
+      rgba(26, 46, 36, 0.81) 89.17em,
+      rgba(26, 46, 36, 0.91) 91.65em,
+      rgba(26, 46, 36, 0.97) 94.14em,
+      rgba(26, 46, 36, 0.99) 96.01em,
+      rgba(26, 46, 36, 1.0) 97.56em,
+      rgba(26, 46, 36, 1.0) 98.49em,
+      #1a2e24 99.12em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 88.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -25em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 103.97em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 69.04em,
+      rgba(26, 46, 36, 0.01) 72.81em,
+      rgba(26, 46, 36, 0.09) 76.58em,
+      rgba(26, 46, 36, 0.25) 80.35em,
+      rgba(26, 46, 36, 0.46) 84.13em,
+      rgba(26, 46, 36, 0.65) 87.27em,
+      rgba(26, 46, 36, 0.81) 90.41em,
+      rgba(26, 46, 36, 0.91) 92.93em,
+      rgba(26, 46, 36, 0.97) 95.44em,
+      rgba(26, 46, 36, 0.99) 97.33em,
+      rgba(26, 46, 36, 1.0) 98.9em,
+      rgba(26, 46, 36, 1.0) 99.84em,
+      #1a2e24 100.47em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 89.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -25em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 106.18em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 70.69em,
+      rgba(26, 46, 36, 0.01) 74.53em,
+      rgba(26, 46, 36, 0.09) 78.37em,
+      rgba(26, 46, 36, 0.25) 82.21em,
+      rgba(26, 46, 36, 0.46) 86.05em,
+      rgba(26, 46, 36, 0.65) 89.25em,
+      rgba(26, 46, 36, 0.81) 92.44em,
+      rgba(26, 46, 36, 0.91) 95.0em,
+      rgba(26, 46, 36, 0.97) 97.56em,
+      rgba(26, 46, 36, 0.99) 99.48em,
+      rgba(26, 46, 36, 1.0) 101.08em,
+      rgba(26, 46, 36, 1.0) 102.04em,
+      #1a2e24 102.68em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 90.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -26em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 106.54em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 70.71em,
+      rgba(26, 46, 36, 0.01) 74.59em,
+      rgba(26, 46, 36, 0.09) 78.47em,
+      rgba(26, 46, 36, 0.25) 82.35em,
+      rgba(26, 46, 36, 0.46) 86.23em,
+      rgba(26, 46, 36, 0.65) 89.46em,
+      rgba(26, 46, 36, 0.81) 92.69em,
+      rgba(26, 46, 36, 0.91) 95.28em,
+      rgba(26, 46, 36, 0.97) 97.86em,
+      rgba(26, 46, 36, 0.99) 99.8em,
+      rgba(26, 46, 36, 1.0) 101.42em,
+      rgba(26, 46, 36, 1.0) 102.39em,
+      #1a2e24 103.04em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 92.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -26em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 108.75em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 72.36em,
+      rgba(26, 46, 36, 0.01) 76.31em,
+      rgba(26, 46, 36, 0.09) 80.26em,
+      rgba(26, 46, 36, 0.25) 84.2em,
+      rgba(26, 46, 36, 0.46) 88.15em,
+      rgba(26, 46, 36, 0.65) 91.44em,
+      rgba(26, 46, 36, 0.81) 94.72em,
+      rgba(26, 46, 36, 0.91) 97.35em,
+      rgba(26, 46, 36, 0.97) 99.98em,
+      rgba(26, 46, 36, 0.99) 101.96em,
+      rgba(26, 46, 36, 1.0) 103.6em,
+      rgba(26, 46, 36, 1.0) 104.59em,
+      #1a2e24 105.25em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 93.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -26em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 110.1em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 73.38em,
+      rgba(26, 46, 36, 0.01) 77.37em,
+      rgba(26, 46, 36, 0.09) 81.35em,
+      rgba(26, 46, 36, 0.25) 85.34em,
+      rgba(26, 46, 36, 0.46) 89.33em,
+      rgba(26, 46, 36, 0.65) 92.65em,
+      rgba(26, 46, 36, 0.81) 95.97em,
+      rgba(26, 46, 36, 0.91) 98.63em,
+      rgba(26, 46, 36, 0.97) 101.28em,
+      rgba(26, 46, 36, 0.99) 103.28em,
+      rgba(26, 46, 36, 1.0) 104.94em,
+      rgba(26, 46, 36, 1.0) 105.94em,
+      #1a2e24 106.6em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 94.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -26em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 112.31em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 75.04em,
+      rgba(26, 46, 36, 0.01) 79.09em,
+      rgba(26, 46, 36, 0.09) 83.14em,
+      rgba(26, 46, 36, 0.25) 87.19em,
+      rgba(26, 46, 36, 0.46) 91.25em,
+      rgba(26, 46, 36, 0.65) 94.62em,
+      rgba(26, 46, 36, 0.81) 98.0em,
+      rgba(26, 46, 36, 0.91) 100.7em,
+      rgba(26, 46, 36, 0.97) 103.41em,
+      rgba(26, 46, 36, 0.99) 105.43em,
+      rgba(26, 46, 36, 1.0) 107.12em,
+      rgba(26, 46, 36, 1.0) 108.13em,
+      #1a2e24 108.81em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 95.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -26em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 113.66em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 76.05em,
+      rgba(26, 46, 36, 0.01) 80.14em,
+      rgba(26, 46, 36, 0.09) 84.24em,
+      rgba(26, 46, 36, 0.25) 88.33em,
+      rgba(26, 46, 36, 0.46) 92.43em,
+      rgba(26, 46, 36, 0.65) 95.84em,
+      rgba(26, 46, 36, 0.81) 99.25em,
+      rgba(26, 46, 36, 0.91) 101.98em,
+      rgba(26, 46, 36, 0.97) 104.71em,
+      rgba(26, 46, 36, 0.99) 106.75em,
+      rgba(26, 46, 36, 1.0) 108.46em,
+      rgba(26, 46, 36, 1.0) 109.48em,
+      #1a2e24 110.16em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 97.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -26em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 115.87em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 77.71em,
+      rgba(26, 46, 36, 0.01) 81.87em,
+      rgba(26, 46, 36, 0.09) 86.03em,
+      rgba(26, 46, 36, 0.25) 90.19em,
+      rgba(26, 46, 36, 0.46) 94.35em,
+      rgba(26, 46, 36, 0.65) 97.81em,
+      rgba(26, 46, 36, 0.81) 101.28em,
+      rgba(26, 46, 36, 0.91) 104.05em,
+      rgba(26, 46, 36, 0.97) 106.83em,
+      rgba(26, 46, 36, 0.99) 108.91em,
+      rgba(26, 46, 36, 1.0) 110.64em,
+      rgba(26, 46, 36, 1.0) 111.68em,
+      #1a2e24 112.37em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 98.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -26em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 117.23em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 78.72em,
+      rgba(26, 46, 36, 0.01) 82.92em,
+      rgba(26, 46, 36, 0.09) 87.12em,
+      rgba(26, 46, 36, 0.25) 91.32em,
+      rgba(26, 46, 36, 0.46) 95.53em,
+      rgba(26, 46, 36, 0.65) 99.03em,
+      rgba(26, 46, 36, 0.81) 102.53em,
+      rgba(26, 46, 36, 0.91) 105.33em,
+      rgba(26, 46, 36, 0.97) 108.13em,
+      rgba(26, 46, 36, 0.99) 110.23em,
+      rgba(26, 46, 36, 1.0) 111.98em,
+      rgba(26, 46, 36, 1.0) 113.03em,
+      #1a2e24 113.73em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 99.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -26em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 119.44em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 80.38em,
+      rgba(26, 46, 36, 0.01) 84.65em,
+      rgba(26, 46, 36, 0.09) 88.91em,
+      rgba(26, 46, 36, 0.25) 93.18em,
+      rgba(26, 46, 36, 0.46) 97.45em,
+      rgba(26, 46, 36, 0.65) 101.0em,
+      rgba(26, 46, 36, 0.81) 104.56em,
+      rgba(26, 46, 36, 0.91) 107.4em,
+      rgba(26, 46, 36, 0.97) 110.25em,
+      rgba(26, 46, 36, 0.99) 112.38em,
+      rgba(26, 46, 36, 1.0) 114.16em,
+      rgba(26, 46, 36, 1.0) 115.23em,
+      #1a2e24 115.94em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 100.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -31em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 115.79em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 76.39em,
+      rgba(26, 46, 36, 0.01) 80.7em,
+      rgba(26, 46, 36, 0.09) 85.01em,
+      rgba(26, 46, 36, 0.25) 89.32em,
+      rgba(26, 46, 36, 0.46) 93.63em,
+      rgba(26, 46, 36, 0.65) 97.22em,
+      rgba(26, 46, 36, 0.81) 100.81em,
+      rgba(26, 46, 36, 0.91) 103.68em,
+      rgba(26, 46, 36, 0.97) 106.55em,
+      rgba(26, 46, 36, 0.99) 108.7em,
+      rgba(26, 46, 36, 1.0) 110.5em,
+      rgba(26, 46, 36, 1.0) 111.58em,
+      #1a2e24 112.29em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 102.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -31em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 118.0em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 78.05em,
+      rgba(26, 46, 36, 0.01) 82.42em,
+      rgba(26, 46, 36, 0.09) 86.8em,
+      rgba(26, 46, 36, 0.25) 91.17em,
+      rgba(26, 46, 36, 0.46) 95.55em,
+      rgba(26, 46, 36, 0.65) 99.19em,
+      rgba(26, 46, 36, 0.81) 102.84em,
+      rgba(26, 46, 36, 0.91) 105.75em,
+      rgba(26, 46, 36, 0.97) 108.67em,
+      rgba(26, 46, 36, 0.99) 110.86em,
+      rgba(26, 46, 36, 1.0) 112.68em,
+      rgba(26, 46, 36, 1.0) 113.77em,
+      #1a2e24 114.5em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 103.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -31em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 119.36em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 79.07em,
+      rgba(26, 46, 36, 0.01) 83.48em,
+      rgba(26, 46, 36, 0.09) 87.9em,
+      rgba(26, 46, 36, 0.25) 92.31em,
+      rgba(26, 46, 36, 0.46) 96.73em,
+      rgba(26, 46, 36, 0.65) 100.41em,
+      rgba(26, 46, 36, 0.81) 104.08em,
+      rgba(26, 46, 36, 0.91) 107.03em,
+      rgba(26, 46, 36, 0.97) 109.97em,
+      rgba(26, 46, 36, 0.99) 112.18em,
+      rgba(26, 46, 36, 1.0) 114.02em,
+      rgba(26, 46, 36, 1.0) 115.12em,
+      #1a2e24 115.86em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 104.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -31em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 121.57em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 80.72em,
+      rgba(26, 46, 36, 0.01) 85.2em,
+      rgba(26, 46, 36, 0.09) 89.68em,
+      rgba(26, 46, 36, 0.25) 94.17em,
+      rgba(26, 46, 36, 0.46) 98.65em,
+      rgba(26, 46, 36, 0.65) 102.38em,
+      rgba(26, 46, 36, 0.81) 106.12em,
+      rgba(26, 46, 36, 0.91) 109.11em,
+      rgba(26, 46, 36, 0.97) 112.09em,
+      rgba(26, 46, 36, 0.99) 114.33em,
+      rgba(26, 46, 36, 1.0) 116.2em,
+      rgba(26, 46, 36, 1.0) 117.32em,
+      #1a2e24 118.07em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 105.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -31em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 122.92em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 81.74em,
+      rgba(26, 46, 36, 0.01) 86.26em,
+      rgba(26, 46, 36, 0.09) 90.78em,
+      rgba(26, 46, 36, 0.25) 95.3em,
+      rgba(26, 46, 36, 0.46) 99.83em,
+      rgba(26, 46, 36, 0.65) 103.59em,
+      rgba(26, 46, 36, 0.81) 107.36em,
+      rgba(26, 46, 36, 0.91) 110.38em,
+      rgba(26, 46, 36, 0.97) 113.39em,
+      rgba(26, 46, 36, 0.99) 115.65em,
+      rgba(26, 46, 36, 1.0) 117.54em,
+      rgba(26, 46, 36, 1.0) 118.67em,
+      #1a2e24 119.42em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 107.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -31em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 125.13em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 83.39em,
+      rgba(26, 46, 36, 0.01) 87.98em,
+      rgba(26, 46, 36, 0.09) 92.57em,
+      rgba(26, 46, 36, 0.25) 97.16em,
+      rgba(26, 46, 36, 0.46) 101.75em,
+      rgba(26, 46, 36, 0.65) 105.57em,
+      rgba(26, 46, 36, 0.81) 109.4em,
+      rgba(26, 46, 36, 0.91) 112.46em,
+      rgba(26, 46, 36, 0.97) 115.51em,
+      rgba(26, 46, 36, 0.99) 117.81em,
+      rgba(26, 46, 36, 1.0) 119.72em,
+      rgba(26, 46, 36, 1.0) 120.87em,
+      #1a2e24 121.63em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 108.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -31em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 126.49em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 84.41em,
+      rgba(26, 46, 36, 0.01) 89.04em,
+      rgba(26, 46, 36, 0.09) 93.67em,
+      rgba(26, 46, 36, 0.25) 98.3em,
+      rgba(26, 46, 36, 0.46) 102.93em,
+      rgba(26, 46, 36, 0.65) 106.78em,
+      rgba(26, 46, 36, 0.81) 110.64em,
+      rgba(26, 46, 36, 0.91) 113.73em,
+      rgba(26, 46, 36, 0.97) 116.81em,
+      rgba(26, 46, 36, 0.99) 119.13em,
+      rgba(26, 46, 36, 1.0) 121.06em,
+      rgba(26, 46, 36, 1.0) 122.22em,
+      #1a2e24 122.99em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 109.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -31em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 128.7em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 86.06em,
+      rgba(26, 46, 36, 0.01) 90.76em,
+      rgba(26, 46, 36, 0.09) 95.46em,
+      rgba(26, 46, 36, 0.25) 100.15em,
+      rgba(26, 46, 36, 0.46) 104.85em,
+      rgba(26, 46, 36, 0.65) 108.76em,
+      rgba(26, 46, 36, 0.81) 112.67em,
+      rgba(26, 46, 36, 0.91) 115.81em,
+      rgba(26, 46, 36, 0.97) 118.94em,
+      rgba(26, 46, 36, 0.99) 121.28em,
+      rgba(26, 46, 36, 1.0) 123.24em,
+      rgba(26, 46, 36, 1.0) 124.41em,
+      #1a2e24 125.2em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 110.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -35em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 126.05em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 83.08em,
+      rgba(26, 46, 36, 0.01) 87.82em,
+      rgba(26, 46, 36, 0.09) 92.55em,
+      rgba(26, 46, 36, 0.25) 97.29em,
+      rgba(26, 46, 36, 0.46) 102.03em,
+      rgba(26, 46, 36, 0.65) 105.97em,
+      rgba(26, 46, 36, 0.81) 109.92em,
+      rgba(26, 46, 36, 0.91) 113.08em,
+      rgba(26, 46, 36, 0.97) 116.24em,
+      rgba(26, 46, 36, 0.99) 118.6em,
+      rgba(26, 46, 36, 1.0) 120.58em,
+      rgba(26, 46, 36, 1.0) 121.76em,
+      #1a2e24 122.55em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 112.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -35em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 128.26em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 84.74em,
+      rgba(26, 46, 36, 0.01) 89.54em,
+      rgba(26, 46, 36, 0.09) 94.34em,
+      rgba(26, 46, 36, 0.25) 99.15em,
+      rgba(26, 46, 36, 0.46) 103.95em,
+      rgba(26, 46, 36, 0.65) 107.95em,
+      rgba(26, 46, 36, 0.81) 111.95em,
+      rgba(26, 46, 36, 0.91) 115.16em,
+      rgba(26, 46, 36, 0.97) 118.36em,
+      rgba(26, 46, 36, 0.99) 120.76em,
+      rgba(26, 46, 36, 1.0) 122.76em,
+      rgba(26, 46, 36, 1.0) 123.96em,
+      #1a2e24 124.76em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 113.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -35em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 129.62em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 85.75em,
+      rgba(26, 46, 36, 0.01) 90.59em,
+      rgba(26, 46, 36, 0.09) 95.44em,
+      rgba(26, 46, 36, 0.25) 100.28em,
+      rgba(26, 46, 36, 0.46) 105.13em,
+      rgba(26, 46, 36, 0.65) 109.16em,
+      rgba(26, 46, 36, 0.81) 113.2em,
+      rgba(26, 46, 36, 0.91) 116.43em,
+      rgba(26, 46, 36, 0.97) 119.66em,
+      rgba(26, 46, 36, 0.99) 122.08em,
+      rgba(26, 46, 36, 1.0) 124.1em,
+      rgba(26, 46, 36, 1.0) 125.31em,
+      #1a2e24 126.12em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 114.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -35em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 131.83em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 87.41em,
+      rgba(26, 46, 36, 0.01) 92.32em,
+      rgba(26, 46, 36, 0.09) 97.23em,
+      rgba(26, 46, 36, 0.25) 102.14em,
+      rgba(26, 46, 36, 0.46) 107.05em,
+      rgba(26, 46, 36, 0.65) 111.14em,
+      rgba(26, 46, 36, 0.81) 115.23em,
+      rgba(26, 46, 36, 0.91) 118.51em,
+      rgba(26, 46, 36, 0.97) 121.78em,
+      rgba(26, 46, 36, 0.99) 124.23em,
+      rgba(26, 46, 36, 1.0) 126.28em,
+      rgba(26, 46, 36, 1.0) 127.51em,
+      #1a2e24 128.33em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 115.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -35em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 133.18em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 88.42em,
+      rgba(26, 46, 36, 0.01) 93.37em,
+      rgba(26, 46, 36, 0.09) 98.32em,
+      rgba(26, 46, 36, 0.25) 103.28em,
+      rgba(26, 46, 36, 0.46) 108.23em,
+      rgba(26, 46, 36, 0.65) 112.35em,
+      rgba(26, 46, 36, 0.81) 116.48em,
+      rgba(26, 46, 36, 0.91) 119.78em,
+      rgba(26, 46, 36, 0.97) 123.08em,
+      rgba(26, 46, 36, 0.99) 125.56em,
+      rgba(26, 46, 36, 1.0) 127.62em,
+      rgba(26, 46, 36, 1.0) 128.86em,
+      #1a2e24 129.68em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 117.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -35em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 135.39em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 90.08em,
+      rgba(26, 46, 36, 0.01) 95.1em,
+      rgba(26, 46, 36, 0.09) 100.11em,
+      rgba(26, 46, 36, 0.25) 105.13em,
+      rgba(26, 46, 36, 0.46) 110.15em,
+      rgba(26, 46, 36, 0.65) 114.33em,
+      rgba(26, 46, 36, 0.81) 118.51em,
+      rgba(26, 46, 36, 0.91) 121.86em,
+      rgba(26, 46, 36, 0.97) 125.2em,
+      rgba(26, 46, 36, 0.99) 127.71em,
+      rgba(26, 46, 36, 1.0) 129.8em,
+      rgba(26, 46, 36, 1.0) 131.05em,
+      #1a2e24 131.89em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 118.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -35em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 136.75em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 91.09em,
+      rgba(26, 46, 36, 0.01) 96.15em,
+      rgba(26, 46, 36, 0.09) 101.21em,
+      rgba(26, 46, 36, 0.25) 106.27em,
+      rgba(26, 46, 36, 0.46) 111.33em,
+      rgba(26, 46, 36, 0.65) 115.54em,
+      rgba(26, 46, 36, 0.81) 119.76em,
+      rgba(26, 46, 36, 0.91) 123.13em,
+      rgba(26, 46, 36, 0.97) 126.5em,
+      rgba(26, 46, 36, 0.99) 129.03em,
+      rgba(26, 46, 36, 1.0) 131.14em,
+      rgba(26, 46, 36, 1.0) 132.4em,
+      #1a2e24 133.25em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 119.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -35em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 138.96em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 92.75em,
+      rgba(26, 46, 36, 0.01) 97.87em,
+      rgba(26, 46, 36, 0.09) 103.0em,
+      rgba(26, 46, 36, 0.25) 108.12em,
+      rgba(26, 46, 36, 0.46) 113.25em,
+      rgba(26, 46, 36, 0.65) 117.52em,
+      rgba(26, 46, 36, 0.81) 121.79em,
+      rgba(26, 46, 36, 0.91) 125.21em,
+      rgba(26, 46, 36, 0.97) 128.62em,
+      rgba(26, 46, 36, 0.99) 131.18em,
+      rgba(26, 46, 36, 1.0) 133.32em,
+      rgba(26, 46, 36, 1.0) 134.6em,
+      #1a2e24 135.46em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 120.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 137.31em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 90.77em,
+      rgba(26, 46, 36, 0.01) 95.93em,
+      rgba(26, 46, 36, 0.09) 101.1em,
+      rgba(26, 46, 36, 0.25) 106.26em,
+      rgba(26, 46, 36, 0.46) 111.43em,
+      rgba(26, 46, 36, 0.65) 115.73em,
+      rgba(26, 46, 36, 0.81) 120.04em,
+      rgba(26, 46, 36, 0.91) 123.48em,
+      rgba(26, 46, 36, 0.97) 126.92em,
+      rgba(26, 46, 36, 0.99) 129.51em,
+      rgba(26, 46, 36, 1.0) 131.66em,
+      rgba(26, 46, 36, 1.0) 132.95em,
+      #1a2e24 133.81em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 122.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 139.52em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 92.42em,
+      rgba(26, 46, 36, 0.01) 97.65em,
+      rgba(26, 46, 36, 0.09) 102.89em,
+      rgba(26, 46, 36, 0.25) 108.12em,
+      rgba(26, 46, 36, 0.46) 113.35em,
+      rgba(26, 46, 36, 0.65) 117.71em,
+      rgba(26, 46, 36, 0.81) 122.07em,
+      rgba(26, 46, 36, 0.91) 125.56em,
+      rgba(26, 46, 36, 0.97) 129.04em,
+      rgba(26, 46, 36, 0.99) 131.66em,
+      rgba(26, 46, 36, 1.0) 133.84em,
+      rgba(26, 46, 36, 1.0) 135.15em,
+      #1a2e24 136.02em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 123.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 140.87em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 93.44em,
+      rgba(26, 46, 36, 0.01) 98.71em,
+      rgba(26, 46, 36, 0.09) 103.98em,
+      rgba(26, 46, 36, 0.25) 109.25em,
+      rgba(26, 46, 36, 0.46) 114.53em,
+      rgba(26, 46, 36, 0.65) 118.92em,
+      rgba(26, 46, 36, 0.81) 123.31em,
+      rgba(26, 46, 36, 0.91) 126.83em,
+      rgba(26, 46, 36, 0.97) 130.34em,
+      rgba(26, 46, 36, 0.99) 132.98em,
+      rgba(26, 46, 36, 1.0) 135.18em,
+      rgba(26, 46, 36, 1.0) 136.5em,
+      #1a2e24 137.37em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 124.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 143.08em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 95.09em,
+      rgba(26, 46, 36, 0.01) 100.43em,
+      rgba(26, 46, 36, 0.09) 105.77em,
+      rgba(26, 46, 36, 0.25) 111.11em,
+      rgba(26, 46, 36, 0.46) 116.45em,
+      rgba(26, 46, 36, 0.65) 120.9em,
+      rgba(26, 46, 36, 0.81) 125.35em,
+      rgba(26, 46, 36, 0.91) 128.91em,
+      rgba(26, 46, 36, 0.97) 132.47em,
+      rgba(26, 46, 36, 0.99) 135.14em,
+      rgba(26, 46, 36, 1.0) 137.36em,
+      rgba(26, 46, 36, 1.0) 138.69em,
+      #1a2e24 139.58em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 125.50em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 144.44em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 96.11em,
+      rgba(26, 46, 36, 0.01) 101.49em,
+      rgba(26, 46, 36, 0.09) 106.87em,
+      rgba(26, 46, 36, 0.25) 112.25em,
+      rgba(26, 46, 36, 0.46) 117.63em,
+      rgba(26, 46, 36, 0.65) 122.11em,
+      rgba(26, 46, 36, 0.81) 126.59em,
+      rgba(26, 46, 36, 0.91) 130.18em,
+      rgba(26, 46, 36, 0.97) 133.77em,
+      rgba(26, 46, 36, 0.99) 136.46em,
+      rgba(26, 46, 36, 1.0) 138.7em,
+      rgba(26, 46, 36, 1.0) 140.04em,
+      #1a2e24 140.94em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 127.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 146.65em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 97.76em,
+      rgba(26, 46, 36, 0.01) 103.21em,
+      rgba(26, 46, 36, 0.09) 108.66em,
+      rgba(26, 46, 36, 0.25) 114.1em,
+      rgba(26, 46, 36, 0.46) 119.55em,
+      rgba(26, 46, 36, 0.65) 124.09em,
+      rgba(26, 46, 36, 0.81) 128.63em,
+      rgba(26, 46, 36, 0.91) 132.26em,
+      rgba(26, 46, 36, 0.97) 135.89em,
+      rgba(26, 46, 36, 0.99) 138.61em,
+      rgba(26, 46, 36, 1.0) 140.88em,
+      rgba(26, 46, 36, 1.0) 142.24em,
+      #1a2e24 143.15em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 128.00em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 148.0em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 98.78em,
+      rgba(26, 46, 36, 0.01) 104.27em,
+      rgba(26, 46, 36, 0.09) 109.75em,
+      rgba(26, 46, 36, 0.25) 115.24em,
+      rgba(26, 46, 36, 0.46) 120.73em,
+      rgba(26, 46, 36, 0.65) 125.3em,
+      rgba(26, 46, 36, 0.81) 129.87em,
+      rgba(26, 46, 36, 0.91) 133.53em,
+      rgba(26, 46, 36, 0.97) 137.19em,
+      rgba(26, 46, 36, 0.99) 139.93em,
+      rgba(26, 46, 36, 1.0) 142.22em,
+      rgba(26, 46, 36, 1.0) 143.59em,
+      #1a2e24 144.5em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 129.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 150.21em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 100.44em,
+      rgba(26, 46, 36, 0.01) 105.99em,
+      rgba(26, 46, 36, 0.09) 111.54em,
+      rgba(26, 46, 36, 0.25) 117.1em,
+      rgba(26, 46, 36, 0.46) 122.65em,
+      rgba(26, 46, 36, 0.65) 127.28em,
+      rgba(26, 46, 36, 0.81) 131.9em,
+      rgba(26, 46, 36, 0.91) 135.61em,
+      rgba(26, 46, 36, 0.97) 139.31em,
+      rgba(26, 46, 36, 0.99) 142.09em,
+      rgba(26, 46, 36, 1.0) 144.4em,
+      rgba(26, 46, 36, 1.0) 145.79em,
+      #1a2e24 146.71em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 132.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 153.78em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 103.11em,
+      rgba(26, 46, 36, 0.01) 108.77em,
+      rgba(26, 46, 36, 0.09) 114.43em,
+      rgba(26, 46, 36, 0.25) 120.09em,
+      rgba(26, 46, 36, 0.46) 125.75em,
+      rgba(26, 46, 36, 0.65) 130.47em,
+      rgba(26, 46, 36, 0.81) 135.18em,
+      rgba(26, 46, 36, 0.91) 138.96em,
+      rgba(26, 46, 36, 0.97) 142.73em,
+      rgba(26, 46, 36, 0.99) 145.56em,
+      rgba(26, 46, 36, 1.0) 147.92em,
+      rgba(26, 46, 36, 1.0) 149.33em,
+      #1a2e24 150.28em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 134.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 157.34em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 105.78em,
+      rgba(26, 46, 36, 0.01) 111.55em,
+      rgba(26, 46, 36, 0.09) 117.31em,
+      rgba(26, 46, 36, 0.25) 123.08em,
+      rgba(26, 46, 36, 0.46) 128.85em,
+      rgba(26, 46, 36, 0.65) 133.66em,
+      rgba(26, 46, 36, 0.81) 138.46em,
+      rgba(26, 46, 36, 0.91) 142.31em,
+      rgba(26, 46, 36, 0.97) 146.15em,
+      rgba(26, 46, 36, 0.99) 149.04em,
+      rgba(26, 46, 36, 1.0) 151.44em,
+      rgba(26, 46, 36, 1.0) 152.88em,
+      #1a2e24 153.84em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 137.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 160.91em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 108.45em,
+      rgba(26, 46, 36, 0.01) 114.33em,
+      rgba(26, 46, 36, 0.09) 120.2em,
+      rgba(26, 46, 36, 0.25) 126.08em,
+      rgba(26, 46, 36, 0.46) 131.95em,
+      rgba(26, 46, 36, 0.65) 136.85em,
+      rgba(26, 46, 36, 0.81) 141.74em,
+      rgba(26, 46, 36, 0.91) 145.66em,
+      rgba(26, 46, 36, 0.97) 149.57em,
+      rgba(26, 46, 36, 0.99) 152.51em,
+      rgba(26, 46, 36, 1.0) 154.96em,
+      rgba(26, 46, 36, 1.0) 156.43em,
+      #1a2e24 157.41em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 139.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 164.47em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 111.12em,
+      rgba(26, 46, 36, 0.01) 117.1em,
+      rgba(26, 46, 36, 0.09) 123.09em,
+      rgba(26, 46, 36, 0.25) 129.07em,
+      rgba(26, 46, 36, 0.46) 135.05em,
+      rgba(26, 46, 36, 0.65) 140.03em,
+      rgba(26, 46, 36, 0.81) 145.02em,
+      rgba(26, 46, 36, 0.91) 149.01em,
+      rgba(26, 46, 36, 0.97) 153.0em,
+      rgba(26, 46, 36, 0.99) 155.99em,
+      rgba(26, 46, 36, 1.0) 158.48em,
+      rgba(26, 46, 36, 1.0) 159.97em,
+      #1a2e24 160.97em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 142.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 168.04em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 113.79em,
+      rgba(26, 46, 36, 0.01) 119.88em,
+      rgba(26, 46, 36, 0.09) 125.97em,
+      rgba(26, 46, 36, 0.25) 132.06em,
+      rgba(26, 46, 36, 0.46) 138.15em,
+      rgba(26, 46, 36, 0.65) 143.22em,
+      rgba(26, 46, 36, 0.81) 148.3em,
+      rgba(26, 46, 36, 0.91) 152.36em,
+      rgba(26, 46, 36, 0.97) 156.42em,
+      rgba(26, 46, 36, 0.99) 159.46em,
+      rgba(26, 46, 36, 1.0) 162.0em,
+      rgba(26, 46, 36, 1.0) 163.52em,
+      #1a2e24 164.54em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 144.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 171.6em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 116.47em,
+      rgba(26, 46, 36, 0.01) 122.66em,
+      rgba(26, 46, 36, 0.09) 128.86em,
+      rgba(26, 46, 36, 0.25) 135.05em,
+      rgba(26, 46, 36, 0.46) 141.25em,
+      rgba(26, 46, 36, 0.65) 146.41em,
+      rgba(26, 46, 36, 0.81) 151.58em,
+      rgba(26, 46, 36, 0.91) 155.71em,
+      rgba(26, 46, 36, 0.97) 159.84em,
+      rgba(26, 46, 36, 0.99) 162.94em,
+      rgba(26, 46, 36, 1.0) 165.52em,
+      rgba(26, 46, 36, 1.0) 167.07em,
+      #1a2e24 168.1em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 147.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 175.17em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 119.14em,
+      rgba(26, 46, 36, 0.01) 125.44em,
+      rgba(26, 46, 36, 0.09) 131.74em,
+      rgba(26, 46, 36, 0.25) 138.05em,
+      rgba(26, 46, 36, 0.46) 144.35em,
+      rgba(26, 46, 36, 0.65) 149.6em,
+      rgba(26, 46, 36, 0.81) 154.86em,
+      rgba(26, 46, 36, 0.91) 159.06em,
+      rgba(26, 46, 36, 0.97) 163.26em,
+      rgba(26, 46, 36, 0.99) 166.41em,
+      rgba(26, 46, 36, 1.0) 169.04em,
+      rgba(26, 46, 36, 1.0) 170.61em,
+      #1a2e24 171.67em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 149.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 178.73em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 121.81em,
+      rgba(26, 46, 36, 0.01) 128.22em,
+      rgba(26, 46, 36, 0.09) 134.63em,
+      rgba(26, 46, 36, 0.25) 141.04em,
+      rgba(26, 46, 36, 0.46) 147.45em,
+      rgba(26, 46, 36, 0.65) 152.79em,
+      rgba(26, 46, 36, 0.81) 158.13em,
+      rgba(26, 46, 36, 0.91) 162.41em,
+      rgba(26, 46, 36, 0.97) 166.68em,
+      rgba(26, 46, 36, 0.99) 169.89em,
+      rgba(26, 46, 36, 1.0) 172.56em,
+      rgba(26, 46, 36, 1.0) 174.16em,
+      #1a2e24 175.23em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 152.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 182.29em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 124.48em,
+      rgba(26, 46, 36, 0.01) 131.0em,
+      rgba(26, 46, 36, 0.09) 137.52em,
+      rgba(26, 46, 36, 0.25) 144.03em,
+      rgba(26, 46, 36, 0.46) 150.55em,
+      rgba(26, 46, 36, 0.65) 155.98em,
+      rgba(26, 46, 36, 0.81) 161.41em,
+      rgba(26, 46, 36, 0.91) 165.76em,
+      rgba(26, 46, 36, 0.97) 170.1em,
+      rgba(26, 46, 36, 0.99) 173.36em,
+      rgba(26, 46, 36, 1.0) 176.08em,
+      rgba(26, 46, 36, 1.0) 177.71em,
+      #1a2e24 178.79em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 154.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 185.86em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 127.15em,
+      rgba(26, 46, 36, 0.01) 133.78em,
+      rgba(26, 46, 36, 0.09) 140.4em,
+      rgba(26, 46, 36, 0.25) 147.03em,
+      rgba(26, 46, 36, 0.46) 153.65em,
+      rgba(26, 46, 36, 0.65) 159.17em,
+      rgba(26, 46, 36, 0.81) 164.69em,
+      rgba(26, 46, 36, 0.91) 169.11em,
+      rgba(26, 46, 36, 0.97) 173.53em,
+      rgba(26, 46, 36, 0.99) 176.84em,
+      rgba(26, 46, 36, 1.0) 179.6em,
+      rgba(26, 46, 36, 1.0) 181.25em,
+      #1a2e24 182.36em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 157.05em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 189.42em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 129.82em,
+      rgba(26, 46, 36, 0.01) 136.55em,
+      rgba(26, 46, 36, 0.09) 143.29em,
+      rgba(26, 46, 36, 0.25) 150.02em,
+      rgba(26, 46, 36, 0.46) 156.75em,
+      rgba(26, 46, 36, 0.65) 162.36em,
+      rgba(26, 46, 36, 0.81) 167.97em,
+      rgba(26, 46, 36, 0.91) 172.46em,
+      rgba(26, 46, 36, 0.97) 176.95em,
+      rgba(26, 46, 36, 0.99) 180.31em,
+      rgba(26, 46, 36, 1.0) 183.12em,
+      rgba(26, 46, 36, 1.0) 184.8em,
+      #1a2e24 185.92em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 159.55em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center -38em;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    min-height: 192.99em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 132.49em,
+      rgba(26, 46, 36, 0.01) 139.33em,
+      rgba(26, 46, 36, 0.09) 146.17em,
+      rgba(26, 46, 36, 0.25) 153.01em,
+      rgba(26, 46, 36, 0.46) 159.85em,
+      rgba(26, 46, 36, 0.65) 165.55em,
+      rgba(26, 46, 36, 0.81) 171.25em,
+      rgba(26, 46, 36, 0.91) 175.81em,
+      rgba(26, 46, 36, 0.97) 180.37em,
+      rgba(26, 46, 36, 0.99) 183.79em,
+      rgba(26, 46, 36, 1.0) 186.64em,
+      rgba(26, 46, 36, 1.0) 188.35em,
+      #1a2e24 189.49em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (max-width: 42em) {
+  html,
+  html.javascript,
+  html:has(body.home),
+  html.javascript:has(body.home),
+  html:has(#main.docs.index),
+  html.javascript:has(#main.docs.index) {
+    background-position: center top;
+  }
+}
+
+@media screen and (min-width: 16.00em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 41.83em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 30.57em,
+      rgba(26, 46, 36, 0.01) 31.5em,
+      rgba(26, 46, 36, 0.09) 32.43em,
+      rgba(26, 46, 36, 0.25) 33.36em,
+      rgba(26, 46, 36, 0.46) 34.29em,
+      rgba(26, 46, 36, 0.65) 35.07em,
+      rgba(26, 46, 36, 0.81) 35.84em,
+      rgba(26, 46, 36, 0.91) 36.46em,
+      rgba(26, 46, 36, 0.97) 37.08em,
+      rgba(26, 46, 36, 0.99) 37.55em,
+      rgba(26, 46, 36, 1.0) 37.94em,
+      rgba(26, 46, 36, 1.0) 38.17em,
+      #1a2e24 38.33em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 17.25em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 44.82em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 32.96em,
+      rgba(26, 46, 36, 0.01) 33.96em,
+      rgba(26, 46, 36, 0.09) 34.97em,
+      rgba(26, 46, 36, 0.25) 35.97em,
+      rgba(26, 46, 36, 0.46) 36.97em,
+      rgba(26, 46, 36, 0.65) 37.81em,
+      rgba(26, 46, 36, 0.81) 38.64em,
+      rgba(26, 46, 36, 0.91) 39.31em,
+      rgba(26, 46, 36, 0.97) 39.98em,
+      rgba(26, 46, 36, 0.99) 40.48em,
+      rgba(26, 46, 36, 1.0) 40.9em,
+      rgba(26, 46, 36, 1.0) 41.15em,
+      #1a2e24 41.32em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 18.50em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 47.81em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 35.35em,
+      rgba(26, 46, 36, 0.01) 36.42em,
+      rgba(26, 46, 36, 0.09) 37.5em,
+      rgba(26, 46, 36, 0.25) 38.58em,
+      rgba(26, 46, 36, 0.46) 39.65em,
+      rgba(26, 46, 36, 0.65) 40.55em,
+      rgba(26, 46, 36, 0.81) 41.44em,
+      rgba(26, 46, 36, 0.91) 42.16em,
+      rgba(26, 46, 36, 0.97) 42.88em,
+      rgba(26, 46, 36, 0.99) 43.42em,
+      rgba(26, 46, 36, 1.0) 43.87em,
+      rgba(26, 46, 36, 1.0) 44.13em,
+      #1a2e24 44.31em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 19.75em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 50.81em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 37.74em,
+      rgba(26, 46, 36, 0.01) 38.88em,
+      rgba(26, 46, 36, 0.09) 40.03em,
+      rgba(26, 46, 36, 0.25) 41.18em,
+      rgba(26, 46, 36, 0.46) 42.33em,
+      rgba(26, 46, 36, 0.65) 43.29em,
+      rgba(26, 46, 36, 0.81) 44.24em,
+      rgba(26, 46, 36, 0.91) 45.01em,
+      rgba(26, 46, 36, 0.97) 45.78em,
+      rgba(26, 46, 36, 0.99) 46.35em,
+      rgba(26, 46, 36, 1.0) 46.83em,
+      rgba(26, 46, 36, 1.0) 47.12em,
+      #1a2e24 47.31em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 21.00em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 53.8em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 40.12em,
+      rgba(26, 46, 36, 0.01) 41.35em,
+      rgba(26, 46, 36, 0.09) 42.57em,
+      rgba(26, 46, 36, 0.25) 43.79em,
+      rgba(26, 46, 36, 0.46) 45.01em,
+      rgba(26, 46, 36, 0.65) 46.03em,
+      rgba(26, 46, 36, 0.81) 47.05em,
+      rgba(26, 46, 36, 0.91) 47.86em,
+      rgba(26, 46, 36, 0.97) 48.67em,
+      rgba(26, 46, 36, 0.99) 49.28em,
+      rgba(26, 46, 36, 1.0) 49.79em,
+      rgba(26, 46, 36, 1.0) 50.1em,
+      #1a2e24 50.3em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 22.25em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 56.8em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 42.51em,
+      rgba(26, 46, 36, 0.01) 43.81em,
+      rgba(26, 46, 36, 0.09) 45.1em,
+      rgba(26, 46, 36, 0.25) 46.39em,
+      rgba(26, 46, 36, 0.46) 47.69em,
+      rgba(26, 46, 36, 0.65) 48.77em,
+      rgba(26, 46, 36, 0.81) 49.85em,
+      rgba(26, 46, 36, 0.91) 50.71em,
+      rgba(26, 46, 36, 0.97) 51.57em,
+      rgba(26, 46, 36, 0.99) 52.22em,
+      rgba(26, 46, 36, 1.0) 52.76em,
+      rgba(26, 46, 36, 1.0) 53.08em,
+      #1a2e24 53.3em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 23.50em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 59.79em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 44.9em,
+      rgba(26, 46, 36, 0.01) 46.27em,
+      rgba(26, 46, 36, 0.09) 47.63em,
+      rgba(26, 46, 36, 0.25) 49.0em,
+      rgba(26, 46, 36, 0.46) 50.37em,
+      rgba(26, 46, 36, 0.65) 51.51em,
+      rgba(26, 46, 36, 0.81) 52.65em,
+      rgba(26, 46, 36, 0.91) 53.56em,
+      rgba(26, 46, 36, 0.97) 54.47em,
+      rgba(26, 46, 36, 0.99) 55.15em,
+      rgba(26, 46, 36, 1.0) 55.72em,
+      rgba(26, 46, 36, 1.0) 56.06em,
+      #1a2e24 56.29em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 24.75em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 62.79em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 47.29em,
+      rgba(26, 46, 36, 0.01) 48.73em,
+      rgba(26, 46, 36, 0.09) 50.17em,
+      rgba(26, 46, 36, 0.25) 51.61em,
+      rgba(26, 46, 36, 0.46) 53.05em,
+      rgba(26, 46, 36, 0.65) 54.25em,
+      rgba(26, 46, 36, 0.81) 55.45em,
+      rgba(26, 46, 36, 0.91) 56.41em,
+      rgba(26, 46, 36, 0.97) 57.37em,
+      rgba(26, 46, 36, 0.99) 58.09em,
+      rgba(26, 46, 36, 1.0) 58.69em,
+      rgba(26, 46, 36, 1.0) 59.05em,
+      #1a2e24 59.29em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 26.00em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 65.78em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 49.68em,
+      rgba(26, 46, 36, 0.01) 51.19em,
+      rgba(26, 46, 36, 0.09) 52.7em,
+      rgba(26, 46, 36, 0.25) 54.21em,
+      rgba(26, 46, 36, 0.46) 55.73em,
+      rgba(26, 46, 36, 0.65) 56.99em,
+      rgba(26, 46, 36, 0.81) 58.25em,
+      rgba(26, 46, 36, 0.91) 59.25em,
+      rgba(26, 46, 36, 0.97) 60.26em,
+      rgba(26, 46, 36, 0.99) 61.02em,
+      rgba(26, 46, 36, 1.0) 61.65em,
+      rgba(26, 46, 36, 1.0) 62.03em,
+      #1a2e24 62.28em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 27.25em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 68.77em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 52.07em,
+      rgba(26, 46, 36, 0.01) 53.65em,
+      rgba(26, 46, 36, 0.09) 55.24em,
+      rgba(26, 46, 36, 0.25) 56.82em,
+      rgba(26, 46, 36, 0.46) 58.41em,
+      rgba(26, 46, 36, 0.65) 59.73em,
+      rgba(26, 46, 36, 0.81) 61.05em,
+      rgba(26, 46, 36, 0.91) 62.1em,
+      rgba(26, 46, 36, 0.97) 63.16em,
+      rgba(26, 46, 36, 0.99) 63.95em,
+      rgba(26, 46, 36, 1.0) 64.61em,
+      rgba(26, 46, 36, 1.0) 65.01em,
+      #1a2e24 65.27em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 28.50em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 71.77em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 54.45em,
+      rgba(26, 46, 36, 0.01) 56.11em,
+      rgba(26, 46, 36, 0.09) 57.77em,
+      rgba(26, 46, 36, 0.25) 59.43em,
+      rgba(26, 46, 36, 0.46) 61.08em,
+      rgba(26, 46, 36, 0.65) 62.47em,
+      rgba(26, 46, 36, 0.81) 63.85em,
+      rgba(26, 46, 36, 0.91) 64.95em,
+      rgba(26, 46, 36, 0.97) 66.06em,
+      rgba(26, 46, 36, 0.99) 66.89em,
+      rgba(26, 46, 36, 1.0) 67.58em,
+      rgba(26, 46, 36, 1.0) 67.99em,
+      #1a2e24 68.27em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 29.75em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 74.76em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 56.84em,
+      rgba(26, 46, 36, 0.01) 58.57em,
+      rgba(26, 46, 36, 0.09) 60.3em,
+      rgba(26, 46, 36, 0.25) 62.03em,
+      rgba(26, 46, 36, 0.46) 63.76em,
+      rgba(26, 46, 36, 0.65) 65.21em,
+      rgba(26, 46, 36, 0.81) 66.65em,
+      rgba(26, 46, 36, 0.91) 67.8em,
+      rgba(26, 46, 36, 0.97) 68.95em,
+      rgba(26, 46, 36, 0.99) 69.82em,
+      rgba(26, 46, 36, 1.0) 70.54em,
+      rgba(26, 46, 36, 1.0) 70.97em,
+      #1a2e24 71.26em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 31.00em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 77.76em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 59.23em,
+      rgba(26, 46, 36, 0.01) 61.03em,
+      rgba(26, 46, 36, 0.09) 62.84em,
+      rgba(26, 46, 36, 0.25) 64.64em,
+      rgba(26, 46, 36, 0.46) 66.44em,
+      rgba(26, 46, 36, 0.65) 67.95em,
+      rgba(26, 46, 36, 0.81) 69.45em,
+      rgba(26, 46, 36, 0.91) 70.65em,
+      rgba(26, 46, 36, 0.97) 71.85em,
+      rgba(26, 46, 36, 0.99) 72.75em,
+      rgba(26, 46, 36, 1.0) 73.5em,
+      rgba(26, 46, 36, 1.0) 73.96em,
+      #1a2e24 74.26em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 32.25em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 80.75em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 61.62em,
+      rgba(26, 46, 36, 0.01) 63.49em,
+      rgba(26, 46, 36, 0.09) 65.37em,
+      rgba(26, 46, 36, 0.25) 67.25em,
+      rgba(26, 46, 36, 0.46) 69.12em,
+      rgba(26, 46, 36, 0.65) 70.68em,
+      rgba(26, 46, 36, 0.81) 72.25em,
+      rgba(26, 46, 36, 0.91) 73.5em,
+      rgba(26, 46, 36, 0.97) 74.75em,
+      rgba(26, 46, 36, 0.99) 75.69em,
+      rgba(26, 46, 36, 1.0) 76.47em,
+      rgba(26, 46, 36, 1.0) 76.94em,
+      #1a2e24 77.25em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 33.50em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 83.74em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 64.01em,
+      rgba(26, 46, 36, 0.01) 65.96em,
+      rgba(26, 46, 36, 0.09) 67.9em,
+      rgba(26, 46, 36, 0.25) 69.85em,
+      rgba(26, 46, 36, 0.46) 71.8em,
+      rgba(26, 46, 36, 0.65) 73.42em,
+      rgba(26, 46, 36, 0.81) 75.05em,
+      rgba(26, 46, 36, 0.91) 76.35em,
+      rgba(26, 46, 36, 0.97) 77.65em,
+      rgba(26, 46, 36, 0.99) 78.62em,
+      rgba(26, 46, 36, 1.0) 79.43em,
+      rgba(26, 46, 36, 1.0) 79.92em,
+      #1a2e24 80.24em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 34.75em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 86.74em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 66.39em,
+      rgba(26, 46, 36, 0.01) 68.42em,
+      rgba(26, 46, 36, 0.09) 70.44em,
+      rgba(26, 46, 36, 0.25) 72.46em,
+      rgba(26, 46, 36, 0.46) 74.48em,
+      rgba(26, 46, 36, 0.65) 76.16em,
+      rgba(26, 46, 36, 0.81) 77.85em,
+      rgba(26, 46, 36, 0.91) 79.2em,
+      rgba(26, 46, 36, 0.97) 80.54em,
+      rgba(26, 46, 36, 0.99) 81.55em,
+      rgba(26, 46, 36, 1.0) 82.4em,
+      rgba(26, 46, 36, 1.0) 82.9em,
+      #1a2e24 83.24em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 36.00em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 89.73em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 68.78em,
+      rgba(26, 46, 36, 0.01) 70.88em,
+      rgba(26, 46, 36, 0.09) 72.97em,
+      rgba(26, 46, 36, 0.25) 75.07em,
+      rgba(26, 46, 36, 0.46) 77.16em,
+      rgba(26, 46, 36, 0.65) 78.9em,
+      rgba(26, 46, 36, 0.81) 80.65em,
+      rgba(26, 46, 36, 0.91) 82.05em,
+      rgba(26, 46, 36, 0.97) 83.44em,
+      rgba(26, 46, 36, 0.99) 84.49em,
+      rgba(26, 46, 36, 1.0) 85.36em,
+      rgba(26, 46, 36, 1.0) 85.88em,
+      #1a2e24 86.23em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 37.25em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 92.73em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 71.17em,
+      rgba(26, 46, 36, 0.01) 73.34em,
+      rgba(26, 46, 36, 0.09) 75.5em,
+      rgba(26, 46, 36, 0.25) 77.67em,
+      rgba(26, 46, 36, 0.46) 79.84em,
+      rgba(26, 46, 36, 0.65) 81.64em,
+      rgba(26, 46, 36, 0.81) 83.45em,
+      rgba(26, 46, 36, 0.91) 84.89em,
+      rgba(26, 46, 36, 0.97) 86.34em,
+      rgba(26, 46, 36, 0.99) 87.42em,
+      rgba(26, 46, 36, 1.0) 88.32em,
+      rgba(26, 46, 36, 1.0) 88.87em,
+      #1a2e24 89.23em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 38.50em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 95.72em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 73.56em,
+      rgba(26, 46, 36, 0.01) 75.8em,
+      rgba(26, 46, 36, 0.09) 78.04em,
+      rgba(26, 46, 36, 0.25) 80.28em,
+      rgba(26, 46, 36, 0.46) 82.52em,
+      rgba(26, 46, 36, 0.65) 84.38em,
+      rgba(26, 46, 36, 0.81) 86.25em,
+      rgba(26, 46, 36, 0.91) 87.74em,
+      rgba(26, 46, 36, 0.97) 89.24em,
+      rgba(26, 46, 36, 0.99) 90.36em,
+      rgba(26, 46, 36, 1.0) 91.29em,
+      rgba(26, 46, 36, 1.0) 91.85em,
+      #1a2e24 92.22em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 39.75em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 98.72em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 75.95em,
+      rgba(26, 46, 36, 0.01) 78.26em,
+      rgba(26, 46, 36, 0.09) 80.57em,
+      rgba(26, 46, 36, 0.25) 82.88em,
+      rgba(26, 46, 36, 0.46) 85.2em,
+      rgba(26, 46, 36, 0.65) 87.12em,
+      rgba(26, 46, 36, 0.81) 89.05em,
+      rgba(26, 46, 36, 0.91) 90.59em,
+      rgba(26, 46, 36, 0.97) 92.13em,
+      rgba(26, 46, 36, 0.99) 93.29em,
+      rgba(26, 46, 36, 1.0) 94.25em,
+      rgba(26, 46, 36, 1.0) 94.83em,
+      #1a2e24 95.22em,
+      #1a2e24 100%
+    );
+  }
+}
+
+@media screen and (min-width: 41.00em) and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    min-height: 101.71em;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 78.34em,
+      rgba(26, 46, 36, 0.01) 80.72em,
+      rgba(26, 46, 36, 0.09) 83.11em,
+      rgba(26, 46, 36, 0.25) 85.49em,
+      rgba(26, 46, 36, 0.46) 87.88em,
+      rgba(26, 46, 36, 0.65) 89.86em,
+      rgba(26, 46, 36, 0.81) 91.85em,
+      rgba(26, 46, 36, 0.91) 93.44em,
+      rgba(26, 46, 36, 0.97) 95.03em,
+      rgba(26, 46, 36, 0.99) 96.22em,
+      rgba(26, 46, 36, 1.0) 97.22em,
+      rgba(26, 46, 36, 1.0) 97.81em,
+      #1a2e24 98.21em,
+      #1a2e24 100%
+    );
   }
 }
