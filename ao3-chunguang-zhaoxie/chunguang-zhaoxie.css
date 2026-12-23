@@ -3,7 +3,7 @@
 
 /* 春光乍泄 · AO3 site skin
  * Spring greens + golden accents. Hero: chunguang-bg.jpg on html (AO3: no webp, no bg url on #outer).
- * Soft bottom fade: #outer gradient-only (no url) into forest green over full-bleed cover hero.
+ * Soft bottom fade lives on body (AO3 rejects linear-gradient on #outer) into forest green.
  * Typography: Caveat on #header .heading + splash h3 only; Montserrat everywhere else (AO3 lowercase stacks).
  * AO3 sanitizer audit: only html may use background-image url(); no calc/pointer-events/caret-color/text-fill.
  */
@@ -14,16 +14,15 @@ html.javascript {
   background-color: #1a2e24;
   background-image: url("https://raw.githubusercontent.com/HSDCT1230/hsdct/c686ebc276f22b232fdb9117dfebc7a30ee4525e/ao3-chunguang-zhaoxie/assets/chunguang-bg.jpg");
   background-repeat: no-repeat;
-  /* Portrait still (640x977): bias slightly down so the couple stays in frame */
+  /* Portrait still (640x977): shift down so the couple sits in the first screen */
   background-position: center 32%;
   /*
-   * Desktop: height-lock to the VIEWPORT (fixed), keep natural aspect.
-   * `cover` on a wide desktop zooms this portrait ~2–3× until only green
-   * grain remains. `auto 100%` + fixed shows the couple at true proportions;
-   * side gutters use #1a2e24. Mobile: width-locked 100% auto (media query).
+   * Width-fill keeps natural aspect and makes the still as long as the page is wide.
+   * Sides stay filled. Do not height-lock (auto 100% left empty gutters) and do not
+   * cover+fixed (crops the vertical still short at the viewport edge).
    */
-  background-size: auto 100%;
-  background-attachment: fixed;
+  background-size: 100% auto;
+  background-attachment: scroll;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
@@ -37,7 +36,23 @@ html.javascript {
 
 body {
   background-color: transparent;
-  background-image: none;
+  /* Soft green continuation under the hero. AO3 rejects this fade on #outer.
+   * Stops stay late so the still remains visible; solid green holds after the fade
+   * so a short gradient band cannot let the photo reappear below it. */
+  background-image: linear-gradient(
+    to bottom,
+    rgba(26, 46, 36, 0) 0,
+    rgba(26, 46, 36, 0) 42em,
+    rgba(26, 46, 36, 0.22) 54em,
+    rgba(26, 46, 36, 0.55) 66em,
+    rgba(26, 46, 36, 0.84) 76em,
+    #1a2e24 86em,
+    #1a2e24 100%
+  );
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-attachment: scroll;
+  min-height: 100%;
   color: #e8eef3;
   font-family: "montserrat", "raleway", "arial", sans-serif;
   font-size: 16px;
@@ -55,7 +70,7 @@ body.javascript #outer,
 body.javascript #outer.wrapper {
   /* AO3 currently rejects linear-gradient on #outer. Keep hero on html;
    * a light forest wash keeps text readable without a banned fade. */
-  background-color: rgba(26, 46, 36, 0.28);
+  background-color: rgba(26, 46, 36, 0.12);
   background-image: none;
   background-repeat: no-repeat;
   background-position: center top;
@@ -72,7 +87,20 @@ body.javascript #outer.wrapper {
 
 body.javascript {
   background-color: transparent;
-  background-image: none;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(26, 46, 36, 0) 0,
+    rgba(26, 46, 36, 0) 42em,
+    rgba(26, 46, 36, 0.22) 54em,
+    rgba(26, 46, 36, 0.55) 66em,
+    rgba(26, 46, 36, 0.84) 76em,
+    #1a2e24 86em,
+    #1a2e24 100%
+  );
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-attachment: scroll;
+  min-height: 100%;
 }
 
 #inner,
@@ -5433,22 +5461,21 @@ body.home #outer #inner.wrapper {
   max-width: 42em;
 }
 
-/* Home: same viewport-height lock as global html (not #outer — AO3 blocks bg url). */
+/* Home: same width-fill still as global html (not #outer — AO3 blocks bg url). */
 html:has(body.home),
 html.javascript:has(body.home),
 html:has(#main.docs.index),
 html.javascript:has(#main.docs.index) {
-  background-size: auto 100%;
+  background-size: 100% auto;
   background-position: center 32%;
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 
 /*
- * Phones: do NOT use cover+scroll on a tall page (zooms into feet at bottom).
- * 100% auto keeps the 640x977 aspect, fills width, natural height; solid
- * forest green continues under modules/footer. Top-align so the couple
- * reads behind the film strip like the schematic.
+ * Phones: 100% auto is shorter than the homepage, so scale the still up
+ * (uniform, sides crop) until it runs past the modules. Fade on body
+ * then eases the lower edge into forest green. Avoid cover+scroll.
  */
 @media screen and (max-width: 42em) {
   html,
@@ -5457,15 +5484,61 @@ html.javascript:has(#main.docs.index) {
   html.javascript:has(body.home),
   html:has(#main.docs.index),
   html.javascript:has(#main.docs.index) {
-    background-size: 100% auto;
+    background-size: 168% auto;
     background-position: center top;
     background-attachment: scroll;
+  }
+
+  body,
+  body.javascript,
+  body.home {
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 34em,
+      rgba(26, 46, 36, 0.24) 44em,
+      rgba(26, 46, 36, 0.58) 54em,
+      rgba(26, 46, 36, 0.86) 62em,
+      #1a2e24 70em,
+      #1a2e24 100%
+    );
   }
 }
 
 body.home {
   background-color: transparent;
-  background-image: none;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(26, 46, 36, 0) 0,
+    rgba(26, 46, 36, 0) 38em,
+    rgba(26, 46, 36, 0.2) 50em,
+    rgba(26, 46, 36, 0.52) 62em,
+    rgba(26, 46, 36, 0.82) 72em,
+    #1a2e24 82em,
+    #1a2e24 100%
+  );
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-attachment: scroll;
+  min-height: 100%;
+}
+
+/* Keep the phone fade after body.home so the later home rule cannot shorten it. */
+@media screen and (max-width: 42em) {
+  body,
+  body.javascript,
+  body.home {
+    background-image: linear-gradient(
+      to bottom,
+      rgba(26, 46, 36, 0) 0,
+      rgba(26, 46, 36, 0) 34em,
+      rgba(26, 46, 36, 0.24) 44em,
+      rgba(26, 46, 36, 0.58) 54em,
+      rgba(26, 46, 36, 0.86) 62em,
+      #1a2e24 70em,
+      #1a2e24 100%
+    );
+  }
 }
 
 /* :has() home: slightly taller soft bottom fade (gradient only, no url; full height) */
@@ -5474,7 +5547,7 @@ body.home {
 #outer:has(#main.splash),
 body.home #outer,
 body.home #outer.wrapper {
-  background-color: rgba(26, 46, 36, 0.22);
+  background-color: rgba(26, 46, 36, 0.1);
   background-image: none;
   background-repeat: no-repeat;
   background-position: center top;
