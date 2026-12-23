@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>春光乍泄 · Modal / Dropdown 预览</title>
+    <link rel="stylesheet" href="../chunguang-zhaoxie.css" />
+    <style>
+      /* Preview-only: force open menus/panels for screenshots */
+      #header ul.primary > li.dropdown > ul.menu {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        z-index: 99;
+      }
+      #demo-panels {
+        margin: 1em 0;
+      }
+      #demo-panels .secondary {
+        display: block;
+        position: relative;
+        margin: 0.75em 0 1.25em;
+        padding: 0.65em 0.85em;
+        max-width: 18em;
+      }
+    </style>
+  </head>
+  <body class="javascript">
+    <div id="outer" class="wrapper">
+      <header id="header" class="region">
+        <h1 class="heading"><a href="#">Archive of Our Own</a></h1>
+        <ul class="primary navigation actions">
+          <li class="dropdown open">
+            <a class="dropdown-toggle" href="#">Fandoms</a>
+            <ul class="menu dropdown-menu">
+              <li><a href="#">Anime &amp; Manga</a></li>
+              <li><a href="#">Books &amp; Literature</a></li>
+              <li><a href="#">Movies</a></li>
+              <li><a href="#">TV Shows</a></li>
+            </ul>
+          </li>
+          <li class="dropdown"><a href="#">Browse</a></li>
+          <li class="search">
+            <form id="search" class="search">
+              <input class="text" type="text" aria-label="Search" />
+              <input class="button" type="submit" value="Search" />
+            </form>
+          </li>
+        </ul>
+      </header>
+      <div id="inner" class="wrapper">
+        <div id="main" class="works-show">
+          <h2 class="heading">Notices &amp; panels</h2>
+          <p class="notice flash">Your comment was posted. Skin preview flash/notice styling.</p>
+          <p class="error">Something went wrong with that request.</p>
+          <p class="confirmation">Delete this bookmark? This action cannot be undone.</p>
+          <div id="demo-panels">
+            <h3 class="heading">Download / secondary panel</h3>
+            <div class="secondary download">
+              <h4 class="heading">Download</h4>
+              <ul class="actions">
+                <li><a href="#">AZW3</a></li>
+                <li><a href="#">EPUB</a></li>
+                <li><a href="#">MOBI</a></li>
+                <li><a href="#">PDF</a></li>
+              </ul>
+            </div>
+            <h3 class="heading">Autocomplete</h3>
+            <ul class="autocomplete ui-menu" style="position: relative; display: block; max-width: 18em;">
+              <li class="ui-menu-item"><a href="#">春光乍泄 | Happy Together (1997)</a></li>
+              <li class="ui-menu-item"><a href="#">春光 / spring light</a></li>
+              <li class="ui-menu-item"><a href="#">Wong Kar-wai</a></li>
+            </ul>
+          </div>
+          <ul class="navigation actions secondary">
+            <li><a href="#">Edit</a></li>
+            <li><a href="#">History</a></li>
+            <li><a href="#">Comments</a></li>
+          </ul>
+        </div>
+      </div>
+      <footer id="footer" class="region">
+        <div class="module group">
+          <h3 class="heading landmark">Follow us</h3>
+          <ul class="actions">
+            <li><a class="action bluesky" href="#">Bluesky</a></li>
+          </ul>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
